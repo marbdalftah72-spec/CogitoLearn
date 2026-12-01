@@ -1,0 +1,36 @@
+import os
+import sys
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, "../.."))
+for path in (BASE_DIR, ROOT_DIR):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from api_routes.ingestion_router import router as ingestion_router
+from api_routes.rag_router import router as rag_router
+from api_routes.pedagogy_router import router as pedagogy_router
+
+app = FastAPI(
+    title="CogitoLearn API Gateway",
+    description="Unified FastAPI backend integrating Ingestion, Memory/PKG, RAG, and Adaptive Pedagogy.",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(ingestion_router)
+app.include_router(rag_router)
+app.include_router(pedagogy_router)
+
+
+@app.get("/health", tags=["System"])
+def health_check():
+    return {"status": "ok", "service": "cogitolearn-gateway"}
