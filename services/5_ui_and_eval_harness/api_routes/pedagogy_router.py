@@ -1,7 +1,7 @@
 from typing import Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from common.contracts import MCQQuestion, EssayQuestion, PKGConcept
+from common.contracts import MCQQuestion, EssayQuestion, PKGConcept, ConceptType
 from api_routes.services_registry import pedagogy_coordinator, lecture_store
 
 router = APIRouter(prefix="/pedagogy", tags=["Pedagogy"])
@@ -43,9 +43,10 @@ def generate_quiz(req: QuizGenerationRequest):
     else:
         target_concept = PKGConcept(
             concept_id=f"concept_{req.lecture_id}",
+            course_id=lecture_data.get("course_id", "NLP_101"),
             name_en=lecture_data.get("title", "General Concept"),
             name_ar=lecture_data.get("title", "مفهوم عام"),
-            description="Core lecture concept",
+            concept_type=ConceptType.DEFINITION,
         )
 
     try:

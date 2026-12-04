@@ -52,7 +52,7 @@ with st.sidebar:
                 file_bytes = uploaded_file.getvalue()
                 files = {"file": (uploaded_file.name, file_bytes, uploaded_file.type)}
                 data = {"course_id": course_id}
-                resp = requests.post(f"{API_BASE_URL}/ingestion/upload", files=files, data=data, timeout=180)
+                resp = requests.post(f"{API_BASE_URL}/ingestion/upload", files=files, data=data, timeout=600)
                 resp.raise_for_status()
 
                 st.session_state.lecture_data = resp.json()
@@ -110,7 +110,7 @@ with tab_tutor:
                     res = requests.get(
                         f"{API_BASE_URL}/rag/summarize",
                         params={"lecture_id": lecture_id},
-                        timeout=120,
+                        timeout=600,
                     )
                     res.raise_for_status()
                     payload = res.json()
