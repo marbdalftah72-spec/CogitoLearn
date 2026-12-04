@@ -32,8 +32,12 @@ class MemoryService:
         self.concept_extractor = ConceptExtractor()
         self.prereq_miner = PrerequisiteMiner()
         
-        # Ensure collection exists (BGE-M3 vector size 1024)
-        self.qdrant.ensure_collection(self.collection_name, vector_size=1024)
+        # Ensure collection exists, sized to the vectors the embedder
+        # actually produces (derived from the model, not a hardcoded 1024)
+        self.qdrant.ensure_collection(
+            self.collection_name,
+            vector_size=self.embedder.get_embedding_dimension(),
+        )
 
     @staticmethod
     def clean_text(text: str) -> str:
