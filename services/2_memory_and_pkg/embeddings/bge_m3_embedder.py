@@ -36,3 +36,26 @@ class BGEM3Embedder:
 
     def encode_query(self, query: str) -> List[float]:
         return self.encode([query])[0].tolist()
+
+    def get_embedding_dimension(self) -> int:
+        """Return the dimension of the vectors this embedder actually produces.
+
+        Measured from a real probe encoding so the vector store is always
+        sized to the model's true output (e.g. 768 for text-embedding-004),
+        not to an assumed constant. Falls back to the model's declared
+        dimension, then to 1024, if probing is not possible.
+        """
+        try:
+            probe = np.asarray(self.encode(["dimension probe"]), dtype=np.float32)
+            if probe.size:
+                return int(probe.shape[-1])
+        except Exception as exc:
+            logger.warning(f"Embedding dimension probe failed: {exc}")
+        try:
+            model = self._load_model()
+            declared = getattr(model, "get_sentence_embedding_dimension", None)
+            if callable(declared):
+                return int(declared())
+        except Exception as exc:
+            logger.warning(f"Could not read declared embedding dimension: {exc}")
+        return 1024

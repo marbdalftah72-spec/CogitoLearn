@@ -22,17 +22,37 @@ class QdrantManager:
             self.client = QdrantClient(location=":memory:")
             logger.info("Initialized in-memory Qdrant instance.")
 
+    def _existing_vector_size(self, collection_name: str) -> Optional[int]:
+        try:
+            info = self.client.get_collection(collection_name)
+            vectors = info.config.params.vectors
+            size = getattr(vectors, "size", None)
+            return int(size) if size is not None else None
+        except Exception:
+            return None
+
     def ensure_collection(self, collection_name: str, vector_size: int = 1024):
         collections = [c.name for c in self.client.get_collections().collections]
-        if collection_name not in collections:
-            self.client.create_collection(
-                collection_name=collection_name,
-                vectors_config=models.VectorParams(
-                    size=vector_size,
-                    distance=models.Distance.COSINE
-                )
+        if collection_name in collections:
+            existing_size = self._existing_vector_size(collection_name)
+            if existing_size is None or existing_size == vector_size:
+                return
+            # Stale collection created for a different embedding model:
+            # recreate it at the correct size instead of crashing on upsert.
+            logger.warning(
+                f"Collection '{collection_name}' has vector size {existing_size} "
+                f"but the embedding model produces {vector_size}. "
+                "Recreating the collection; previously indexed vectors will be dropped."
             )
-            logger.info(f"Created collection '{collection_name}' with vector size {vector_size}.")
+            self.client.delete_collection(collection_name)
+        self.client.create_collection(
+            collection_name=collection_name,
+            vectors_config=models.VectorParams(
+                size=vector_size,
+                distance=models.Distance.COSINE
+            )
+        )
+        logger.info(f"Created collection '{collection_name}' with vector size {vector_size}.")
 
     def upsert_points(self, collection_name: str, points: List[models.PointStruct]):
         return self.client.upsert(
