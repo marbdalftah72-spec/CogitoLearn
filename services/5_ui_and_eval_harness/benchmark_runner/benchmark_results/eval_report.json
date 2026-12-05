@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "total_requests": 4,
+    "success_rate": 0.0,
+    "verified_rate": 0.0,
+    "cache_hit_rate": 0.0,
+    "avg_latency_ms": 2048.95,
+    "p95_latency_ms": 2071.41,
+    "min_latency_ms": 2035.14,
+    "max_latency_ms": 2062.32
+  },
+  "details": [
+    {
+      "query": "What are the main concepts covered in this lecture?",
+      "route": "error",
+      "latency_ms": 2062.32,
+      "verified": false,
+      "cached": false,
+      "status_code": 500,
+      "sources_count": 0
+    },
+    {
+      "query": "Summarize the key advantages and limitations discussed.",
+      "route": "error",
+      "latency_ms": 2048.15,
+      "verified": false,
+      "cached": false,
+      "status_code": 500,
+      "sources_count": 0
+    },
+    {
+      "query": "What are the main concepts covered in this lecture?",
+      "route": "error",
+      "latency_ms": 2035.14,
+      "verified": false,
+      "cached": false,
+      "status_code": 500,
+      "sources_count": 0
+    },
+    {
+      "query": "What is the weather forecast for tomorrow?",
+      "route": "error",
+      "latency_ms": 2050.2,
+      "verified": false,
+      "cached": false,
+      "status_code": 500,
+      "sources_count": 0
+    }
+  ]
+}
