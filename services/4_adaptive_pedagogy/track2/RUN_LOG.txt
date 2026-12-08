@@ -1,0 +1,18 @@
+=== Service 4 v2 baseline (2026-12-08) ===
+........................................................................ [ 68%]
+.................................                                        [100%]
+105 passed in 3.21s
+
+=== Track2 pipeline ===
+Service 4 Track-2 session pipeline — OK
+ 1 Bloom levels : ['ANALYZE', 'APPLY', 'EVALUATE', 'REMEMBER', 'UNDERSTAND'] (10 MCQs)
+ 2 MCQ grading  : 5/10 correct; essay 40.8%
+ 3 Mastery      : tok=0.1714, emb=0.9991, attn=0.175
+ 4 Next reviews : {'tok': '2026-12-09T11:18:16.571878+00:00', 'emb': '2026-12-10T11:18:16.572241+00:00', 'attn': None}
+ 5 Diagnoses    : [('MISC_SUPERFICIAL_REDUCTION', 0.98)]
+ 6 Next session : 2 steps
+ Wrote /home/hatch/workspace/cogitolearn_service4_track2/session_result.json
+
+=== Track2 harness ===
+.......                                                                  [100%]
+7 passed in 0.15s
