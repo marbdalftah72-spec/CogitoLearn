@@ -66,13 +66,22 @@ class RAGEngine:
     - Fact-checking Verification
     - Map-Reduce Full Lecture Summarization
     """
-    def __init__(self, memory_service=None, llm: Optional[GeminiOrchestrator] = None, min_score: float = 0.40):
+    def __init__(self, memory_service=None, llm: Optional[GeminiOrchestrator] = None, min_score: float = 0.40, lexical_min_score: float = 0.05):
         self.memory_service = memory_service
+        # 0.40 is calibrated for BGE-M3/Gemini vectors. The offline lexical
+        # embedder scores by shared tokens, which is far lower for a short query
+        # against a 100-word chunk, so it needs its own threshold.
+        self.lexical_min_score = lexical_min_score
         self.llm = llm or GeminiOrchestrator()
         self.router = AdaptiveRouter(self.llm)
         self.decomposer = QueryDecomposer()
         self.verifier = NLIVerifier(self.llm)
         self.min_score = min_score
+
+    def score_threshold(self) -> float:
+        embedder = getattr(self.memory_service, "embedder", None)
+        backend = getattr(embedder, "backend", "semantic") if embedder is not None else "semantic"
+        return self.min_score if backend in ("gemini", "semantic") else self.lexical_min_score
 
     def retrieve(self, query: str, top_k: int = 3) -> List[Any]:
         if not self.memory_service:
@@ -82,7 +91,7 @@ class RAGEngine:
             collection_name=self.memory_service.collection_name,
             query_vector=q_emb,
             limit=top_k,
-            score_threshold=self.min_score
+            score_threshold=self.score_threshold()
         )
 
     def get_all_chunks(self) -> List[Any]:

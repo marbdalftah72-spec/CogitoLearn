@@ -27,6 +27,7 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 _lexical_warned: list = []
+_offline_warned: list = []
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 if ROOT_DIR not in sys.path:
@@ -50,26 +51,17 @@ def _lexical_embed(
 ):
     """Deterministic offline embedding used when no Gemini key is available.
 
-    Token hashing into a fixed-width vector (blake2b, so it is stable across
-    processes) then L2 normalisation. Cosine similarity between two vectors is
-    therefore token overlap, i.e. a lexical match, not a semantic one. It keeps
-    the retrieval pipeline runnable without an API key; it is not a substitute
-    for BGE-M3 / Gemini embeddings when a key is configured.
+    Delegates to common.lexical.hash_embed: cosine similarity is shared-token
+    overlap, i.e. a lexical match, not a semantic one. It keeps the retrieval
+    pipeline runnable without an API key; it is not a substitute for BGE-M3 or
+    Gemini embeddings when a key is configured.
     """
-    out = np.zeros((len(texts), dim), dtype=np.float32)
-    for row, text in enumerate(texts):
-        for token in re.findall(r"\w+", text.lower()):
-            digest = hashlib.blake2b(token.encode("utf-8"), digest_size=8).digest()
-            index = int.from_bytes(digest[:4], "little") % dim
-            sign = 1.0 if digest[4] & 1 else -1.0
-            out[row, index] += sign
-    if normalize_embeddings and out.size:
-        norms = np.linalg.norm(out, axis=1, keepdims=True)
-        norms[norms == 0] = 1.0
-        out = out / norms
+    from common.lexical import hash_embed
+
+    matrix = hash_embed(texts, dim=dim, normalize=normalize_embeddings)
     if single_input:
-        return out[0] if convert_to_numpy else out[0].tolist()
-    return out if convert_to_numpy else out.tolist()
+        return matrix[0] if convert_to_numpy else matrix[0].tolist()
+    return matrix if convert_to_numpy else matrix.tolist()
 
 
 def _install_gemini_hf_interceptor() -> None:
@@ -82,6 +74,8 @@ def _install_gemini_hf_interceptor() -> None:
             self.embed_model = os.getenv("GEMINI_EMBED_MODEL", "models/gemini-embedding-001")
             # must match the vector size the Qdrant collection was created with
             self._dim = int(os.getenv("EMBED_DIM", "1024"))
+            has_key = bool(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
+            self.backend = "gemini" if (has_key and genai is not None) else "lexical"
 
         def get_sentence_embedding_dimension(self) -> int:
             return self._dim
@@ -201,6 +195,21 @@ class UnifiedLLMAdapter:
         self.base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
         self.groq_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
         self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        offline_mod = importlib.import_module(
+            "services.3_router_and_verifier.llm_adapters.offline_adapter"
+        )
+        self._offline = offline_mod.OfflineLLMAdapter()
+
+    def provider(self) -> str:
+        """Which backend call_llm will use: gemini, openai_compat or offline."""
+        try:
+            return self._resolve_provider()[0]
+        except MissingAPIKeyError:
+            return "offline"
+
+    @staticmethod
+    def _strict_provider() -> bool:
+        return os.getenv("STRICT_PROVIDER", "").strip().lower() in ("1", "true", "yes", "on")
 
     def _resolve_provider(self) -> tuple[str, str]:
         preferred = os.getenv("LLM_PROVIDER", "").strip().lower()
@@ -282,7 +291,24 @@ class UnifiedLLMAdapter:
         max_tokens: int = 800,
         retries: int = 4,
     ) -> str:
-        provider, api_key = self._resolve_provider()
+        try:
+            provider, api_key = self._resolve_provider()
+        except MissingAPIKeyError:
+            if self._strict_provider():
+                raise
+            if not _offline_warned:
+                logger.warning(
+                    "No LLM API key configured: answering in offline deterministic mode "
+                    "(extractive answers over retrieved chunks). Set GEMINI_API_KEY or "
+                    "GROQ_API_KEY for real generation, or STRICT_PROVIDER=1 to fail instead."
+                )
+                _offline_warned.append(True)
+            return self._offline.call_llm(
+                prompt,
+                system=system,
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
         for attempt in range(retries):
             try:
                 if provider == "gemini":

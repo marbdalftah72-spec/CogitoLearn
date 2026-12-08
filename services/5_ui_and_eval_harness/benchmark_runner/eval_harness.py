@@ -18,9 +18,48 @@ SAMPLE_QUERIES = [
 ]
 
 
+FIXTURE_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(CURRENT_DIR))),
+    "data",
+    "raw_lectures",
+    "sample_lecture.txt",
+)
+
+
+def ensure_lecture_indexed() -> None:
+    """Index the sample lecture first: an empty store makes every query unanswerable."""
+    try:
+        status = requests.get(f"{API_BASE_URL}/rag/index", timeout=10).json()
+    except Exception as exc:
+        print(f"Could not read the index status ({exc}); running anyway.\n")
+        return
+
+    if status.get("chunks"):
+        print(f"Index already holds {status['chunks']} chunk(s).")
+        return
+
+    if not os.path.exists(FIXTURE_PATH):
+        print(f"No lecture indexed and no fixture at {FIXTURE_PATH}; running anyway.\n")
+        return
+
+    with open(FIXTURE_PATH, "rb") as handle:
+        response = requests.post(
+            f"{API_BASE_URL}/ingestion/upload",
+            files={"file": ("sample_lecture.txt", handle, "text/plain")},
+            data={"course_id": "NLP_101"},
+            timeout=120,
+        )
+    if response.status_code == 200:
+        print(f"Indexed the sample lecture ({response.json().get('indexed_chunks')} chunks).")
+    else:
+        print(f"Could not index the sample lecture: {response.status_code} {response.text[:200]}")
+    print()
+
+
 def run_benchmark(lecture_id: str = "default") -> None:
     tracker = TelemetryTracker()
     print(f"Running evaluation harness against {API_BASE_URL}...\n")
+    ensure_lecture_indexed()
 
     for idx, query in enumerate(SAMPLE_QUERIES, start=1):
         t0 = tracker.start_timer()

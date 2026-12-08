@@ -38,6 +38,8 @@ class AdaptiveRouter:
             return {"route": "summarize_all", "topic": ""}
         if any(w in q for w in ["summar", "لخص", "تلخيص"]):
             return {"route": "summarize_topic", "topic": question}
-        if any(w in q for w in ["hi", "hello", "ازيك", "صباح الخير", "مساء الخير"]):
+        if any(w in q.split() for w in ["hi", "hello", "hey"]) or any(
+            w in q for w in ["ازيك", "صباح الخير", "مساء الخير"]
+        ):
             return {"route": "out_of_scope", "topic": ""}
         return {"route": "qa", "topic": ""}

@@ -34,6 +34,15 @@ class BGEM3Embedder:
         )
         return embeddings
 
+    @property
+    def backend(self) -> str:
+        """'gemini'/'semantic' when real embeddings are available, 'lexical' otherwise."""
+        try:
+            model = self._load_model()
+        except Exception:
+            return "unknown"
+        return getattr(model, "backend", "semantic")
+
     def encode_query(self, query: str) -> List[float]:
         return self.encode([query])[0].tolist()
 

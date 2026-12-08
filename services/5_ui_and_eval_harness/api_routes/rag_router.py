@@ -53,6 +53,19 @@ def _summarize_texts_map_reduce(texts: List[str], question: str, batch_chars: in
     )
 
 
+@router.get("/index")
+def index_status() -> Dict[str, Any]:
+    """Chunk and lecture counts currently held by the vector store."""
+    try:
+        chunks = rag_engine.get_all_chunks()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Vector store unavailable: {exc}")
+    lectures = sorted(
+        {p.payload.get("lecture_id") for p in chunks if p.payload.get("lecture_id")}
+    )
+    return {"chunks": len(chunks), "lectures": lectures}
+
+
 @router.post("/chat")
 def chat_with_lecture(req: ChatRequest) -> Dict[str, Any]:
     cache_key = f"{req.lecture_id}:{req.question.strip().lower()}"

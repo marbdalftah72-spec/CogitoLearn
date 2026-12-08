@@ -33,4 +33,11 @@ app.include_router(pedagogy_router)
 
 @app.get("/health", tags=["System"])
 def health_check():
-    return {"status": "ok", "service": "cogitolearn-gateway"}
+    from api_routes.services_registry import rag_engine
+
+    provider = getattr(rag_engine.llm, "provider", None)
+    return {
+        "status": "ok",
+        "service": "cogitolearn-gateway",
+        "llm_mode": provider() if callable(provider) else "unknown",
+    }
