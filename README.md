@@ -77,6 +77,16 @@ cd services/5_ui_and_eval_harness
 python -m uvicorn server:app --host 127.0.0.1 --port 8060
 ```
 - فحص سريع: `curl http://127.0.0.1:8060/health` → `{"status":"ok","llm_mode":"gemini"}` (`llm_mode` بيقولك المزوّد الفعلي).
+- **اختبار سريع بعد التشغيل** (محاضرة نموذجية موجودة في الريبو):
+```bash
+curl -s -F "file=@data/samples/sample_lecture.txt" -F "course_id=NLP_101" \
+     http://127.0.0.1:8060/ingestion/upload
+# خُد lecture_id من الرد وبعدين:
+curl -s -X POST http://127.0.0.1:8060/rag/chat -H "Content-Type: application/json" \
+     -d '{"question":"Why is attention better than recurrent models?","lecture_id":"<id>"}'
+```
+- خريطة الخدمات وحالتها: `curl http://127.0.0.1:8060/services`
+- **ملاحظة عن التبعيات:** `docling` و`whisperx` و`opencv-python` تقيلة (بتسحب torch) ومحتاجة بس لـDOCX/PPTX والصوت والفيديو. النص وPDF شغالين من غيرها؛ ولو حاولت ترفع حاجة محتاجة حزمة ناقصة بيرجع **503** باسم الحزمة.
 - واجهة تجريبية اختيارية: `streamlit run services/5_ui_and_eval_harness/app.py`
 - طبقة الهولوجرام: `cd services/6_hologram_layer && python sim/simulate_session.py --url http://127.0.0.1:8060 --lecture-id <id>` (الـgateway لازم يكون شغال)
 - تشغيل كل الاختبارات: `python -m pytest tests services --ignore=services/1_ingestion_pipeline`

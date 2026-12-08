@@ -1,0 +1,17 @@
+Lecture 7: Attention and Contextual Representations
+
+Recurrent models compress an entire sentence into one hidden state. That bottleneck makes long-range dependencies hard to learn, because information from early tokens has to survive many steps before it is used.
+
+Attention replaces that bottleneck with direct connections. Every token computes a score against every other token, the scores pass through a softmax, and the weighted sum becomes the new representation of the token. A token can therefore look at the whole sentence in a single step instead of walking through it.
+
+Self-attention has three projections: queries, keys and values. The dot product of a query with all keys gives the attention scores, and those scores weight the values. Scaling the scores by the square root of the key dimension keeps the softmax from saturating when the vectors are long.
+
+Multi-head attention runs several attention layers in parallel with different projections. Each head can specialise: one head may track syntax, another may track coreference. The heads are concatenated and projected back to the model dimension.
+
+The advantages are clear. Attention is fully parallel over positions, so training uses the hardware far better than a recurrent loop. Path length between any two tokens is constant, so long dependencies are learned directly. Attention weights are also inspectable, which helps error analysis.
+
+The limitations matter too. Attention memory grows with the square of the sequence length, so very long documents need chunking or approximate attention. Position information must be injected explicitly with positional encodings, because the operation itself is order-blind. Attention weights are only a rough explanation of model behaviour and should not be read as a faithful rationale.
+
+In this course we use attention inside the RAG pipeline: retrieved chunks are fed to the model, and the model attends over the evidence rather than over the whole textbook.
+
+المحاضرة السابعة: الانتباه والتمثيلات السياقية. الفكرة الأساسية أن كل كلمة تحسب درجة تشابه مع كل كلمة أخرى، ثم تأخذ متوسطا مرجحا. من أهم المزايا أن الحساب متوازي بالكامل، ومن أهم العيوب أن الذاكرة تنمو مع مربع طول النص.
