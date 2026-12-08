@@ -20,6 +20,7 @@ psycopg2-binary>=2.9.9
 transformers>=4.40.0
 torch>=2.2.0
 sympy>=1.12
+opencv-python-headless>=4.9.0   # video frame extraction (Service 1)
 pypdfium2>=4.0.0          # PDF text extraction used by the ingestion adapter
 
 # Pedagogy, Assessment & Math (Service 4)
