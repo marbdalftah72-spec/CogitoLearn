@@ -1,49 +1,49 @@
 {
   "summary": {
     "total_requests": 4,
-    "success_rate": 0.0,
+    "success_rate": 1.0,
     "verified_rate": 0.0,
     "cache_hit_rate": 0.0,
-    "avg_latency_ms": 2048.95,
-    "p95_latency_ms": 2071.41,
-    "min_latency_ms": 2035.14,
-    "max_latency_ms": 2062.32
+    "avg_latency_ms": 8.81,
+    "p95_latency_ms": 33.53,
+    "min_latency_ms": 4.52,
+    "max_latency_ms": 21.23
   },
   "details": [
     {
       "query": "What are the main concepts covered in this lecture?",
-      "route": "error",
-      "latency_ms": 2062.32,
-      "verified": false,
+      "route": "qa",
+      "latency_ms": 21.23,
+      "verified": null,
       "cached": false,
-      "status_code": 500,
+      "status_code": 200,
       "sources_count": 0
     },
     {
       "query": "Summarize the key advantages and limitations discussed.",
-      "route": "error",
-      "latency_ms": 2048.15,
-      "verified": false,
+      "route": "qa",
+      "latency_ms": 4.83,
+      "verified": null,
       "cached": false,
-      "status_code": 500,
+      "status_code": 200,
       "sources_count": 0
     },
     {
       "query": "What are the main concepts covered in this lecture?",
-      "route": "error",
-      "latency_ms": 2035.14,
-      "verified": false,
+      "route": "qa",
+      "latency_ms": 4.65,
+      "verified": null,
       "cached": false,
-      "status_code": 500,
+      "status_code": 200,
       "sources_count": 0
     },
     {
       "query": "What is the weather forecast for tomorrow?",
-      "route": "error",
-      "latency_ms": 2050.2,
-      "verified": false,
+      "route": "qa",
+      "latency_ms": 4.52,
+      "verified": null,
       "cached": false,
-      "status_code": 500,
+      "status_code": 200,
       "sources_count": 0
     }
   ]

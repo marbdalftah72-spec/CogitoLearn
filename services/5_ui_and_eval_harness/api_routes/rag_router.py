@@ -70,6 +70,11 @@ def chat_with_lecture(req: ChatRequest) -> Dict[str, Any]:
         return {**result, "cached": False}
     except MissingAPIKeyError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    except RuntimeError as exc:
+        # provider/configuration problem (embedding or LLM backend), not a bug in
+        # the request: report it as unavailable instead of a bare 500.
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=f"RAG backend unavailable: {exc}")
     except Exception as exc:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(exc))
@@ -126,6 +131,9 @@ def summarize_lecture(lecture_id: str = "default") -> Dict[str, Any]:
         raise
     except MissingAPIKeyError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    except RuntimeError as exc:
+        traceback.print_exc()
+        raise HTTPException(status_code=503, detail=f"RAG backend unavailable: {exc}")
     except Exception as exc:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(exc))

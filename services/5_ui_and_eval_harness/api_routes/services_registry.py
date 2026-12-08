@@ -1,3 +1,4 @@
+import hashlib
 import importlib
 import json
 import logging
@@ -25,6 +26,7 @@ except ImportError:
     genai = None
 
 logger = logging.getLogger(__name__)
+_lexical_warned: list = []
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 if ROOT_DIR not in sys.path:
@@ -37,6 +39,37 @@ if load_dotenv is not None:
     ):
         if os.path.exists(env_candidate):
             load_dotenv(env_candidate, override=False)
+
+
+def _lexical_embed(
+    texts,
+    dim: int,
+    single_input: bool,
+    convert_to_numpy: bool,
+    normalize_embeddings: bool,
+):
+    """Deterministic offline embedding used when no Gemini key is available.
+
+    Token hashing into a fixed-width vector (blake2b, so it is stable across
+    processes) then L2 normalisation. Cosine similarity between two vectors is
+    therefore token overlap, i.e. a lexical match, not a semantic one. It keeps
+    the retrieval pipeline runnable without an API key; it is not a substitute
+    for BGE-M3 / Gemini embeddings when a key is configured.
+    """
+    out = np.zeros((len(texts), dim), dtype=np.float32)
+    for row, text in enumerate(texts):
+        for token in re.findall(r"\w+", text.lower()):
+            digest = hashlib.blake2b(token.encode("utf-8"), digest_size=8).digest()
+            index = int.from_bytes(digest[:4], "little") % dim
+            sign = 1.0 if digest[4] & 1 else -1.0
+            out[row, index] += sign
+    if normalize_embeddings and out.size:
+        norms = np.linalg.norm(out, axis=1, keepdims=True)
+        norms[norms == 0] = 1.0
+        out = out / norms
+    if single_input:
+        return out[0] if convert_to_numpy else out[0].tolist()
+    return out if convert_to_numpy else out.tolist()
 
 
 def _install_gemini_hf_interceptor() -> None:
@@ -78,7 +111,22 @@ def _install_gemini_hf_interceptor() -> None:
 
             api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
             if not api_key or genai is None:
-                raise RuntimeError("GEMINI_API_KEY is not set, cannot compute embeddings.")
+                # No embedding provider configured: fall back to the deterministic
+                # lexical embedder instead of failing the whole retrieval pipeline.
+                if not _lexical_warned:
+                    logger.warning(
+                        "No GEMINI_API_KEY/GOOGLE_API_KEY (or google-generativeai missing): "
+                        "using the offline lexical embedder. Retrieval will match on words, "
+                        "not meaning, until a Gemini key is configured."
+                    )
+                    _lexical_warned.append(True)
+                return _lexical_embed(
+                    texts,
+                    self._dim,
+                    single_input,
+                    convert_to_numpy,
+                    normalize_embeddings,
+                )
             genai.configure(api_key=api_key)
 
             extra: Dict[str, Any] = {}
