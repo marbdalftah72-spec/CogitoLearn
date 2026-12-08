@@ -26,6 +26,7 @@ except ImportError:
     genai = None
 
 logger = logging.getLogger(__name__)
+_embed_warned: List[bool] = []
 _lexical_warned: list = []
 _offline_warned: list = []
 
@@ -128,14 +129,34 @@ def _install_gemini_hf_interceptor() -> None:
                 extra["output_dimensionality"] = self._dim
 
             vectors: List[List[float]] = []
-            for i in range(0, len(texts), batch_size):
-                batch = [t if t.strip() else " " for t in texts[i : i + batch_size]]
-                res = genai.embed_content(model=self.embed_model, content=batch, **extra)
-                emb = res.get("embedding", [])
-                if emb and isinstance(emb[0], (int, float)):
-                    vectors.append(emb)
-                else:
-                    vectors.extend(emb)
+            try:
+                for i in range(0, len(texts), batch_size):
+                    batch = [t if t.strip() else " " for t in texts[i : i + batch_size]]
+                    res = genai.embed_content(model=self.embed_model, content=batch, **extra)
+                    emb = res.get("embedding", [])
+                    if emb and isinstance(emb[0], (int, float)):
+                        vectors.append(emb)
+                    else:
+                        vectors.extend(emb)
+            except Exception as exc:  # noqa: BLE001 - never fail the pipeline on embeddings
+                # Not every AI Studio key can call embedContent (some return
+                # 401 ACCESS_TOKEN_TYPE_UNSUPPORTED) and a retired embedding model
+                # returns 404. Keep retrieval working with the offline lexical
+                # embedder instead of failing the whole upload with a 500.
+                if not _embed_warned:
+                    logger.warning(
+                        "Gemini embedding call failed (%s): using the offline lexical embedder. "
+                        "Retrieval will match on words, not meaning, until embedding works.",
+                        str(exc)[:160],
+                    )
+                    _embed_warned.append(True)
+                return _lexical_embed(
+                    texts,
+                    self._dim,
+                    single_input,
+                    convert_to_numpy,
+                    normalize_embeddings,
+                )
 
             arr = self._fit_dim(np.asarray(vectors, dtype=np.float32))
             if normalize_embeddings and arr.size > 0:
@@ -194,7 +215,7 @@ class UnifiedLLMAdapter:
     def __init__(self) -> None:
         self.base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
         self.groq_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
-        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
         offline_mod = importlib.import_module(
             "services.3_router_and_verifier.llm_adapters.offline_adapter"
         )
@@ -426,7 +447,7 @@ class Service1IngestionAdapter:
             return []
         try:
             genai.configure(api_key=api_key)
-            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
             prompt = (
                 "Extract all readable text, headings, bullet points, and formulas from this lecture PDF. "
                 "Separate each slide/page with '---SLIDE---'. Output only the extracted text."
