@@ -274,8 +274,18 @@ class PedagogyCoordinator:
         """
         Evaluates essay answer with rubrics, updates BKT based on percentage score,
         and reschedules review.
+
+        Grading uses the deterministic multi-criteria v2 evaluator
+        (``self.essay_eval_v2``), NOT the v1 ``EssayEvaluator``: v1 grading
+        depends on a Gemini API key and falls back to length-based rules
+        without one, so the same answer could score differently per
+        environment. v2 is fully deterministic and offline, and it returns
+        the exact same ``EssayEvaluationResult`` contract, so the
+        ``EssayFeedback`` shape, the >=70% BKT success rule and the FSRS
+        rating mapping below are unchanged. The v1 evaluator is kept only
+        for essay *question generation* (``generate_assessment``).
         """
-        eval_result = self.essay_eval.evaluate_answer(question, student_answer)
+        eval_result = self.essay_eval_v2.evaluate(question, student_answer)
 
         # Binary equivalent for BKT update: score >= 70% is considered successful acquisition
         is_success = eval_result.score_percentage >= 70.0

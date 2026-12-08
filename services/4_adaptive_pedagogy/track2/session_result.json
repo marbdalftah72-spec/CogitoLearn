@@ -1,0 +1,200 @@
+{
+  "student_id": "track2_student",
+  "functions": {
+    "1_bloom_generation": {
+      "levels_covered": [
+        "ANALYZE",
+        "APPLY",
+        "EVALUATE",
+        "REMEMBER",
+        "UNDERSTAND"
+      ],
+      "questions_per_level": {
+        "REMEMBER": 2,
+        "UNDERSTAND": 2,
+        "APPLY": 2,
+        "ANALYZE": 2,
+        "EVALUATE": 2
+      },
+      "total_mcqs": 10
+    },
+    "2_grading_mcq": {
+      "graded": 10,
+      "correct": 5,
+      "feedbacks": [
+        {
+          "concept_id": "tok",
+          "item_id": "64117b46-4d31-4f5a-b72e-eb97c0bc08ed",
+          "bloom_level": "REMEMBER",
+          "is_correct": false,
+          "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+          "mastery_before": 0.175,
+          "mastery_after": 0.172,
+          "next_review_due": "2026-12-09T11:18:16.571655+00:00"
+        },
+        {
+          "concept_id": "tok",
+          "item_id": "58ce151e-8135-4c5d-90c7-d43ab8bedd2a",
+          "bloom_level": "UNDERSTAND",
+          "is_correct": false,
+          "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+          "mastery_before": 0.172,
+          "mastery_after": 0.1715,
+          "next_review_due": "2026-12-09T11:18:16.571744+00:00"
+        },
+        {
+          "concept_id": "tok",
+          "item_id": "646f42e3-88e9-45e8-aabe-57d5021613e9",
+          "bloom_level": "APPLY",
+          "is_correct": false,
+          "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+          "mastery_before": 0.1715,
+          "mastery_after": 0.1714,
+          "next_review_due": "2026-12-09T11:18:16.571807+00:00"
+        },
+        {
+          "concept_id": "tok",
+          "item_id": "6212afa2-e0f6-4705-b1a6-391e74c732c2",
+          "bloom_level": "ANALYZE",
+          "is_correct": false,
+          "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+          "mastery_before": 0.1714,
+          "mastery_after": 0.1714,
+          "next_review_due": "2026-12-09T11:18:16.571847+00:00"
+        },
+        {
+          "concept_id": "tok",
+          "item_id": "bbe280d5-3823-4ef9-b6ae-55084b449311",
+          "bloom_level": "EVALUATE",
+          "is_correct": false,
+          "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+          "mastery_before": 0.1714,
+          "mastery_after": 0.1714,
+          "next_review_due": "2026-12-09T11:18:16.571878+00:00"
+        },
+        {
+          "concept_id": "emb",
+          "item_id": "c2b63ccc-ca53-43aa-ad52-48fe4c70ac8d",
+          "bloom_level": "REMEMBER",
+          "is_correct": true,
+          "misconception_id": null,
+          "mastery_before": 0.175,
+          "mastery_after": 0.5651,
+          "next_review_due": "2026-12-09T11:18:16.572075+00:00"
+        },
+        {
+          "concept_id": "emb",
+          "item_id": "b8931683-7540-4a23-b8c0-1272bbda2c5a",
+          "bloom_level": "UNDERSTAND",
+          "is_correct": true,
+          "misconception_id": null,
+          "mastery_before": 0.5651,
+          "mastery_after": 0.8759,
+          "next_review_due": "2026-12-09T11:18:16.572127+00:00"
+        },
+        {
+          "concept_id": "emb",
+          "item_id": "f6b7bbc4-cb61-4bc4-accd-7cd75648451f",
+          "bloom_level": "APPLY",
+          "is_correct": true,
+          "misconception_id": null,
+          "mastery_before": 0.8759,
+          "mastery_after": 0.9741,
+          "next_review_due": "2026-12-10T11:18:16.572166+00:00"
+        },
+        {
+          "concept_id": "emb",
+          "item_id": "295263fb-5373-4ab9-a298-5de3071581a4",
+          "bloom_level": "ANALYZE",
+          "is_correct": true,
+          "misconception_id": null,
+          "mastery_before": 0.9741,
+          "mastery_after": 0.995,
+          "next_review_due": "2026-12-10T11:18:16.572196+00:00"
+        },
+        {
+          "concept_id": "emb",
+          "item_id": "a537cf94-cb4d-4277-bb1d-d1cd7eba38e0",
+          "bloom_level": "EVALUATE",
+          "is_correct": true,
+          "misconception_id": null,
+          "mastery_before": 0.995,
+          "mastery_after": 0.9991,
+          "next_review_due": "2026-12-10T11:18:16.572241+00:00"
+        }
+      ]
+    },
+    "2_grading_essay_v2": {
+      "score": 4.08,
+      "max_score": 10.0,
+      "percentage": 40.8,
+      "feedback": "تقييم آلي متعدد المعايير: التغطية 20%، البنية 78%، أفعال بلوم 40%، التماسك 82%."
+    },
+    "3_mastery_per_concept": {
+      "tok": {
+        "bkt_p_mastery": 0.1714,
+        "level": "UNLEARNED",
+        "next_review_due": "2026-12-09T11:18:16.571878+00:00",
+        "diagnosed_misconceptions": [
+          "MISC_SUPERFICIAL_REDUCTION"
+        ]
+      },
+      "emb": {
+        "bkt_p_mastery": 0.9991,
+        "level": "MASTERED",
+        "next_review_due": "2026-12-10T11:18:16.572241+00:00",
+        "diagnosed_misconceptions": []
+      },
+      "attn": {
+        "bkt_p_mastery": 0.175,
+        "level": "UNLEARNED",
+        "next_review_due": null,
+        "diagnosed_misconceptions": []
+      }
+    },
+    "4_next_review_scheduling": {
+      "tok": "2026-12-09T11:18:16.571878+00:00",
+      "emb": "2026-12-10T11:18:16.572241+00:00",
+      "attn": null
+    },
+    "5_error_diagnosis": [
+      {
+        "misconception_id": "MISC_SUPERFICIAL_REDUCTION",
+        "concept_id": "tok",
+        "confidence": 0.98,
+        "is_persistent": true,
+        "remediation_ar": "مقارنة تجريبية للأداء مع المفهوم وبدونه لإظهار أثره القابل للقياس."
+      }
+    ],
+    "6_next_session_plan": {
+      "total_minutes": null,
+      "steps": [
+        {
+          "order": 1,
+          "type": "REVIEW",
+          "concept_id": "attn",
+          "minutes": 6,
+          "reason_ar": "مراجعة مستحقة وفق جدولة FSRS لتثبيت الذاكرة قبل النسيان."
+        },
+        {
+          "order": 2,
+          "type": "REINFORCE",
+          "concept_id": "tok",
+          "minutes": 12,
+          "reason_ar": "مفهوم مفتوح لكن إتقانه دون العتبة؛ يحتاج تعزيزًا موجّهًا."
+        }
+      ]
+    }
+  },
+  "unified_report": {
+    "concepts_tracked": 3,
+    "average_mastery": 0.4485,
+    "due_now": 1,
+    "forecast_7_days": 7,
+    "persistent_misconceptions": 1,
+    "recommendations_ar": [
+      "ابدأ بـ 1 مراجعات مستحقة اليوم لتثبيت الذاكرة (FSRS).",
+      "عالج «الاختزال الشكلي» (ثقة التشخيص 98%): مقارنة تجريبية للأداء مع المفهوم وبدونه لإظهار أثره القابل للقياس."
+    ]
+  }
+}
