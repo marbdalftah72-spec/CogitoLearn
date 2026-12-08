@@ -8,6 +8,8 @@ Mapping linking incorrect options to specific cognitive misconceptions.
 
 import json
 import logging
+import os
+import re
 import uuid
 from typing import List, Dict, Optional
 
@@ -35,7 +37,7 @@ class MCQGenerator:
     with deterministic fallback generation.
     """
 
-    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite")):
         self.api_key = gemini_api_key
         self.model_name = model_name
         self._model = None
@@ -132,6 +134,8 @@ Do not include any markdown fences or preamble, output ONLY the raw JSON.
             lines = text.split("\n")
             text = "\n".join(lines[1:-1])
 
+        # models sometimes emit raw newlines/tabs inside JSON strings
+        text = re.sub(r"[\x00-\x1f]", " ", text)
         data = json.loads(text)
         span_ids = [s.span_id for s in evidence_spans]
 

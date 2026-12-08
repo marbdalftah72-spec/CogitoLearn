@@ -8,6 +8,8 @@ evidence-grounded essay evaluation with granular diagnostic feedback.
 
 import json
 import logging
+import os
+import re
 import uuid
 from typing import List, Dict, Optional
 from pydantic import BaseModel, Field
@@ -45,7 +47,7 @@ class EssayEvaluator:
     Handles essay question generation and automated rubric grading.
     """
 
-    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.5-flash-lite")):
         self.api_key = gemini_api_key
         self.model_name = model_name
         self._model = None
@@ -167,6 +169,8 @@ Do not wrap in markdown or backticks. Output raw JSON only.
             lines = text.split("\n")
             text = "\n".join(lines[1:-1])
 
+        # models sometimes emit raw newlines/tabs inside JSON strings
+        text = re.sub(r"[\x00-\x1f]", " ", text)
         data = json.loads(text)
 
         total_max = sum(r.max_score for r in question.rubric)
