@@ -136,3 +136,104 @@ def test_engine_without_memory_service_returns_nothing():
     engine = RAGEngine(memory_service=None, llm=StubLLM())
     assert engine.retrieve("attention") == []
     assert engine.get_all_chunks() == []
+
+
+# --- lecture scoping, source details and abstention signalling ------------
+
+TWO_LECTURES = [
+    SimpleNamespace(payload={"chunk_id": 1, "text": "Attention weighs every token.", "lecture_id": "lec_a"}, score=0.91),
+    SimpleNamespace(payload={"chunk_id": 2, "text": "Softmax turns scores into weights.", "lecture_id": "lec_a"}, score=0.72),
+    SimpleNamespace(payload={"chunk_id": 1, "text": "Gradient descent updates the weights.", "lecture_id": "lec_b"}, score=0.88),
+]
+
+
+class ScopedFakeQdrant(FakeQdrant):
+    """Records the lecture filter and honours it the way a real store would."""
+
+    def __init__(self, points, honour_filter=True):
+        super().__init__(points)
+        self.filters = []
+        self.honour_filter = honour_filter
+
+    @staticmethod
+    def lecture_filter(scope):
+        return {"lecture_id": scope}
+
+    def search(self, collection_name, query_vector, limit=3, score_threshold=None, query_filter=None):
+        self.filters.append(query_filter)
+        self.thresholds.append(score_threshold)
+        points = self.points
+        if query_filter is not None and self.honour_filter:
+            points = [p for p in points if p.payload.get("lecture_id") == query_filter["lecture_id"]]
+        return points[:limit]
+
+
+def build_scoped(points=TWO_LECTURES, honour_filter=True, **llm_kwargs):
+    memory = FakeMemory(points, backend="gemini")
+    memory.qdrant = ScopedFakeQdrant(points, honour_filter=honour_filter)
+    engine = RAGEngine(memory_service=memory, llm=StubLLM(**llm_kwargs))
+    return engine, memory
+
+
+def test_answer_query_scopes_retrieval_to_the_lecture():
+    engine, memory = build_scoped()
+
+    result = engine.answer_query("what does attention weigh?", lecture_id="lec_b")
+
+    assert memory.qdrant.filters == [{"lecture_id": "lec_b"}]
+    assert result["sources"] == [1]
+    assert result["source_details"][0]["lecture_id"] == "lec_b"
+
+
+def test_default_lecture_searches_the_whole_index():
+    engine, memory = build_scoped()
+
+    engine.answer_query("what does attention weigh?", lecture_id="default")
+
+    assert memory.qdrant.filters == [None]
+
+
+def test_a_store_that_ignores_the_filter_cannot_mix_lectures():
+    engine, _ = build_scoped(honour_filter=False)
+
+    result = engine.answer_query("what does attention weigh?", lecture_id="lec_b")
+
+    assert result["source_details"]
+    assert all(d["lecture_id"] == "lec_b" for d in result["source_details"])
+
+
+def test_source_details_identify_lecture_chunk_score_and_text():
+    engine, _ = build()
+
+    detail = engine.ask("what does attention weigh?")["source_details"][0]
+
+    assert detail["chunk_id"] == 1
+    assert detail["score"] == pytest.approx(0.91)
+    assert "Attention weighs" in detail["snippet"]
+
+
+def test_empty_retrieval_is_flagged_as_no_evidence():
+    engine, _ = build(points=[])
+
+    result = engine.ask("what does attention weigh?")
+
+    assert result["abstained"] is True
+    assert result["abstain_reason"] == "no_evidence"
+
+
+def test_ungrounded_answer_is_flagged_as_not_grounded():
+    engine, _ = build(grounded=False)
+
+    result = engine.ask("what does attention weigh?")
+
+    assert result["abstained"] is True
+    assert result["abstain_reason"] == "not_grounded"
+
+
+def test_out_of_scope_is_flagged():
+    engine, _ = build(route="out_of_scope")
+
+    result = engine.ask("what is the weather tomorrow?")
+
+    assert result["abstained"] is True
+    assert result["abstain_reason"] == "out_of_scope"

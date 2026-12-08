@@ -60,12 +60,32 @@ class QdrantManager:
             points=points
         )
 
-    def search(self, collection_name: str, query_vector: List[float], limit: int = 3, score_threshold: Optional[float] = None):
+    @staticmethod
+    def lecture_filter(lecture_id: str) -> models.Filter:
+        """Payload filter that restricts a search to one lecture."""
+        return models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="lecture_id",
+                    match=models.MatchValue(value=lecture_id),
+                )
+            ]
+        )
+
+    def search(
+        self,
+        collection_name: str,
+        query_vector: List[float],
+        limit: int = 3,
+        score_threshold: Optional[float] = None,
+        query_filter: Optional[models.Filter] = None,
+    ):
         return self.client.query_points(
             collection_name=collection_name,
             query=query_vector,
             limit=limit,
             score_threshold=score_threshold,
+            query_filter=query_filter,
             with_payload=True
         ).points
 

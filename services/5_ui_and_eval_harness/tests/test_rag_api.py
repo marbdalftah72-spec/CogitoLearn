@@ -72,3 +72,36 @@ def test_upload_then_chat_answers_instead_of_500(client):
 def test_chat_does_not_return_500_on_an_empty_index(client):
     response = client.post("/rag/chat", json={"question": "What is the weather tomorrow?"})
     assert response.status_code == 200
+
+
+def test_chat_forwards_the_lecture_to_retrieval(client, monkeypatch):
+    from api_routes import rag_router
+
+    seen = {}
+
+    class StubEngine:
+        def answer_query(self, question, lecture_id="default"):
+            seen["lecture_id"] = lecture_id
+            return {
+                "route": "qa",
+                "answer": "scoped answer",
+                "verified": True,
+                "sources": [1],
+                "source_details": [
+                    {"lecture_id": lecture_id, "chunk_id": 1, "score": 1.0, "snippet": "x"}
+                ],
+                "abstained": False,
+                "abstain_reason": None,
+            }
+
+    monkeypatch.setattr(rag_router, "rag_engine", StubEngine())
+
+    response = client.post(
+        "/rag/chat", json={"question": "scoping probe 8f2c", "lecture_id": "lec_x"}
+    )
+
+    assert response.status_code == 200, response.text
+    assert seen["lecture_id"] == "lec_x"
+    body = response.json()
+    assert body["source_details"][0]["lecture_id"] == "lec_x"
+    assert body["abstained"] is False
