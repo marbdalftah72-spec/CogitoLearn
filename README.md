@@ -54,13 +54,27 @@ pip install -r requirements.txt
 ```
 
 ### 2. إعداد المتغيرات البيئية:
-انسخ ملف الإعدادات النموذجي:
+انسخ الملف النموذجي إلى **جذر المشروع** (السيرفر يقرأ `.env` من الجذر تلقائيًا):
 ```bash
-cp configs/.env.example configs/.env
+cp configs/.env.example .env
 ```
-وقم بإدخال مفتاح `GOOGLE_API_KEY` الخاص بـ Gemini.
+| المتغير | مطلوب؟ | الوظيفة |
+|---|---|---|
+| `GEMINI_API_KEY` | نعم (أو `GROQ_API_KEY`) | مفتاح Google AI Studio. يُستخدم للتوليد **والـembeddings**. |
+| `GEMINI_MODEL` | لا | موديل التوليد في الـRAG/الـsummarize. الافتراضي `gemini-3.5-flash-lite`. |
+| `GEMINI_TEXT_MODEL` | لا | موديل توليد أسئلة بلوم وتقييم المقالي. الافتراضي `gemini-3.5-flash-lite`. |
+| `GEMINI_EMBED_MODEL` | لا | موديل الـembeddings. الافتراضي `models/gemini-embedding-001`. |
+| `GROQ_API_KEY` | لا | بديل مجاني للتوليد لو مفيش مفتاح Gemini. |
+| `LLM_PROVIDER` | لا | `gemini` أو `groq` لإجبار مزوّد معيّن. |
 
-### 3. تشغيل واجهة النظام:
+> **مهم:** موديلات مثل `gemini-1.5-flash` و`gemini-2.5-flash` بقت مقفولة للمفاتيح الجديدة (404)، عشان كده الافتراضي `gemini-3.5-flash-lite`. لو المفتاح مش قادر على `embedContent`، البايبلاين بينزل على embedder محلي (lexical) مع تحذير في اللوج بدل ما يرمي 500، والبحث بيبقى بالكلمات مش بالمعنى.
+
+### 3. مسار تشغيل واحد (كل الخدمات خلف بوابة واحدة):
 ```bash
-streamlit run services/5_ui_and_eval_harness/app.py
+cd services/5_ui_and_eval_harness
+python -m uvicorn server:app --host 127.0.0.1 --port 8060
 ```
+- فحص سريع: `curl http://127.0.0.1:8060/health` → `{"status":"ok","llm_mode":"gemini"}` (`llm_mode` بيقولك المزوّد الفعلي).
+- واجهة تجريبية اختيارية: `streamlit run services/5_ui_and_eval_harness/app.py`
+- تشغيل كل الاختبارات: `python -m pytest tests services --ignore=services/1_ingestion_pipeline`
+  (خدمة 1 محتاجة `docling` و`Pillow` و`whisperx` عشان تتجمّع أصلًا.)

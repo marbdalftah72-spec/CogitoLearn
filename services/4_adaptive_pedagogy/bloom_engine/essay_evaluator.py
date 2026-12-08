@@ -32,6 +32,18 @@ from common.contracts import (
 logger = logging.getLogger(__name__)
 
 
+def _loads_lenient(text: str):
+    """Parse model JSON, tolerating raw control chars and invalid escapes."""
+    text = re.sub(r"[\x00-\x1f]", " ", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Gemini sometimes emits Windows paths or LaTeX-ish backslashes that are
+        # not valid JSON escapes; double them and try once more.
+        fixed = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', text)
+        return json.loads(fixed)
+
+
 class EssayEvaluationResult(BaseModel):
     total_score: float
     max_score: float
@@ -169,9 +181,7 @@ Do not wrap in markdown or backticks. Output raw JSON only.
             lines = text.split("\n")
             text = "\n".join(lines[1:-1])
 
-        # models sometimes emit raw newlines/tabs inside JSON strings
-        text = re.sub(r"[\x00-\x1f]", " ", text)
-        data = json.loads(text)
+        data = _loads_lenient(text)
 
         total_max = sum(r.max_score for r in question.rubric)
         crit_scores = data.get("criterion_scores", {})

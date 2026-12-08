@@ -31,6 +31,18 @@ from common.contracts import (
 logger = logging.getLogger(__name__)
 
 
+def _loads_lenient(text: str):
+    """Parse model JSON, tolerating raw control chars and invalid escapes."""
+    text = re.sub(r"[\x00-\x1f]", " ", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Gemini sometimes emits Windows paths or LaTeX-ish backslashes that are
+        # not valid JSON escapes; double them and try once more.
+        fixed = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', text)
+        return json.loads(fixed)
+
+
 class MCQGenerator:
     """
     Generates diagnostically-mapped MCQ questions using Gemini models
@@ -134,9 +146,7 @@ Do not include any markdown fences or preamble, output ONLY the raw JSON.
             lines = text.split("\n")
             text = "\n".join(lines[1:-1])
 
-        # models sometimes emit raw newlines/tabs inside JSON strings
-        text = re.sub(r"[\x00-\x1f]", " ", text)
-        data = json.loads(text)
+        data = _loads_lenient(text)
         span_ids = [s.span_id for s in evidence_spans]
 
         questions = []
