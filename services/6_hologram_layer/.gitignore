@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+session_log.jsonl
+static/assets/*.vrm
