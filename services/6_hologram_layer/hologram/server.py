@@ -128,3 +128,12 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# لما الباك-إند يقع: 503 برسالة واضحة بدل 500
+from fastapi.responses import JSONResponse
+
+
+@app.exception_handler(GatewayUnavailable)
+async def _gateway_unavailable_handler(request, exc):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
