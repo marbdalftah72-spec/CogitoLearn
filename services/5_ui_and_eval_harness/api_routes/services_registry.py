@@ -471,7 +471,9 @@ class Service1IngestionAdapter:
                 audio_mod = importlib.import_module("src.ingestion.audio_loader")
             except ImportError as exc:
                 raise MissingDependencyError("whisperx", "audio transcription", exc) from exc
-            self._audio_loader = audio_mod.AudioLoader()
+            self._audio_loader = audio_mod.AudioLoader(
+                model_name=os.getenv("WHISPER_MODEL", "small")
+            )
         return self._audio_loader
 
     def _get_video_loader(self) -> Any:

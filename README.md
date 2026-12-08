@@ -66,6 +66,7 @@ cp configs/.env.example .env
 | `GEMINI_MODEL` | لا | موديل التوليد في الـRAG/الـsummarize. الافتراضي `gemini-3.5-flash-lite`. |
 | `GEMINI_TEXT_MODEL` | لا | موديل توليد أسئلة بلوم وتقييم المقالي. الافتراضي `gemini-3.5-flash-lite`. |
 | `GEMINI_EMBED_MODEL` | لا | موديل الـembeddings. الافتراضي `models/gemini-embedding-001`. |
+| `WHISPER_MODEL` | لا | موديل تفريغ الصوت في الخدمة ١ (`tiny`/`small`/`medium`). الافتراضي `small`؛ على جهاز بـ2GB RAM استخدم `tiny`. |
 | `GROQ_API_KEY` | لا | بديل مجاني للتوليد لو مفيش مفتاح Gemini. |
 | `LLM_PROVIDER` | لا | `gemini` أو `groq` لإجبار مزوّد معيّن. |
 
@@ -89,5 +90,18 @@ curl -s -X POST http://127.0.0.1:8060/rag/chat -H "Content-Type: application/jso
 - **ملاحظة عن التبعيات:** `docling` و`whisperx` و`opencv-python` تقيلة (بتسحب torch) ومحتاجة بس لـDOCX/PPTX والصوت والفيديو. النص وPDF شغالين من غيرها؛ ولو حاولت ترفع حاجة محتاجة حزمة ناقصة بيرجع **503** باسم الحزمة.
 - واجهة تجريبية اختيارية: `streamlit run services/5_ui_and_eval_harness/app.py`
 - طبقة الهولوجرام: `cd services/6_hologram_layer && python sim/simulate_session.py --url http://127.0.0.1:8060 --lecture-id <id>` (الـgateway لازم يكون شغال)
+- **متطلب نظام للصوت/الفيديو:** `ffmpeg` و`ffprobe` لازم يكونوا على `PATH` (الخدمة ١ بتستدعيهم لاستخراج الصوت والإطارات).
+
+### 4. المسارات المتجرّبة فعليًا (بنتيجة مقاسة)
+
+| المسار | الملف | النتيجة |
+|---|---|---|
+| نص → فهرسة → سؤال | `data/samples/sample_lecture.txt` | 200، إجابة `verified=true` بمصادر `[1,3,2]` |
+| PDF → نص (pypdfium2) | `NLP_proposal.pdf` | 200، 5 chunks |
+| DOCX → نص (docling) | ملف Word حقيقي | 200، 17 chunk |
+| **صوت → نص** (whisperx) | WAV 20 ثانية | **200 في 12 ثانية**، 4 مقاطع `ASR_SPAN` بالنص والزمن، ثم إجابة `verified=true` بمصدر `[1]` |
+| **فيديو → نص** (cv2 + ffmpeg + whisperx) | MP4 20 ثانية | **200 في 10 ثوانٍ**، 6 مقاطع: 2 `VIDEO_FRAME` + 4 `ASR_SPAN` |
+| نص → صوت | خدمة ٦ (`static/voice.js`) | النطق عبر `speechSynthesis` في المتصفح (عربي/إنجليزي) |
+
 - تشغيل كل الاختبارات: `python -m pytest tests services --ignore=services/1_ingestion_pipeline`
   (خدمة 1 محتاجة `docling` و`Pillow` و`whisperx` عشان تتجمّع أصلًا.)
