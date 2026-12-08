@@ -24,6 +24,7 @@ CogitoLearn/
 │   ├── 3_router_and_verifier/            # 3. توجيه الاستعلامات، وتنسيق RAG، وبوابة التحقق (NLI + SymPy)
 │   ├── 4_adaptive_pedagogy/              # 4. بنوك أسئلة بلوم، وتشخيص الأخطاء، ونمذجة الطالب (BKT + FSRS)
 │   └── 5_ui_and_eval_harness/            # 5. واجهة الاستخدام، واجهات FastAPI، ومحرك التجارب المعيارية
+│   └── 6_hologram_layer/                # 6. طبقة الهولوجرام: أفاتار + هرم عرض + محاكي جلسة (اختيارية)
 │
 ├── data/                                 # مجلد بيانات المحاضرات التجريبية
 ├── configs/                              # إعدادات النظام ومفاتيح التشغيل
@@ -41,6 +42,7 @@ CogitoLearn/
 | **3. Router & Verifier** | RAG & Verification Engineer | `Query` + `StudentState` | `VerifiedResponse` | Adaptive Router, mDeBERTa NLI, SymPy |
 | **4. Adaptive Pedagogy** | Pedagogy Engineer | `ConceptID` + `EvidenceSpans` | `BloomBank` + `MasteryState` | Bloom Taxonomy, BKT, FSRS-4.5 |
 | **5. System & UI** | System Engineer | مخرجات كافة الخدمات | `FastAPI` + Interactive UI | FastAPI, Streamlit, OpenTelemetry |
+| **6. Hologram Layer** | Hologram / Hardware | `/rag/chat` من الخدمة ٣ | أفاتار + هرم عرض + `session_log.jsonl` | FastAPI + WebSocket, Three.js |
 
 ---
 
@@ -76,5 +78,6 @@ python -m uvicorn server:app --host 127.0.0.1 --port 8060
 ```
 - فحص سريع: `curl http://127.0.0.1:8060/health` → `{"status":"ok","llm_mode":"gemini"}` (`llm_mode` بيقولك المزوّد الفعلي).
 - واجهة تجريبية اختيارية: `streamlit run services/5_ui_and_eval_harness/app.py`
+- طبقة الهولوجرام: `cd services/6_hologram_layer && python sim/simulate_session.py --url http://127.0.0.1:8060 --lecture-id <id>` (الـgateway لازم يكون شغال)
 - تشغيل كل الاختبارات: `python -m pytest tests services --ignore=services/1_ingestion_pipeline`
   (خدمة 1 محتاجة `docling` و`Pillow` و`whisperx` عشان تتجمّع أصلًا.)
