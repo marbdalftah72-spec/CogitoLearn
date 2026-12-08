@@ -8,6 +8,7 @@ from typing import Any, Dict
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 
 from api_routes.services_registry import (
+    MissingDependencyError,
     ingestion_pipeline,
     lecture_store,
     memory_service,
@@ -86,9 +87,12 @@ async def upload_lecture(
             },
         )
 
-        doc_ast = ingestion_pipeline.ingest_media(**ingest_args)
-        if inspect.isawaitable(doc_ast):
-            doc_ast = await doc_ast
+        try:
+            doc_ast = ingestion_pipeline.ingest_media(**ingest_args)
+            if inspect.isawaitable(doc_ast):
+                doc_ast = await doc_ast
+        except MissingDependencyError as exc:
+            raise HTTPException(status_code=503, detail=str(exc)) from exc
 
         raw_spans = (
             getattr(doc_ast, "spans", None)

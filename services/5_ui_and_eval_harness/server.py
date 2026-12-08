@@ -31,6 +31,14 @@ app.include_router(rag_router)
 app.include_router(pedagogy_router)
 
 
+@app.get("/services", tags=["System"])
+def services_status():
+    """Every service the gateway is wired to, and what each one can currently do."""
+    from api_routes.services_registry import services_status as _status
+
+    return _status()
+
+
 @app.get("/health", tags=["System"])
 def health_check():
     from api_routes.services_registry import rag_engine

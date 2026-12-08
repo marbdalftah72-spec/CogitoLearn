@@ -360,6 +360,84 @@ class UnifiedLLMAdapter:
             return None
 
 
+class MissingDependencyError(RuntimeError):
+    """A Service 1 format needs an optional package that is not installed."""
+
+    def __init__(self, package: str, feature: str, cause: Optional[BaseException] = None) -> None:
+        self.package = package
+        self.feature = feature
+        super().__init__(
+            f"{feature} needs the '{package}' package, which is not installed. "
+            f"Install it with: pip install {package}"
+        )
+        self.__cause__ = cause
+
+
+def _has_module(name: str) -> bool:
+    try:
+        importlib.import_module(name)
+        return True
+    except Exception:  # noqa: BLE001 - any import failure means "not usable here"
+        return False
+
+
+def services_status() -> Dict[str, Any]:
+    """One row per service: is it wired into the gateway, and what can it do."""
+    pdf_ok = _has_module("pypdfium2")
+    docling_ok = _has_module("docling")
+    whisper_ok = _has_module("whisperx")
+    cv_ok = _has_module("cv2")
+
+    formats = {"txt": True, "pdf": pdf_ok, "docx": docling_ok, "pptx": docling_ok,
+               "audio": whisper_ok, "video": whisper_ok and cv_ok}
+    s1_ready = sum(1 for v in formats.values() if v)
+
+    missing = []
+    if not docling_ok:
+        missing.append("docling (docx/pptx)")
+    if not whisper_ok:
+        missing.append("whisperx (audio)")
+    if not cv_ok:
+        missing.append("opencv-python (video)")
+
+    provider = "none"
+    try:
+        provider, _ = llm_adapter._resolve_provider()
+    except Exception:  # noqa: BLE001
+        provider = "none"
+
+    return {
+        "services": [
+            {
+                "service": "1_ingestion_pipeline",
+                "status": "ready" if s1_ready == len(formats) else ("degraded" if s1_ready else "unavailable"),
+                "detail": "formats: " + ", ".join(f"{k}={'yes' if v else 'no'}" for k, v in formats.items()),
+                "missing_dependencies": missing,
+            },
+            {
+                "service": "2_memory_and_pkg",
+                "status": "ready" if memory_service is not None else "unavailable",
+                "detail": "hierarchical index + PKG (" + ("remote qdrant" if getattr(memory_service.qdrant, "url", None) else "local in-process qdrant") + ")",
+            },
+            {
+                "service": "3_router_and_verifier",
+                "status": "ready" if rag_engine is not None else "unavailable",
+                "detail": f"routing + RAG + NLI/SymPy verification, llm_provider={provider}",
+            },
+            {
+                "service": "4_adaptive_pedagogy",
+                "status": "ready" if pedagogy_coordinator is not None else "unavailable",
+                "detail": "Bloom banks, BKT + FSRS mastery, v2 deterministic essay grading",
+            },
+            {
+                "service": "5_ui_and_eval_harness",
+                "status": "ready",
+                "detail": "FastAPI gateway: /ingestion, /rag, /pedagogy, /health, /services",
+            },
+        ]
+    }
+
+
 class Service1IngestionAdapter:
     # Connects uploaded files to Service 1's loaders. PDFs go through
     # pypdfium2 first and fall back to Gemini when no text is found.
@@ -378,7 +456,10 @@ class Service1IngestionAdapter:
     def _get_doc_loader(self) -> Any:
         if self._doc_loader is None:
             self._ensure_service1_path()
-            loader_mod = importlib.import_module("src.ingestion.document_loader")
+            try:
+                loader_mod = importlib.import_module("src.ingestion.document_loader")
+            except ImportError as exc:
+                raise MissingDependencyError("docling", "DOCX/PPTX extraction", exc) from exc
             image_dir = os.path.join(ROOT_DIR, "data", "processed", "extracted_images")
             self._doc_loader = loader_mod.DocumentLoader(image_output_dir=image_dir)
         return self._doc_loader
@@ -386,14 +467,20 @@ class Service1IngestionAdapter:
     def _get_audio_loader(self) -> Any:
         if self._audio_loader is None:
             self._ensure_service1_path()
-            audio_mod = importlib.import_module("src.ingestion.audio_loader")
+            try:
+                audio_mod = importlib.import_module("src.ingestion.audio_loader")
+            except ImportError as exc:
+                raise MissingDependencyError("whisperx", "audio transcription", exc) from exc
             self._audio_loader = audio_mod.AudioLoader()
         return self._audio_loader
 
     def _get_video_loader(self) -> Any:
         if self._video_loader is None:
             self._ensure_service1_path()
-            video_mod = importlib.import_module("src.ingestion.video_loader")
+            try:
+                video_mod = importlib.import_module("src.ingestion.video_loader")
+            except ImportError as exc:
+                raise MissingDependencyError("opencv-python", "video frame extraction", exc) from exc
             self._video_loader = video_mod.VideoLoader(audio_loader=self._get_audio_loader())
         return self._video_loader
 
