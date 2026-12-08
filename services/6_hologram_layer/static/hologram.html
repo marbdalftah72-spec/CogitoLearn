@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الشاشة والهرم — CogitoLearn</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #board{position:fixed;inset:0}
+  .view{position:absolute;transform-origin:center center;overflow:hidden}
+  .view iframe{width:100%;height:100%;border:0;display:block;background:#000}
+  #guides{position:fixed;inset:0;pointer-events:none;display:none}
+  #guides .sq{position:absolute;border:1px dashed #2f6bff;box-sizing:border-box}
+  #guides .lbl{position:absolute;color:#2f6bff;font:11px system-ui}
+  #hud{position:fixed;bottom:8px;left:8px;color:#4a4a5e;font:11px system-ui;direction:rtl}
+  #hud b{color:#8a8aa0}
+</style>
+</head>
+<body>
+  <div id="board"></div>
+  <div id="guides"></div>
+  <div id="hud">الشاشة · <b id="size">—</b> · <b id="state">idle</b> · <span>G للإرشادات</span></div>
+  <script type="module" src="./hologram.js"></script>
+</body>
+</html>

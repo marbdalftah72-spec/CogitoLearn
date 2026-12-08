@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>CogitoLearn Hologram — الأجزاء الخمسة</title>
+<style>
+  body{background:#0b0b0f;color:#e8e8ee;font-family:system-ui,Segoe UI,Tahoma,sans-serif;margin:0;padding:32px}
+  h1{font-size:22px;margin:0 0 6px}
+  p.sub{color:#9a9aa8;margin:0 0 24px;font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:1000px}
+  a.card{display:block;background:#14141c;border:1px solid #24243a;border-radius:12px;padding:16px;color:#e8e8ee;text-decoration:none}
+  a.card:hover{border-color:#4b5cff}
+  .t{font-weight:700;margin-bottom:6px}
+  .d{color:#9a9aa8;font-size:13px;line-height:1.5}
+  code{background:#1d1d2b;padding:2px 6px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+  <h1>CogitoLearn Hologram — طبقة الهاردوير</h1>
+  <p class="sub">أربع شاشات بتتكلم مع بعضها على نفس الناقل (WebSocket) ومع باك-إند CogitoLearn عن طريق <code>/api/ask</code>.</p>
+  <div class="grid">
+    <a class="card" href="/static/voice.html"><div class="t">٣) الصوت والمحادثة — نور</div><div class="d">ميكروفون، تحويل الكلام لنص، رد صوتي، وحالات Listening / Thinking / Speaking.</div></a>
+    <a class="card" href="/static/avatar.html"><div class="t">١) الأفاتار — محمد</div><div class="d">شخصية ثلاثية الأبعاد بتعبيرات وجه وحالة كلام. بتحمّل <code>assets/avatar.vrm</code> لو موجود.</div></a>
+    <a class="card" href="/static/hologram.html"><div class="t">٢) الشاشة والهرم — محمد علاء</div><div class="d">أربع نسخ من الشخصية في الأربع جهات، خلفية سوداء، وقلب رأسي جاهز للانعكاس.</div></a>
+    <a class="card" href="/static/integration.html"><div class="t">٥) التجميع والاختبار — يمنى</div><div class="d">اختبار كامل: شاشة + أفاتار + صوت + RAG، وسجل الأخطاء والزمن.</div></a>
+  </div>
+</body>
+</html>
