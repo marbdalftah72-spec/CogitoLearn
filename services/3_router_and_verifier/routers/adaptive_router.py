@@ -34,7 +34,17 @@ class AdaptiveRouter:
             
         # Fallback heuristic
         q = question.lower()
-        if any(w in q for w in ["summarize the lecture", "summary of the lecture", "لخص المحاضرة", "لخص كل"]):
+        if any(
+            w in q
+            for w in [
+                "summarize the lecture",
+                "summary of the lecture",
+                "whole lecture",
+                "entire lecture",
+                "لخص المحاضرة",
+                "لخص كل",
+            ]
+        ):
             return {"route": "summarize_all", "topic": ""}
         if any(w in q for w in ["summar", "لخص", "تلخيص"]):
             return {"route": "summarize_topic", "topic": question}
