@@ -35,7 +35,7 @@ class MCQGenerator:
     with deterministic fallback generation.
     """
 
-    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-3.5-flash-lite"):
         self.api_key = gemini_api_key
         self.model_name = model_name
         self._model = None
@@ -83,6 +83,29 @@ class MCQGenerator:
                 num_questions=questions_per_level,
             )
         return bank
+
+    @staticmethod
+    def _validate_mcq_data(data, num_questions):
+        if not isinstance(data, list):
+            raise ValueError("MCQ output must be a JSON list.")
+        if len(data) != num_questions:
+            raise ValueError("Incorrect number of generated questions.")
+        for item in data:
+            options = item.get("options")
+            if not isinstance(options, list) or len(options) != 4:
+                raise ValueError("Each MCQ must contain exactly 4 options.")
+            correct = [o for o in options if o.get("is_correct") is True]
+            if len(correct) != 1:
+                raise ValueError("Each MCQ must have exactly one correct answer.")
+            for option in options:
+                if not option.get("text", "").strip():
+                    raise ValueError("Empty MCQ option.")
+                if option.get("is_correct") is False:
+                    if not option.get("misconception_id"):
+                        raise ValueError("Missing misconception ID.")
+                    if not option.get("misconception_explanation"):
+                        raise ValueError("Missing misconception explanation.")
+        return data
 
     def _generate_with_gemini(
         self,
@@ -132,7 +155,11 @@ Do not include any markdown fences or preamble, output ONLY the raw JSON.
             lines = text.split("\n")
             text = "\n".join(lines[1:-1])
 
-        data = json.loads(text)
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            data = json.loads(text, strict=False)
+        data = self._validate_mcq_data(data, num_questions)
         span_ids = [s.span_id for s in evidence_spans]
 
         questions = []

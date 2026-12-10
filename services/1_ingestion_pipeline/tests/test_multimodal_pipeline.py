@@ -1,4 +1,3 @@
-
 import json
 import tempfile
 import unittest
@@ -6,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import MagicMock
 
+from src.ingestion.fingerprinting import FingerprintingEngine
 from src.ingestion.multimodal_pipeline import MultimodalPipeline
 from src.ingestion.schemas import (
     UnifiedDocumentAST,
@@ -48,6 +48,7 @@ def make_pipeline():
     pipeline.document_loader = MagicMock()
     pipeline.audio_loader = MagicMock()
     pipeline.video_loader = MagicMock()
+    pipeline.fingerprinting_engine = FingerprintingEngine()
 
     pipeline.vision_processor = MagicMock()
     pipeline.vision_processor.SUPPORTED_EXTENSIONS = {

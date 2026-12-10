@@ -34,3 +34,24 @@ app.include_router(pedagogy_router)
 @app.get("/health", tags=["System"])
 def health_check():
     return {"status": "ok", "service": "cogitolearn-gateway"}
+
+from fastapi import Body
+from api_routes.services_registry import load_student_workspace, save_student_workspace, append_workspace_event
+
+
+@app.get("/workspace/{student_id}/{course_id}")
+def get_workspace(student_id: str, course_id: str):
+    return load_student_workspace(student_id, course_id)
+
+
+@app.post("/workspace/{student_id}/{course_id}/append")
+def post_workspace_event(student_id: str, course_id: str, body: dict = Body(...)):
+    section = str(body.get("section") or "lectures")
+    payload = body.get("payload") if isinstance(body.get("payload"), dict) else {"data": body.get("payload")}
+    return append_workspace_event(student_id, course_id, section, payload)
+
+
+@app.post("/workspace/{student_id}/{course_id}")
+def put_workspace(student_id: str, course_id: str, body: dict = Body(...)):
+    save_student_workspace(student_id, course_id, body if isinstance(body, dict) else {})
+    return load_student_workspace(student_id, course_id)

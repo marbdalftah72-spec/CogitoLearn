@@ -54,8 +54,21 @@ async def upload_lecture(
     course_id: str = Form(default="NLP_101"),
 ) -> Dict[str, Any]:
     filename = file.filename or "lecture.pdf"
-    content_type = file.content_type or "application/pdf"
-    suffix = os.path.splitext(filename)[1]
+    content_type = file.content_type or "application/octet-stream"
+    suffix = os.path.splitext(filename)[1].lower()
+
+    allowed_extensions = {
+        ".pdf", ".docx", ".pptx", ".txt", ".md",
+        ".mp3", ".wav", ".m4a", ".ogg", ".flac",
+        ".mp4", ".mkv", ".mov", ".avi", ".webm",
+    }
+
+    if suffix not in allowed_extensions:
+        raise HTTPException(
+            status_code=415,
+            detail=f"Unsupported file extension: {suffix or 'none'}",
+        )
+
     tmp_path = None
 
     try:

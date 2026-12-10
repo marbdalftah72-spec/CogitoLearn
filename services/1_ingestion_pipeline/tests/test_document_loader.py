@@ -18,7 +18,7 @@ from src.ingestion.schemas import MediaModality
 # TEST CONFIGURATION
 # ==================================================
 
-PDF_PATH = Path("data/raw/sample_lecture.pdf")
+PDF_PATH = Path("services/1_ingestion_pipeline/data/raw/Tests/sample_lecture.pdf")
 
 
 class TestDocumentLoader(unittest.TestCase):

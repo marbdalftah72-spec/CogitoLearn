@@ -1,18 +1,19 @@
+"""
+Audio Loader & Transcription Module.
+Registers safe serialization globals for PyTorch 2.6+ before loading
+Pyannote / WhisperX / OmegaConf checkpoints.
+"""
 
-# ==================================================
-# CogitoLearn - Audio Ingestion Engine
-# File: audio_loader.py
-# WhisperX + Word-Level Alignment + Unified AST
-# ==================================================
-
-from pathlib import Path
+import logging
+from collections import defaultdict
 from math import floor, ceil, isfinite
+from pathlib import Path
 from typing import Optional, Any
 
+import torch
 import whisperx
 
 from src.ingestion.fingerprinting import FingerprintingEngine
-
 from src.ingestion.schemas import (
     MediaModality,
     ContentType,
@@ -20,6 +21,60 @@ from src.ingestion.schemas import (
     IngestedElement,
     UnifiedDocumentAST,
 )
+
+logger = logging.getLogger(__name__)
+
+
+def _register_safe_globals() -> None:
+    """Allowlist trusted globals required by Pyannote / Lightning / OmegaConf checkpoints."""
+    add_safe = getattr(torch.serialization, "add_safe_globals", None)
+    if not callable(add_safe):
+        return
+
+    candidates = [
+        list,
+        dict,
+        int,
+        defaultdict,
+        Any,
+    ]
+
+    optional_imports = [
+        ("torch.torch_version", "TorchVersion"),
+        ("omegaconf.listconfig", "ListConfig"),
+        ("omegaconf.dictconfig", "DictConfig"),
+        ("omegaconf.base", "ContainerMetadata"),
+        ("omegaconf.base", "Metadata"),
+        ("omegaconf.nodes", "AnyNode"),
+        ("pyannote.audio.core.model", "Introspection"),
+        ("pyannote.audio.core.task", "Specifications"),
+        ("pyannote.audio.core.task", "Problem"),
+        ("pyannote.audio.core.task", "Resolution"),
+    ]
+
+    for module_name, attr_name in optional_imports:
+        try:
+            mod = __import__(module_name, fromlist=[attr_name])
+            obj = getattr(mod, attr_name, None)
+            if obj is not None:
+                candidates.append(obj)
+        except Exception as exc:
+            logger.debug("Optional safe global %s.%s skipped: %s", module_name, attr_name, exc)
+
+    try:
+        add_safe(candidates)
+    except Exception as exc:
+        logger.warning("Failed to register PyTorch safe globals: %s", exc)
+
+
+_register_safe_globals()
+
+
+# ==================================================
+# CogitoLearn - Audio Ingestion Engine
+# File: audio_loader.py
+# WhisperX + Word-Level Alignment + Unified AST
+# ==================================================
 
 
 class AudioLoader:
