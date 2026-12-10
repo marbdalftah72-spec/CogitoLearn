@@ -1,61 +1,92 @@
-import os
 import logging
 from typing import List, Union
+
 import numpy as np
 
 logger = logging.getLogger(__name__)
 
+
 class BGEM3Embedder:
-    """
-    Embedding service using BAAI/bge-m3 model.
-    Supports dense vectors and batch encoding.
-    """
-    def __init__(self, model_name: str = "BAAI/bge-m3", device: str = None):
+    """BGE-M3 dense embedding service."""
+
+    MODEL_NAME = "BAAI/bge-m3"
+    EXPECTED_DIMENSION = 1024
+    MAX_LENGTH = 8192
+
+    def __init__(self, model_name: str = MODEL_NAME, device=None):
         self.model_name = model_name
         self.device = device
         self._model = None
 
     def _load_model(self):
         if self._model is None:
-            logger.info(f"Loading SentenceTransformer model: {self.model_name}")
-            from sentence_transformers import SentenceTransformer
-            self._model = SentenceTransformer(self.model_name, device=self.device)
+            from FlagEmbedding import BGEM3FlagModel
+
+            logger.info("Loading BGE-M3: %s", self.model_name)
+
+            kwargs = {"use_fp16": False}
+
+            if self.device:
+                kwargs["devices"] = [self.device]
+
+            self._model = BGEM3FlagModel(
+                self.model_name,
+                **kwargs
+            )
+
         return self._model
 
-    def encode(self, texts: Union[str, List[str]], normalize_embeddings: bool = True, batch_size: int = 32) -> np.ndarray:
-        model = self._load_model()
+    def encode(
+        self,
+        texts: Union[str, List[str]],
+        batch_size: int = 8,
+        normalize_embeddings: bool = True
+    ) -> np.ndarray:
+
         if isinstance(texts, str):
             texts = [texts]
-        embeddings = model.encode(
+
+        if not texts:
+            return np.empty(
+                (0, self.EXPECTED_DIMENSION),
+                dtype=np.float32
+            )
+
+        result = self._load_model().encode(
             texts,
-            normalize_embeddings=normalize_embeddings,
             batch_size=batch_size,
-            show_progress_bar=False
+            max_length=self.MAX_LENGTH
         )
-        return embeddings
+
+        vectors = np.asarray(
+            result["dense_vecs"],
+            dtype=np.float32
+        )
+
+        if vectors.ndim != 2:
+            raise RuntimeError(
+                f"Expected 2D embeddings, got shape {vectors.shape}"
+            )
+
+        if vectors.shape[1] != self.EXPECTED_DIMENSION:
+            raise RuntimeError(
+                f"Expected {self.EXPECTED_DIMENSION} dimensions, "
+                f"got {vectors.shape[1]}"
+            )
+
+        if normalize_embeddings:
+            norms = np.linalg.norm(
+                vectors,
+                axis=1,
+                keepdims=True
+            )
+
+            vectors = vectors / np.maximum(norms, 1e-12)
+
+        return vectors
 
     def encode_query(self, query: str) -> List[float]:
         return self.encode([query])[0].tolist()
 
     def get_embedding_dimension(self) -> int:
-        """Return the dimension of the vectors this embedder actually produces.
-
-        Measured from a real probe encoding so the vector store is always
-        sized to the model's true output (e.g. 768 for text-embedding-004),
-        not to an assumed constant. Falls back to the model's declared
-        dimension, then to 1024, if probing is not possible.
-        """
-        try:
-            probe = np.asarray(self.encode(["dimension probe"]), dtype=np.float32)
-            if probe.size:
-                return int(probe.shape[-1])
-        except Exception as exc:
-            logger.warning(f"Embedding dimension probe failed: {exc}")
-        try:
-            model = self._load_model()
-            declared = getattr(model, "get_sentence_embedding_dimension", None)
-            if callable(declared):
-                return int(declared())
-        except Exception as exc:
-            logger.warning(f"Could not read declared embedding dimension: {exc}")
-        return 1024
+        return self.EXPECTED_DIMENSION

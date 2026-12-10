@@ -1,3 +1,4 @@
+﻿from collections import defaultdict
 import importlib
 import json
 import logging
@@ -13,6 +14,7 @@ from typing import Any, BinaryIO, Dict, List, Optional, Union
 
 import numpy as np
 import requests
+import torch
 
 try:
     from dotenv import load_dotenv
@@ -26,6 +28,51 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
+
+def _register_safe_globals() -> None:
+    """Allowlist trusted globals required by Pyannote / Lightning / OmegaConf checkpoints."""
+    add_safe = getattr(torch.serialization, "add_safe_globals", None)
+    if not callable(add_safe):
+        return
+
+    candidates = [
+        list,
+        dict,
+        int,
+        defaultdict,
+        Any,
+    ]
+
+    optional_imports = [
+        ("torch.torch_version", "TorchVersion"),
+        ("omegaconf.listconfig", "ListConfig"),
+        ("omegaconf.dictconfig", "DictConfig"),
+        ("omegaconf.base", "ContainerMetadata"),
+        ("omegaconf.base", "Metadata"),
+        ("omegaconf.nodes", "AnyNode"),
+        ("pyannote.audio.core.model", "Introspection"),
+        ("pyannote.audio.core.task", "Specifications"),
+        ("pyannote.audio.core.task", "Problem"),
+        ("pyannote.audio.core.task", "Resolution"),
+    ]
+
+    for module_name, attr_name in optional_imports:
+        try:
+            mod = __import__(module_name, fromlist=[attr_name])
+            obj = getattr(mod, attr_name, None)
+            if obj is not None:
+                candidates.append(obj)
+        except Exception as exc:
+            logger.debug("Optional safe global %s.%s skipped: %s", module_name, attr_name, exc)
+
+    try:
+        add_safe(candidates)
+    except Exception as exc:
+        logger.warning("Failed to register PyTorch safe globals: %s", exc)
+
+
+_register_safe_globals()
+
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
@@ -38,105 +85,26 @@ if load_dotenv is not None:
         if os.path.exists(env_candidate):
             load_dotenv(env_candidate, override=False)
 
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+
+def get_gemini_model_name() -> str:
+    """Return the centralized Gemini model name from environment or default."""
+    configured = (os.getenv("GEMINI_MODEL") or "").strip()
+    return configured or DEFAULT_GEMINI_MODEL
+
 
 def _install_gemini_hf_interceptor() -> None:
-    # Replaces SentenceTransformer / CrossEncoder with lightweight versions so
-    # the other services don't download large HuggingFace models locally.
-
-    class GeminiSentenceTransformer:
-        def __init__(self, model_name_or_path: str = "", *args: Any, **kwargs: Any) -> None:
-            self.model_name = model_name_or_path
-            self.embed_model = os.getenv("GEMINI_EMBED_MODEL", "models/gemini-embedding-001")
-            # must match the vector size the Qdrant collection was created with
-            self._dim = int(os.getenv("EMBED_DIM", "1024"))
-
-        def get_sentence_embedding_dimension(self) -> int:
-            return self._dim
-
-        def _fit_dim(self, arr: np.ndarray) -> np.ndarray:
-            # pad with zeros or truncate so every vector has exactly self._dim values
-            width = arr.shape[1]
-            if width < self._dim:
-                return np.pad(arr, ((0, 0), (0, self._dim - width)))
-            if width > self._dim:
-                return arr[:, : self._dim]
-            return arr
-
-        def encode(
-            self,
-            sentences: Union[str, List[str]],
-            batch_size: int = 32,
-            show_progress_bar: bool = False,
-            convert_to_numpy: bool = True,
-            normalize_embeddings: bool = True,
-            **kwargs: Any,
-        ) -> Any:
-            single_input = isinstance(sentences, str)
-            texts = [sentences] if single_input else list(sentences)
-            if not texts:
-                return np.zeros((0, self._dim), dtype=np.float32)
-
-            api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
-            if not api_key or genai is None:
-                raise RuntimeError("GEMINI_API_KEY is not set, cannot compute embeddings.")
-            genai.configure(api_key=api_key)
-
-            extra: Dict[str, Any] = {}
-            if "gemini-embedding" in self.embed_model:
-                extra["output_dimensionality"] = self._dim
-
-            vectors: List[List[float]] = []
-            for i in range(0, len(texts), batch_size):
-                batch = [t if t.strip() else " " for t in texts[i : i + batch_size]]
-                res = genai.embed_content(model=self.embed_model, content=batch, **extra)
-                emb = res.get("embedding", [])
-                if emb and isinstance(emb[0], (int, float)):
-                    vectors.append(emb)
-                else:
-                    vectors.extend(emb)
-
-            arr = self._fit_dim(np.asarray(vectors, dtype=np.float32))
-            if normalize_embeddings and arr.size > 0:
-                norms = np.linalg.norm(arr, axis=1, keepdims=True)
-                norms[norms == 0] = 1.0
-                arr = arr / norms
-
-            if single_input:
-                return arr[0] if convert_to_numpy else arr[0].tolist()
-            return arr if convert_to_numpy else arr.tolist()
-
-    class FastAPICrossEncoder:
-        def __init__(self, model_name: str = "", *args: Any, **kwargs: Any) -> None:
-            self.model_name = model_name
-
-        def predict(self, sentences: List[Any], *args: Any, **kwargs: Any) -> np.ndarray:
-            # simple word-overlap score instead of a real cross-encoder
-            scores: List[float] = []
-            for pair in sentences:
-                if isinstance(pair, (list, tuple)) and len(pair) >= 2:
-                    q_tokens = set(re.findall(r"\w+", str(pair[0]).lower()))
-                    d_tokens = set(re.findall(r"\w+", str(pair[1]).lower()))
-                    if not q_tokens or not d_tokens:
-                        scores.append(0.0)
-                    else:
-                        overlap = len(q_tokens & d_tokens) / len(q_tokens)
-                        scores.append(float(overlap))
-                else:
-                    scores.append(0.5)
-            return np.asarray(scores, dtype=np.float32)
-
+    # Preserve the real HuggingFace SentenceTransformer.
     try:
-        st_mod = importlib.import_module("sentence_transformers")
-        st_mod.SentenceTransformer = GeminiSentenceTransformer  # type: ignore[attr-defined]
-        st_mod.CrossEncoder = FastAPICrossEncoder  # type: ignore[attr-defined]
-    except ImportError:
-        fake_st = types.ModuleType("sentence_transformers")
-        fake_st.SentenceTransformer = GeminiSentenceTransformer  # type: ignore[attr-defined]
-        fake_st.CrossEncoder = FastAPICrossEncoder  # type: ignore[attr-defined]
-        sys.modules["sentence_transformers"] = fake_st
+        importlib.import_module("sentence_transformers")
+    except ImportError as exc:
+        raise RuntimeError(
+            "sentence-transformers is required for BGE-M3 embeddings."
+        ) from exc
 
 
-_install_gemini_hf_interceptor()
+# _install_gemini_hf_interceptor()
 
 from common.contracts import BoundingBox, EvidenceSpan, MediaModality, UnifiedDocumentAST
 
@@ -152,7 +120,20 @@ class UnifiedLLMAdapter:
     def __init__(self) -> None:
         self.base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
         self.groq_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
-        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        self.gemini_model = get_gemini_model_name()
+
+    @staticmethod
+    def _is_rate_limit_error(exc: Exception) -> bool:
+        status_code = getattr(exc, "status_code", None)
+        if status_code in (413, 429):
+            return True
+        msg = str(exc).lower()
+        return (
+            "429" in msg
+            or "resource_exhausted" in msg
+            or "rate limit" in msg
+            or "quota exceeded" in msg
+        )
 
     def _resolve_provider(self) -> tuple[str, str]:
         preferred = os.getenv("LLM_PROVIDER", "").strip().lower()
@@ -243,10 +224,9 @@ class UnifiedLLMAdapter:
             except MissingAPIKeyError:
                 raise
             except Exception as exc:
-                status_code = getattr(exc, "status_code", None)
-                if status_code in (413, 429) and attempt < retries - 1:
-                    wait = 8 * (attempt + 1)
-                    logger.warning("LLM rate limited (%s). Waiting %ss...", status_code, wait)
+                if self._is_rate_limit_error(exc) and attempt < retries - 1:
+                    wait = 10 * (attempt + 1)
+                    logger.warning("LLM rate limited (429/quota). Waiting %ss...", wait)
                     time.sleep(wait)
                 elif attempt == retries - 1:
                     raise
@@ -352,7 +332,7 @@ class Service1IngestionAdapter:
             return []
         try:
             genai.configure(api_key=api_key)
-            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+            model = genai.GenerativeModel(get_gemini_model_name())
             prompt = (
                 "Extract all readable text, headings, bullet points, and formulas from this lecture PDF. "
                 "Separate each slide/page with '---SLIDE---'. Output only the extracted text."
@@ -417,10 +397,26 @@ class Service1IngestionAdapter:
     ) -> UnifiedDocumentAST:
         lecture_id = str(uuid.uuid4())
         suffix = Path(filename or "lecture.txt").suffix.lower()
+
+        supported_suffixes = {
+            ".txt", ".pdf", ".docx", ".pptx",
+            ".mp3", ".wav", ".m4a", ".ogg", ".flac",
+            ".mp4", ".mkv", ".mov", ".avi", ".webm",
+        }
+
+        if suffix not in supported_suffixes:
+            file_stream.seek(0)
+            return await self.fallback_pipeline.ingest_media(
+                file_stream, filename, course_id
+            )
+
         modality = self._map_modality(suffix)
 
         file_stream.seek(0)
         raw_bytes = file_stream.read()
+
+        if not raw_bytes:
+            raise ValueError(f"Uploaded file is empty: {filename}")
 
         if suffix == ".txt":
             text = raw_bytes.decode("utf-8", errors="replace").strip()
@@ -438,6 +434,8 @@ class Service1IngestionAdapter:
                 if text
                 else []
             )
+            if not txt_spans:
+                raise ValueError(f"No readable text found in file: {filename}")
             return UnifiedDocumentAST(
                 lecture_id=lecture_id,
                 course_id=course_id,
@@ -470,6 +468,12 @@ class Service1IngestionAdapter:
             else:
                 file_stream.seek(0)
                 return await self.fallback_pipeline.ingest_media(file_stream, filename, course_id)
+
+            if not spans:
+                raise ValueError(
+                    f"No content could be extracted from {filename}. "
+                    "Check the file format, readability, and extraction dependencies."
+                )
 
             raw_md = "\n\n".join(s.content_text for s in spans)
             return UnifiedDocumentAST(
@@ -507,5 +511,90 @@ pedagogy_coordinator = pedagogy_mod.PedagogyCoordinator(
     gemini_api_key=gemini_key,
     state_persistence_path=os.path.join(ROOT_DIR, "data", "student_states.json"),
 )
+lecture_store: Dict[str, Any] = {}
 
-lecture_store: Dict[str, Dict[str, Any]] = {}
+
+WORKSPACE_STORE_PATH = os.path.join(ROOT_DIR, "data", "student_workspaces.json")
+
+
+def _workspace_key(student_id: str, course_id: str) -> str:
+    s = (student_id or "default_student").strip()
+    c = (course_id or "default_course").strip()
+    return f"{s}::{c}"
+
+
+def load_student_workspace(student_id: str, course_id: str) -> Dict[str, Any]:
+    path = Path(WORKSPACE_STORE_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        path.write_text("{}", encoding="utf-8")
+    try:
+        data = json.loads(path.read_text(encoding="utf-8") or "{}")
+    except Exception:
+        data = {}
+    key = _workspace_key(student_id, course_id)
+    default_ws = {
+        "student_id": student_id,
+        "course_id": course_id,
+        "lectures": [],
+        "chat_history": [],
+        "summaries": [],
+        "assessments": [],
+    }
+    ws = data.get(key)
+    if not isinstance(ws, dict):
+        return default_ws
+    for k, v in default_ws.items():
+        ws.setdefault(k, v)
+    return ws
+
+
+def save_student_workspace(student_id: str, course_id: str, workspace: Dict[str, Any]) -> None:
+    path = Path(WORKSPACE_STORE_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8") or "{}") if path.exists() else {}
+    except Exception:
+        data = {}
+    key = _workspace_key(student_id, course_id)
+    workspace["student_id"] = student_id
+    workspace["course_id"] = course_id
+    data[key] = workspace
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+
+
+def append_workspace_event(
+    student_id: str,
+    course_id: str,
+    section: str,
+    payload: Dict[str, Any],
+) -> Dict[str, Any]:
+    ws = load_student_workspace(student_id, course_id)
+    items = ws.setdefault(section, [])
+    if isinstance(items, list):
+        items.append(payload)
+    save_student_workspace(student_id, course_id, ws)
+    try:
+        store_items = globals().get("lecture_store") or {}
+        existing_ids = {str(x.get("lecture_id", "")) for x in (ws.get("lectures") or []) if isinstance(x, dict)}
+        existing_names = {str(x.get("filename", "")) for x in (ws.get("lectures") or []) if isinstance(x, dict)}
+        for k, v in store_items.items():
+            if not isinstance(v, dict):
+                continue
+            v_course = str(v.get("course_id") or course_id or "")
+            if course_id and v_course and v_course != course_id:
+                continue
+            lid = str(v.get("lecture_id") or k)
+            fname = str(v.get("filename") or v.get("title") or lid)
+            if lid not in existing_ids and fname not in existing_names:
+                ws.setdefault("lectures", []).append({
+                    "filename": fname,
+                    "course_id": v_course or course_id,
+                    "student_id": student_id,
+                    "lecture_id": lid,
+                    "chunks": v.get("chunks_count") or v.get("chunks") or 0,
+                    "preview": str(v.get("full_text") or v.get("text") or v.get("raw_markdown") or "")[:1500],
+                })
+    except Exception:
+        pass
+    return ws

@@ -45,7 +45,7 @@ class EssayEvaluator:
     Handles essay question generation and automated rubric grading.
     """
 
-    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-1.5-flash"):
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-3.5-flash-lite"):
         self.api_key = gemini_api_key
         self.model_name = model_name
         self._model = None
@@ -170,15 +170,24 @@ Do not wrap in markdown or backticks. Output raw JSON only.
         data = json.loads(text)
 
         total_max = sum(r.max_score for r in question.rubric)
-        crit_scores = data.get("criterion_scores", {})
+        if total_max <= 0:
+            raise ValueError("Invalid rubric: total maximum score must be positive.")
+        raw_scores = data.get("criterion_scores", {})
+        crit_scores = {}
+        for criterion in question.rubric:
+            raw_value = raw_scores.get(criterion.name, 0.0)
+            try:
+                score = float(raw_value)
+            except (TypeError, ValueError):
+                score = 0.0
+            if not __import__("math").isfinite(score):
+                score = 0.0
+            crit_scores[criterion.name] = min(
+                criterion.max_score,
+                max(0.0, score)
+            )
         total_awarded = sum(crit_scores.values())
-
-        for r in question.rubric:
-            if r.name in crit_scores:
-                crit_scores[r.name] = min(r.max_score, max(0.0, float(crit_scores[r.name])))
-
-        total_awarded = sum(crit_scores.values())
-        pct = (total_awarded / total_max * 100.0) if total_max > 0 else 0.0
+        pct = (total_awarded / total_max) * 100.0
 
         return EssayEvaluationResult(
             total_score=round(total_awarded, 2),

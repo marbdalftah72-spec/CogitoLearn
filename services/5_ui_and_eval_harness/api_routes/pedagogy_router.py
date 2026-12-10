@@ -1,10 +1,39 @@
+import logging
 from typing import Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from common.contracts import MCQQuestion, EssayQuestion, PKGConcept, ConceptType
+from common.contracts import MCQQuestion, EssayQuestion, PKGConcept, ConceptType, EvidenceSpan
 from api_routes.services_registry import pedagogy_coordinator, lecture_store
 
 router = APIRouter(prefix="/pedagogy", tags=["Pedagogy"])
+logger = logging.getLogger(__name__)
+
+
+def _normalize_span(raw, lecture_id):
+    if isinstance(raw, EvidenceSpan):
+        return raw
+
+    data = raw.model_dump() if hasattr(raw, "model_dump") else dict(raw)
+
+    if "content_text" not in data:
+        data["content_text"] = data.get("text", data.get("content", ""))
+
+    if "page_no" not in data:
+        data["page_no"] = data.get("page_number")
+
+    data.setdefault("lecture_id", lecture_id)
+    data.setdefault("hierarchy_level", 0)
+    data.setdefault("modality_kind", "PROSE")
+
+    return EvidenceSpan.model_validate(data)
+
+
+def _normalize_concept(raw):
+    if isinstance(raw, PKGConcept):
+        return raw
+
+    data = raw.model_dump() if hasattr(raw, "model_dump") else dict(raw)
+    return PKGConcept.model_validate(data)
 
 
 class QuizGenerationRequest(BaseModel):
@@ -32,8 +61,23 @@ def generate_quiz(req: QuizGenerationRequest):
     if not lecture_data:
         raise HTTPException(status_code=404, detail="Lecture not found in active session store.")
 
-    concepts = lecture_data.get("concepts", [])
-    spans = lecture_data.get("spans", [])
+    # Normalize ingestion payloads before passing them to generators.
+    try:
+        concepts = [
+            _normalize_concept(c)
+            for c in lecture_data.get("concepts", [])
+        ]
+
+        spans = [
+            _normalize_span(span, req.lecture_id)
+            for span in lecture_data.get("spans", [])
+        ]
+    except Exception as exc:
+        logger.exception("PEDAGOGY INPUT NORMALIZATION FAILED")
+        raise HTTPException(
+            status_code=422,
+            detail=f"Invalid lecture evidence or concepts: {exc}"
+        )
 
     if concepts:
         target_concept = next(
@@ -41,11 +85,12 @@ def generate_quiz(req: QuizGenerationRequest):
             concepts[0],
         )
     else:
+        fallback_title = lecture_data.get("title") or "Natural Language Processing"
         target_concept = PKGConcept(
             concept_id=f"concept_{req.lecture_id}",
             course_id=lecture_data.get("course_id", "NLP_101"),
-            name_en=lecture_data.get("title", "General Concept"),
-            name_ar=lecture_data.get("title", "مفهوم عام"),
+            name_en=fallback_title,
+            name_ar=fallback_title,
             concept_type=ConceptType.DEFINITION,
         )
 
@@ -56,8 +101,16 @@ def generate_quiz(req: QuizGenerationRequest):
             include_essay=req.include_essay,
             questions_per_bloom_level=req.questions_per_bloom_level,
         )
-        return assessment.model_dump()
+        payload = assessment.model_dump()
+        logger.info(
+            "GENERATED_ASSESSMENT keys=%s bloom_counts=%s essay_count=%s",
+            list(payload.keys()),
+            {k: len(v) for k, v in (payload.get("mcqs_by_bloom") or {}).items()},
+            len(payload.get("essay_questions") or []),
+        )
+        return payload
     except Exception as e:
+        logger.exception("GENERATE_QUIZ FAILED")
         raise HTTPException(status_code=500, detail=str(e))
 
 
