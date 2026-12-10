@@ -13,7 +13,7 @@
 |5|`services/5_ui_and_eval_harness/`|كل الخدمات → FastAPI + Streamlit UI|FastAPI, Streamlit, OpenTelemetry|
 
 دور عمار الموثق: (أ) Service 4 كاملة v1 (commit 699623e، 2026-11-20) ثم v2 (2293e08، 2026-11-25). (ب) تحويل Notebook زملائه `FINAL__1.ipynb` (32 خلية) لخدمتي 2 و3 إلى 16 ملفًا / 654 سطرًا (commit 2d1d433، 2026-11-23) — تحويل وتنظيم وربط، مش تأليف المحتوى الأصلي.
-إضافة د. أحمد مجدي: شخصية 3D ناطقة بهولوجرام Pepper's-ghost (هرم شفاف فوق تابلت/موبايل) ومخّها هو Chatbot المشروع الأساسي.
+إضافة الطبيب المشرف: شخصية 3D ناطقة بهولوجرام Pepper's-ghost (هرم شفاف فوق تابلت/موبايل) ومخّها هو Chatbot المشروع الأساسي.
 
 ## ٢) إيه اللي كان ناقص / مش شغال — محدد
 1. **Ingestion 500 (أُصلح واتدمج):** `services/2_memory_and_pkg/memory_service.py` كان بيخلق Qdrant collection بـ `vector_size=1024` hardcoded، والـ embeddings الفعلية 768 → أول `POST /ingestion/upload` يقع `ValueError: expected dim: 1024, got 768`. الإصلاح في `bge_m3_embedder.py` (`get_embedding_dimension()`) + `qdrant_manager.py` (إعادة خلق collection مختلفة المقاس) — branch `fix/ingestion-500` (9576bfe) واتدمج في main بـ PR #1 / merge 6e219c3 (2026-12-04). التقرير الكامل: `~/workspace/cogitolearn_fix/REPORT.md`.
