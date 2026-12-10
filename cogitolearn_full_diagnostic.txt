@@ -1,0 +1,3692 @@
+
+
+========== services\2_memory_and_pkg\embeddings\bge_m3_embedder.py ==========
+import os
+import logging
+from typing import List, Union
+import numpy as np
+
+logger = logging.getLogger(__name__)
+
+class BGEM3Embedder:
+    """
+    Embedding service using BAAI/bge-m3 model.
+    Supports dense vectors and batch encoding.
+    """
+    def __init__(self, model_name: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", device: str = None):
+        self.model_name = model_name
+        self.device = device
+        self._model = None
+
+    def _load_model(self):
+        if self._model is None:
+            logger.info(f"Loading SentenceTransformer model: {self.model_name}")
+            from sentence_transformers import SentenceTransformer
+            self._model = SentenceTransformer(self.model_name, device=self.device)
+        return self._model
+
+    def encode(self, texts: Union[str, List[str]], normalize_embeddings: bool = True, batch_size: int = 32) -> np.ndarray:
+        model = self._load_model()
+        if isinstance(texts, str):
+            texts = [texts]
+        embeddings = model.encode(
+            texts,
+            normalize_embeddings=normalize_embeddings,
+            batch_size=batch_size,
+            show_progress_bar=False
+        )
+        return embeddings
+
+    def encode_query(self, query: str) -> List[float]:
+        return self.encode([query])[0].tolist()
+
+    def get_embedding_dimension(self) -> int:
+        """Return the dimension of the vectors this embedder actually produces.
+
+        Measured from a real probe encoding so the vector store is always
+        sized to the model's true output (e.g. 768 for text-embedding-004),
+        not to an assumed constant. Falls back to the model's declared
+        dimension, then to 1024, if probing is not possible.
+        """
+        try:
+            probe = np.asarray(self.encode(["dimension probe"]), dtype=np.float32)
+            if probe.size:
+                return int(probe.shape[-1])
+        except Exception as exc:
+            logger.warning(f"Embedding dimension probe failed: {exc}")
+        try:
+            model = self._load_model()
+            declared = getattr(model, "get_sentence_embedding_dimension", None)
+            if callable(declared):
+                return int(declared())
+        except Exception as exc:
+            logger.warning(f"Could not read declared embedding dimension: {exc}")
+        return 1024
+
+
+========== services\2_memory_and_pkg\memory_service.py ==========
+import re
+import uuid
+import logging
+from typing import List, Tuple, Optional
+from qdrant_client.http import models
+
+from common.contracts import UnifiedDocumentAST, EvidenceSpan, PKGConcept, PKGEdge
+from .embeddings.bge_m3_embedder import BGEM3Embedder
+from .vector_stores.qdrant_manager import QdrantManager
+from .knowledge_graph.concept_extractor import ConceptExtractor
+from .knowledge_graph.prerequisite_miner import PrerequisiteMiner
+
+logger = logging.getLogger(__name__)
+
+class MemoryService:
+    """
+    Service 2 Coordinator:
+- Text Cleaning and Chunking (with overlap)
+- Vector Embedding with BGE-M3
+- Vector Indexing in Qdrant
+- Concept Extraction and PKG Construction
+    """
+    def __init__(
+        self,
+        collection_name: str = "academic_lectures_minilm384",
+        qdrant_url: Optional[str] = None,
+        qdrant_api_key: Optional[str] = None
+    ):
+        self.collection_name = collection_name
+        self.embedder = BGEM3Embedder()
+        self.qdrant = QdrantManager(url=qdrant_url, api_key=qdrant_api_key)
+        self.concept_extractor = ConceptExtractor()
+        self.prereq_miner = PrerequisiteMiner()
+        
+        # Ensure collection exists, sized to the vectors the embedder
+        # actually produces (derived from the model, not a hardcoded 1024)
+        self.qdrant.ensure_collection(
+            self.collection_name,
+            vector_size=self.embedder.get_embedding_dimension(),
+        )
+
+    @staticmethod
+    def clean_text(text: str) -> str:
+        text = re.sub(r'[ \t]+', ' ', text)
+        text = re.sub(r'\n+', '\n', text)
+        return text.strip()
+
+    @staticmethod
+    def create_chunks(
+        text: str,
+        chunk_size: int = 100,
+        overlap: int = 20
+    ) -> List[str]:
+
+        if chunk_size <= 0:
+            raise ValueError("chunk_size must be greater than 0")
+
+        if overlap < 0 or overlap >= chunk_size:
+            raise ValueError(
+                "overlap must be >= 0 and smaller than chunk_size"
+            )
+
+        words = text.split()
+
+        if not words:
+            return []
+
+        chunks = []
+        step = chunk_size - overlap
+        start = 0
+
+        while start < len(words):
+            end = start + chunk_size
+            chunk = words[start:end]
+
+            chunks.append(" ".join(chunk))
+
+            if end >= len(words):
+                break
+
+            start += step
+
+        return chunks
+
+    def process_and_index_text(self, text: str, lecture_id: str = "lec_01") -> Tuple[int, List[PKGConcept], List[PKGEdge]]:
+        cleaned = self.clean_text(text)
+        chunks = self.create_chunks(cleaned)
+        
+        if not chunks:
+            return 0, [], []
+            
+        embeddings = self.embedder.encode(chunks, normalize_embeddings=True)
+        
+        points = []
+        for i, (chunk, emb) in enumerate(zip(chunks, embeddings)):
+            points.append(
+                models.PointStruct(
+                    id=str(uuid.uuid4()),
+                    vector=emb.tolist(),
+                    payload={
+                        "chunk_id": i + 1,
+                        "text": chunk,
+                        "lecture_id": lecture_id,
+                        "hierarchy_level": 0
+                    }
+                )
+            )
+            
+        self.qdrant.upsert_points(self.collection_name, points)
+        
+        # PKG
+        concepts = self.concept_extractor.extract_concepts(cleaned)
+        edges = self.prereq_miner.mine_prerequisites(concepts)
+        
+        return len(points), concepts, edges
+
+
+========== services\2_memory_and_pkg\vector_store\qdrant_manager.py ==========
+FILE NOT FOUND
+
+
+========== services\5_ui_and_eval_harness\api_routes\services_registry.py ==========
+import importlib
+import json
+import logging
+import os
+import re
+import sys
+import tempfile
+import time
+import types
+import uuid
+from pathlib import Path
+from typing import Any, BinaryIO, Dict, List, Optional, Union
+
+import numpy as np
+import requests
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
+try:
+    import google.generativeai as genai
+except ImportError:
+    genai = None
+
+logger = logging.getLogger(__name__)
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+if ROOT_DIR not in sys.path:
+    sys.path.append(ROOT_DIR)
+
+if load_dotenv is not None:
+    for env_candidate in (
+        os.path.join(ROOT_DIR, ".env"),
+        os.path.join(ROOT_DIR, "configs", ".env"),
+    ):
+        if os.path.exists(env_candidate):
+            load_dotenv(env_candidate, override=False)
+
+
+def _install_gemini_hf_interceptor() -> None:
+    # Preserve the real HuggingFace SentenceTransformer.
+    try:
+        importlib.import_module("sentence_transformers")
+    except ImportError as exc:
+        raise RuntimeError(
+            "sentence-transformers is required for BGE-M3 embeddings."
+        ) from exc
+
+
+_install_gemini_hf_interceptor()
+
+from common.contracts import BoundingBox, EvidenceSpan, MediaModality, UnifiedDocumentAST
+
+
+class MissingAPIKeyError(RuntimeError):
+    """Raised when no LLM API key is configured."""
+
+
+class UnifiedLLMAdapter:
+    # LLM wrapper used by the RAG engine. Works with Gemini or any
+    # OpenAI-compatible endpoint (Groq, OpenAI, ...).
+
+    def __init__(self) -> None:
+        self.base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+        self.groq_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    def _resolve_provider(self) -> tuple[str, str]:
+        preferred = os.getenv("LLM_PROVIDER", "").strip().lower()
+        gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+        groq_key = (
+            os.getenv("GROQ_API_KEY")
+            or os.getenv("LLM_API_KEY")
+            or os.getenv("OPENAI_API_KEY")
+            or ""
+        )
+
+        if preferred == "gemini" and gemini_key:
+            return "gemini", gemini_key
+        if preferred in ("groq", "openai") and groq_key:
+            return "openai_compat", groq_key
+
+        if gemini_key:
+            return "gemini", gemini_key
+        if groq_key:
+            return "openai_compat", groq_key
+
+        raise MissingAPIKeyError(
+            "No LLM API key configured. Set GEMINI_API_KEY (or GOOGLE_API_KEY) or GROQ_API_KEY "
+            "in a .env file at the project root or in your environment variables."
+        )
+
+    def _call_gemini(
+        self, api_key: str, prompt: str, system: str, temperature: float, max_tokens: int
+    ) -> str:
+        if genai is None:
+            raise RuntimeError("google-generativeai package is not installed.")
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel(
+            model_name=self.gemini_model,
+            system_instruction=system if system else None,
+        )
+        response = model.generate_content(
+            prompt,
+            generation_config={
+                "temperature": temperature,
+                "max_output_tokens": max_tokens,
+            },
+        )
+        return (getattr(response, "text", None) or "").strip()
+
+    def _call_openai_compat(
+        self, api_key: str, prompt: str, system: str, temperature: float, max_tokens: int
+    ) -> str:
+        resp = requests.post(
+            f"{self.base_url}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": self.groq_model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            },
+            timeout=90,
+        )
+        if resp.status_code in (413, 429):
+            err = RuntimeError(f"Rate limited ({resp.status_code}): {resp.text}")
+            err.status_code = resp.status_code  # type: ignore[attr-defined]
+            raise err
+        resp.raise_for_status()
+        data = resp.json()
+        return data["choices"][0]["message"]["content"].strip()
+
+    def call_llm(
+        self,
+        prompt: str,
+        system: str = "You are an AI Academic Tutor.",
+        temperature: float = 0.0,
+        max_tokens: int = 800,
+        retries: int = 4,
+    ) -> str:
+        provider, api_key = self._resolve_provider()
+        for attempt in range(retries):
+            try:
+                if provider == "gemini":
+                    return self._call_gemini(api_key, prompt, system, temperature, max_tokens)
+                return self._call_openai_compat(api_key, prompt, system, temperature, max_tokens)
+            except MissingAPIKeyError:
+                raise
+            except Exception as exc:
+                status_code = getattr(exc, "status_code", None)
+                if status_code in (413, 429) and attempt < retries - 1:
+                    wait = 8 * (attempt + 1)
+                    logger.warning("LLM rate limited (%s). Waiting %ss...", status_code, wait)
+                    time.sleep(wait)
+                elif attempt == retries - 1:
+                    raise
+                else:
+                    time.sleep(2)
+        return ""
+
+    @staticmethod
+    def parse_json(text: str) -> Optional[Dict[str, Any]]:
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            return None
+        try:
+            return json.loads(match.group(0))
+        except Exception:
+            return None
+
+
+class Service1IngestionAdapter:
+    # Connects uploaded files to Service 1's loaders. PDFs go through
+    # pypdfium2 first and fall back to Gemini when no text is found.
+
+    def __init__(self, fallback_pipeline: Any) -> None:
+        self.fallback_pipeline = fallback_pipeline
+        self._service1_root = os.path.join(ROOT_DIR, "services", "1_ingestion_pipeline")
+        self._doc_loader: Any = None
+        self._audio_loader: Any = None
+        self._video_loader: Any = None
+
+    def _ensure_service1_path(self) -> None:
+        if self._service1_root not in sys.path:
+            sys.path.insert(0, self._service1_root)
+
+    def _get_doc_loader(self) -> Any:
+        if self._doc_loader is None:
+            self._ensure_service1_path()
+            loader_mod = importlib.import_module("src.ingestion.document_loader")
+            image_dir = os.path.join(ROOT_DIR, "data", "processed", "extracted_images")
+            self._doc_loader = loader_mod.DocumentLoader(image_output_dir=image_dir)
+        return self._doc_loader
+
+    def _get_audio_loader(self) -> Any:
+        if self._audio_loader is None:
+            self._ensure_service1_path()
+            audio_mod = importlib.import_module("src.ingestion.audio_loader")
+            self._audio_loader = audio_mod.AudioLoader()
+        return self._audio_loader
+
+    def _get_video_loader(self) -> Any:
+        if self._video_loader is None:
+            self._ensure_service1_path()
+            video_mod = importlib.import_module("src.ingestion.video_loader")
+            self._video_loader = video_mod.VideoLoader(audio_loader=self._get_audio_loader())
+        return self._video_loader
+
+    @staticmethod
+    def _map_modality(ext: str) -> MediaModality:
+        if ext == ".pdf":
+            return MediaModality.PDF
+        if ext == ".docx":
+            return MediaModality.DOCX
+        if ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
+            return MediaModality.AUDIO
+        if ext in (".mp4", ".mkv", ".mov", ".avi", ".webm"):
+            return MediaModality.VIDEO
+        return MediaModality.SLIDES
+
+    @staticmethod
+    def _extract_pdf_pypdfium_fallback(temp_path: str, lecture_id: str) -> List[EvidenceSpan]:
+        try:
+            pdfium = importlib.import_module("pypdfium2")
+        except ImportError:
+            return []
+
+        spans: List[EvidenceSpan] = []
+        pdf = pdfium.PdfDocument(temp_path)
+        try:
+            for page_idx in range(len(pdf)):
+                page = pdf[page_idx]
+                textpage = page.get_textpage()
+                text = (textpage.get_text_range() or "").strip()
+                textpage.close()
+                page.close()
+                if text:
+                    spans.append(
+                        EvidenceSpan(
+                            span_id=str(uuid.uuid4()),
+                            lecture_id=lecture_id,
+                            hierarchy_level=0,
+                            modality_kind="PROSE",
+                            content_text=text,
+                            page_no=page_idx + 1,
+                        )
+                    )
+        finally:
+            pdf.close()
+        return spans
+
+    @staticmethod
+    def _extract_pdf_gemini_ocr(raw_bytes: bytes, lecture_id: str) -> List[EvidenceSpan]:
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+        if not api_key or genai is None:
+            return []
+        try:
+            genai.configure(api_key=api_key)
+            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+            prompt = (
+                "Extract all readable text, headings, bullet points, and formulas from this lecture PDF. "
+                "Separate each slide/page with '---SLIDE---'. Output only the extracted text."
+            )
+            res = model.generate_content(
+                [prompt, {"mime_type": "application/pdf", "data": raw_bytes}]
+            )
+            extracted = (getattr(res, "text", None) or "").strip()
+            if not extracted:
+                return []
+            slides = [s.strip() for s in extracted.split("---SLIDE---") if s.strip()]
+            return [
+                EvidenceSpan(
+                    span_id=str(uuid.uuid4()),
+                    lecture_id=lecture_id,
+                    hierarchy_level=0,
+                    modality_kind="PROSE",
+                    content_text=slide_text,
+                    page_no=idx + 1,
+                )
+                for idx, slide_text in enumerate(slides)
+            ]
+        except Exception as exc:
+            logger.warning("Gemini PDF OCR fallback failed: %s", exc)
+            return []
+
+    @staticmethod
+    def _convert_elements_to_spans(elements: List[Any], lecture_id: str) -> List[EvidenceSpan]:
+        spans: List[EvidenceSpan] = []
+        for elem in elements:
+            content = (getattr(elem, "content", "") or "").strip()
+            if not content:
+                continue
+            ctype = getattr(elem, "content_type", "PROSE")
+            modality_kind = ctype.value if hasattr(ctype, "value") else str(ctype)
+            elem_bbox = getattr(elem, "bbox", None)
+            bbox = None
+            if elem_bbox is not None:
+                bbox = BoundingBox(
+                    x0=float(elem_bbox.x0),
+                    y0=float(elem_bbox.y0),
+                    x1=float(elem_bbox.x1),
+                    y1=float(elem_bbox.y1),
+                )
+            spans.append(
+                EvidenceSpan(
+                    span_id=str(getattr(elem, "element_id", None) or uuid.uuid4()),
+                    lecture_id=lecture_id,
+                    hierarchy_level=0,
+                    modality_kind=modality_kind,
+                    content_text=content,
+                    page_no=getattr(elem, "page_no", None),
+                    bbox=bbox,
+                    start_ms=getattr(elem, "start_ms", None),
+                    end_ms=getattr(elem, "end_ms", None),
+                )
+            )
+        return spans
+
+    async def ingest_media(
+        self, file_stream: BinaryIO, filename: str, course_id: str
+    ) -> UnifiedDocumentAST:
+        lecture_id = str(uuid.uuid4())
+        suffix = Path(filename or "lecture.txt").suffix.lower()
+        modality = self._map_modality(suffix)
+
+        file_stream.seek(0)
+        raw_bytes = file_stream.read()
+
+        if suffix == ".txt":
+            text = raw_bytes.decode("utf-8", errors="replace").strip()
+            txt_spans = (
+                [
+                    EvidenceSpan(
+                        span_id=str(uuid.uuid4()),
+                        lecture_id=lecture_id,
+                        hierarchy_level=0,
+                        modality_kind="PROSE",
+                        content_text=text,
+                        page_no=1,
+                    )
+                ]
+                if text
+                else []
+            )
+            return UnifiedDocumentAST(
+                lecture_id=lecture_id,
+                course_id=course_id,
+                title=filename,
+                modality=modality,
+                total_spans=len(txt_spans),
+                spans=txt_spans,
+                raw_markdown=text,
+            )
+
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix or ".bin") as tmp:
+            tmp.write(raw_bytes)
+            temp_path = tmp.name
+
+        try:
+            spans: List[EvidenceSpan] = []
+            if suffix == ".pdf":
+                spans = self._extract_pdf_pypdfium_fallback(temp_path, lecture_id)
+                if not spans:
+                    spans = self._extract_pdf_gemini_ocr(raw_bytes, lecture_id)
+            elif suffix in (".docx", ".pptx"):
+                doc_ast = self._get_doc_loader().load_document(temp_path)
+                spans = self._convert_elements_to_spans(doc_ast.elements, lecture_id)
+            elif suffix in (".wav", ".mp3", ".m4a", ".ogg", ".flac"):
+                audio_ast = self._get_audio_loader().load_audio(temp_path)
+                spans = self._convert_elements_to_spans(audio_ast.elements, lecture_id)
+            elif suffix in (".mp4", ".mkv", ".mov", ".avi", ".webm"):
+                video_ast = self._get_video_loader().load_video(temp_path)
+                spans = self._convert_elements_to_spans(video_ast.elements, lecture_id)
+            else:
+                file_stream.seek(0)
+                return await self.fallback_pipeline.ingest_media(file_stream, filename, course_id)
+
+            raw_md = "\n\n".join(s.content_text for s in spans)
+            return UnifiedDocumentAST(
+                lecture_id=lecture_id,
+                course_id=course_id,
+                title=filename,
+                modality=modality,
+                total_spans=len(spans),
+                spans=spans,
+                raw_markdown=raw_md,
+            )
+        finally:
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass
+
+
+ingestion_mod = importlib.import_module("services.1_ingestion_pipeline.pipeline")
+memory_mod = importlib.import_module("services.2_memory_and_pkg.memory_service")
+rag_mod = importlib.import_module("services.3_router_and_verifier.rag_engine")
+pedagogy_mod = importlib.import_module("services.4_adaptive_pedagogy.pedagogy_coordinator")
+
+gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+
+_base_ingestion_pipeline = ingestion_mod.IngestionPipeline(gemini_api_key=gemini_key)
+ingestion_pipeline = Service1IngestionAdapter(_base_ingestion_pipeline)
+memory_service = memory_mod.MemoryService(
+    qdrant_url=os.getenv("QDRANT_URL"),
+    qdrant_api_key=os.getenv("QDRANT_API_KEY"),
+)
+llm_adapter = UnifiedLLMAdapter()
+rag_engine = rag_mod.RAGEngine(memory_service=memory_service, llm=llm_adapter)
+pedagogy_coordinator = pedagogy_mod.PedagogyCoordinator(
+    gemini_api_key=gemini_key,
+    state_persistence_path=os.path.join(ROOT_DIR, "data", "student_states.json"),
+)
+
+lecture_store: Dict[str, Dict[str, Any]] = {}
+
+
+========== services\5_ui_and_eval_harness\api_routes\ingestion_router.py ==========
+import inspect
+import io
+import os
+import tempfile
+import traceback
+from typing import Any, Dict
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+
+from api_routes.services_registry import (
+    ingestion_pipeline,
+    lecture_store,
+    memory_service,
+)
+
+router = APIRouter(prefix="/ingestion", tags=["Ingestion"])
+
+
+def _to_dict(item: Any) -> Dict[str, Any]:
+    if hasattr(item, "model_dump"):
+        return item.model_dump()
+    return dict(item)
+
+
+def _span_to_dict(span: Any) -> Dict[str, Any]:
+    # the AST uses content_text / page_no, the UI expects text / page_number
+    data = _to_dict(span)
+    data.setdefault("text", data.get("content_text", ""))
+    data.setdefault("page_number", data.get("page_no"))
+    return data
+
+
+def _pick_kwargs(func: Any, available: Dict[str, Any]) -> Dict[str, Any]:
+    # keep only the arguments the target function actually accepts,
+    # and fail early with a clear message if a required one is missing
+    sig = inspect.signature(func)
+    kwargs = {name: available[name] for name in sig.parameters if name in available}
+
+    missing = [
+        name
+        for name, p in sig.parameters.items()
+        if p.default is inspect.Parameter.empty
+        and p.kind in (p.POSITIONAL_OR_KEYWORD, p.KEYWORD_ONLY)
+        and name not in kwargs
+    ]
+    if missing:
+        raise ValueError(f"{func.__qualname__} requires {missing}. Signature: {sig}")
+    return kwargs
+
+
+@router.post("/upload")
+async def upload_lecture(
+    file: UploadFile = File(...),
+    course_id: str = Form(default="NLP_101"),
+) -> Dict[str, Any]:
+    filename = file.filename or "lecture.pdf"
+    content_type = file.content_type or "application/pdf"
+    suffix = os.path.splitext(filename)[1]
+    tmp_path = None
+
+    try:
+        content = await file.read()
+        if not content:
+            raise HTTPException(status_code=400, detail="Uploaded file is empty")
+
+        # some ingesters want a path on disk, so keep a temp copy around
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            tmp.write(content)
+            tmp_path = tmp.name
+
+        ingest_args = _pick_kwargs(
+            ingestion_pipeline.ingest_media,
+            {
+                "file_stream": io.BytesIO(content),
+                "course_id": course_id,
+                "file_bytes": content,
+                "content": content,
+                "data": content,
+                "filename": filename,
+                "file_name": filename,
+                "title": filename,
+                "mime_type": content_type,
+                "content_type": content_type,
+                "file_path": tmp_path,
+                "path": tmp_path,
+            },
+        )
+
+        doc_ast = ingestion_pipeline.ingest_media(**ingest_args)
+        if inspect.isawaitable(doc_ast):
+            doc_ast = await doc_ast
+
+        raw_spans = (
+            getattr(doc_ast, "spans", None)
+            or getattr(doc_ast, "blocks", None)
+            or getattr(doc_ast, "elements", None)
+            or []
+        )
+        spans_list = [_span_to_dict(s) for s in raw_spans]
+
+        full_text = (
+            getattr(doc_ast, "full_text", "")
+            or getattr(doc_ast, "raw_markdown", "")
+            or "\n\n".join(s.get("text", "") for s in spans_list if s.get("text"))
+        )
+
+        if not full_text.strip():
+            raise HTTPException(
+                status_code=422,
+                detail="No text could be extracted from this file",
+            )
+
+        # no spans returned: split the text into paragraphs so the UI has something to show
+        if not spans_list:
+            paragraphs = [p.strip() for p in full_text.split("\n\n") if p.strip()]
+            spans_list = [
+                {"span_id": f"p_{i + 1}", "page_number": 1, "text": p}
+                for i, p in enumerate(paragraphs)
+            ]
+
+        index_args = _pick_kwargs(
+            memory_service.process_and_index_text,
+            {
+                "text": full_text,
+                "lecture_id": doc_ast.lecture_id,
+                "course_id": course_id,
+            },
+        )
+        indexed_chunks, concepts, edges = memory_service.process_and_index_text(**index_args)
+
+        lecture_store[doc_ast.lecture_id] = {
+            "title": doc_ast.title,
+            "course_id": course_id,
+            "modality": doc_ast.modality,
+            "full_text": full_text,
+            "spans": spans_list,
+            "concepts": concepts,
+            "edges": edges,
+        }
+
+        return {
+            "lecture_id": doc_ast.lecture_id,
+            "title": doc_ast.title,
+            "modality": doc_ast.modality,
+            "indexed_chunks": indexed_chunks,
+            "concepts": [_to_dict(c) if hasattr(c, "model_dump") else c for c in concepts],
+            "edges_count": len(edges),
+            "spans": spans_list,
+        }
+
+    except HTTPException:
+        raise
+    except Exception as exc:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(exc))
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            os.remove(tmp_path)
+
+
+========== services\5_ui_and_eval_harness\api_routes\pedagogy_router.py ==========
+import logging
+from typing import Optional
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel
+from common.contracts import MCQQuestion, EssayQuestion, PKGConcept, ConceptType, EvidenceSpan
+from api_routes.services_registry import pedagogy_coordinator, lecture_store
+
+router = APIRouter(prefix="/pedagogy", tags=["Pedagogy"])
+logger = logging.getLogger(__name__)
+
+
+def _normalize_span(raw, lecture_id):
+    if isinstance(raw, EvidenceSpan):
+        return raw
+
+    data = raw.model_dump() if hasattr(raw, "model_dump") else dict(raw)
+
+    if "content_text" not in data:
+        data["content_text"] = data.get("text", data.get("content", ""))
+
+    if "page_no" not in data:
+        data["page_no"] = data.get("page_number")
+
+    data.setdefault("lecture_id", lecture_id)
+    data.setdefault("hierarchy_level", 0)
+    data.setdefault("modality_kind", "PROSE")
+
+    return EvidenceSpan.model_validate(data)
+
+
+def _normalize_concept(raw):
+    if isinstance(raw, PKGConcept):
+        return raw
+
+    data = raw.model_dump() if hasattr(raw, "model_dump") else dict(raw)
+    return PKGConcept.model_validate(data)
+
+
+class QuizGenerationRequest(BaseModel):
+    lecture_id: str
+    concept_id: Optional[str] = None
+    include_essay: bool = True
+    questions_per_bloom_level: int = 1
+
+
+class MCQSubmissionRequest(BaseModel):
+    student_id: str
+    question: MCQQuestion
+    selected_option_id: str
+
+
+class EssaySubmissionRequest(BaseModel):
+    student_id: str
+    question: EssayQuestion
+    student_answer: str
+
+
+@router.post("/generate-quiz")
+def generate_quiz(req: QuizGenerationRequest):
+    lecture_data = lecture_store.get(req.lecture_id)
+    if not lecture_data:
+        raise HTTPException(status_code=404, detail="Lecture not found in active session store.")
+
+    # Normalize ingestion payloads before passing them to generators.
+    try:
+        concepts = [
+            _normalize_concept(c)
+            for c in lecture_data.get("concepts", [])
+        ]
+
+        spans = [
+            _normalize_span(span, req.lecture_id)
+            for span in lecture_data.get("spans", [])
+        ]
+    except Exception as exc:
+        logger.exception("PEDAGOGY INPUT NORMALIZATION FAILED")
+        raise HTTPException(
+            status_code=422,
+            detail=f"Invalid lecture evidence or concepts: {exc}"
+        )
+
+    if concepts:
+        target_concept = next(
+            (c for c in concepts if c.concept_id == req.concept_id),
+            concepts[0],
+        )
+    else:
+        target_concept = PKGConcept(
+            concept_id=f"concept_{req.lecture_id}",
+            course_id=lecture_data.get("course_id", "NLP_101"),
+            name_en=lecture_data.get("title", "General Concept"),
+            name_ar=lecture_data.get("title", "مفهوم عام"),
+            concept_type=ConceptType.DEFINITION,
+        )
+
+    try:
+        assessment = pedagogy_coordinator.generate_assessment(
+            concept=target_concept,
+            evidence_spans=spans,
+            include_essay=req.include_essay,
+            questions_per_bloom_level=req.questions_per_bloom_level,
+        )
+        return assessment.model_dump()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/submit-mcq")
+def submit_mcq(req: MCQSubmissionRequest):
+    try:
+        feedback = pedagogy_coordinator.process_mcq_response(
+            student_id=req.student_id,
+            question=req.question,
+            selected_option_id=req.selected_option_id,
+        )
+        return feedback.model_dump()
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.post("/submit-essay")
+def submit_essay(req: EssaySubmissionRequest):
+    try:
+        feedback = pedagogy_coordinator.process_essay_response(
+            student_id=req.student_id,
+            question=req.question,
+            student_answer=req.student_answer,
+        )
+        return feedback.model_dump()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/dashboard/{student_id}")
+def get_dashboard(student_id: str):
+    try:
+        dashboard = pedagogy_coordinator.get_student_dashboard(student_id)
+        return dashboard.model_dump()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/due-reviews/{student_id}")
+def get_due_reviews(student_id: str):
+    try:
+        due = pedagogy_coordinator.get_due_reviews(student_id)
+        return [item.model_dump() for item in due]
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/report/{student_id}")
+def get_unified_report(student_id: str, lecture_id: Optional[str] = None):
+    try:
+        lecture_data = lecture_store.get(lecture_id) if lecture_id else None
+        concepts = lecture_data.get("concepts") if lecture_data else None
+        edges = lecture_data.get("edges") if lecture_data else None
+
+        report = pedagogy_coordinator.get_unified_student_report(
+            student_id=student_id,
+            pkg_concepts=concepts,
+            pkg_edges=edges,
+        )
+        return report.model_dump()
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+========== services\5_ui_and_eval_harness\server.py ==========
+import os
+import sys
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR = os.path.abspath(os.path.join(BASE_DIR, "../.."))
+for path in (BASE_DIR, ROOT_DIR):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from api_routes.ingestion_router import router as ingestion_router
+from api_routes.rag_router import router as rag_router
+from api_routes.pedagogy_router import router as pedagogy_router
+
+app = FastAPI(
+    title="CogitoLearn API Gateway",
+    description="Unified FastAPI backend integrating Ingestion, Memory/PKG, RAG, and Adaptive Pedagogy.",
+    version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(ingestion_router)
+app.include_router(rag_router)
+app.include_router(pedagogy_router)
+
+
+@app.get("/health", tags=["System"])
+def health_check():
+    return {"status": "ok", "service": "cogitolearn-gateway"}
+
+
+========== services\4_adaptive_pedagogy\pedagogy_coordinator.py ==========
+"""
+Pedagogy Coordinator for CogitoLearn Service 4.
+===============================================
+Central orchestrator linking Bloom Question Generation, Bayesian Knowledge Tracing (BKT),
+FSRS Spaced Repetition Scheduling, and PKG-Driven Misconception Remediation.
+Provides high-level APIs consumed by Service 5 (Interactive UI) and Service 3 (Router/RAG).
+"""
+
+import sys
+from pathlib import Path
+
+_service_root = Path(__file__).resolve().parent
+if str(_service_root) not in sys.path:
+    sys.path.insert(0, str(_service_root))
+
+from datetime import datetime, timezone
+import logging
+from typing import List, Dict, Optional
+from pydantic import BaseModel, Field
+
+from common.contracts import (
+    PKGConcept,
+    PKGEdge,
+    EvidenceSpan,
+    BloomLevel,
+    MCQQuestion,
+    EssayQuestion,
+    StudentConceptMastery,
+)
+
+from bkt_engine.bkt_updater import BKTUpdater
+from bkt_engine.student_state_store import StudentStateStore
+from bkt_engine.bkt_fitter import (
+    BKTParameterFitter,
+    BKTParameters,
+    BKTPredictionEvaluator,
+    PredictionMetrics,
+)
+from fsrs_scheduler.memory_optimizer import FSRSScheduler
+from fsrs_scheduler.fsrs5_optimizer import FSRS5Scheduler
+from misconception_analyzer.error_diagnoser import (
+    ErrorDiagnoser,
+    RemediationPlan,
+)
+from misconception_analyzer.advanced_diagnoser import (
+    AdvancedErrorDiagnoser,
+    DiagnosedMisconception,
+)
+from bloom_engine.mcq_generator import MCQGenerator
+from bloom_engine.essay_evaluator import (
+    EssayEvaluator,
+    EssayEvaluationResult,
+)
+from bloom_engine.essay_evaluator_v2 import EssayEvaluatorV2
+from irt_engine.irt_model import (
+    AbilityEstimate,
+    AbilityEstimator,
+    AdaptiveItemSelector,
+    IRTItem,
+)
+from learning_path.path_planner import LearningPathPlanner, SessionPlan
+
+logger = logging.getLogger(__name__)
+
+
+class AssessmentPackage(BaseModel):
+    concept_id: str
+    concept_name_ar: str
+    concept_name_en: str
+    mcqs_by_bloom: Dict[str, List[MCQQuestion]]
+    essay_questions: List[EssayQuestion] = Field(default_factory=list)
+    generated_at: str
+
+
+class ResponseFeedback(BaseModel):
+    student_id: str
+    concept_id: str
+    item_id: str
+    is_correct: bool
+    selected_option_id: str
+    correct_option_id: str
+    misconception_id: Optional[str] = None
+    misconception_explanation: Optional[str] = None
+    previous_mastery: float
+    updated_mastery: float
+    mastery_level: str
+    next_review_due: Optional[str] = None
+    feedback_message: str
+
+
+class EssayFeedback(BaseModel):
+    student_id: str
+    concept_id: str
+    item_id: str
+    evaluation: EssayEvaluationResult
+    previous_mastery: float
+    updated_mastery: float
+    mastery_level: str
+    next_review_due: Optional[str] = None
+
+
+class UnifiedStudentReport(BaseModel):
+    """v2 fused report: BKT mastery + IRT ability + FSRS load + diagnoses."""
+
+    student_id: str
+    generated_at: str
+    total_concepts_tracked: int
+    mastered_count: int
+    learning_count: int
+    unlearned_count: int
+    average_mastery: float
+    irt_theta: Optional[float] = None
+    irt_theta_standard_error: Optional[float] = None
+    due_review_count: int = 0
+    forecast_reviews_next_7_days: int = 0
+    top_misconceptions: List[DiagnosedMisconception] = Field(default_factory=list)
+    persistent_misconception_count: int = 0
+    next_session_plan: Optional[SessionPlan] = None
+    recommendations_ar: List[str] = Field(default_factory=list)
+
+
+class StudentDashboard(BaseModel):
+    student_id: str
+    total_concepts_tracked: int
+    mastered_count: int
+    learning_count: int
+    unlearned_count: int
+    average_mastery: float
+    weak_concepts: List[StudentConceptMastery]
+    due_reviews: List[StudentConceptMastery]
+    diagnosed_misconceptions_summary: Dict[str, List[str]]
+    recommended_action: str
+
+
+class PedagogyCoordinator:
+    """
+    Main Service 4 coordinator implementing the end-to-end adaptive pedagogy lifecycle.
+    """
+
+    def __init__(
+        self,
+        gemini_api_key: Optional[str] = None,
+        state_persistence_path: Optional[str] = None,
+        desired_retention: float = 0.90,
+    ):
+        self.api_key = gemini_api_key
+        self.bkt = BKTUpdater()
+        self.state_store = StudentStateStore(persistence_filepath=state_persistence_path)
+        self.fsrs = FSRSScheduler(desired_retention=desired_retention)
+        # v2: AdvancedErrorDiagnoser subclasses ErrorDiagnoser, so every v1
+        # call site keeps working while gaining confidence-scored diagnoses.
+        self.diagnoser = AdvancedErrorDiagnoser(gemini_api_key=gemini_api_key)
+        self.mcq_gen = MCQGenerator(gemini_api_key=gemini_api_key)
+        self.essay_eval = EssayEvaluator(gemini_api_key=gemini_api_key)
+        # --- v2 engines -------------------------------------------------
+        self.bkt_fitter = BKTParameterFitter()
+        self.fsrs5 = FSRS5Scheduler(desired_retention=desired_retention)
+        self.essay_eval_v2 = EssayEvaluatorV2()
+        self.irt_estimator = AbilityEstimator()
+        self.irt_selector = AdaptiveItemSelector(estimator=self.irt_estimator)
+
+    def generate_assessment(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        include_essay: bool = True,
+        questions_per_bloom_level: int = 1,
+    ) -> AssessmentPackage:
+        """
+        Synthesizes an assessment package encompassing Bloom MCQ levels and essay questions.
+        """
+        bloom_bank = self.mcq_gen.generate_bloom_bank(
+            concept=concept,
+            evidence_spans=evidence_spans,
+            questions_per_level=questions_per_bloom_level,
+        )
+
+        essay_questions: List[EssayQuestion] = []
+        if include_essay:
+            essay = self.essay_eval.generate_essay_question(
+                concept=concept,
+                evidence_spans=evidence_spans,
+                bloom_level=BloomLevel.ANALYZE,
+            )
+            essay_questions.append(essay)
+
+        return AssessmentPackage(
+            concept_id=concept.concept_id,
+            concept_name_ar=concept.name_ar,
+            concept_name_en=concept.name_en,
+            mcqs_by_bloom=bloom_bank,
+            essay_questions=essay_questions,
+            generated_at=datetime.now(timezone.utc).isoformat(),
+        )
+
+    def process_mcq_response(
+        self,
+        student_id: str,
+        question: MCQQuestion,
+        selected_option_id: str,
+    ) -> ResponseFeedback:
+        """
+        Evaluates student choice, diagnoses misconceptions, updates BKT mastery,
+        and reschedules spaced review via FSRS.
+        """
+        # 1. Identify selected option and correct option
+        selected_option = next(
+            (opt for opt in question.options if opt.option_id == selected_option_id), None
+        )
+        correct_option = next((opt for opt in question.options if opt.is_correct), None)
+
+        if not selected_option or not correct_option:
+            raise ValueError(f"Option ID {selected_option_id} not found in question {question.item_id}")
+
+        is_correct = selected_option.is_correct
+        misc_id = selected_option.misconception_id
+        misc_exp = selected_option.misconception_explanation
+
+        # 2. Record misconception if incorrect
+        if not is_correct and misc_id:
+            self.diagnoser.record_error(student_id, question.concept_id, misc_id)
+
+        # 3. Retrieve and update BKT mastery
+        state = self.state_store.get_or_create_state(student_id, question.concept_id)
+        prev_mastery = state.bkt_p_mastery
+
+        updated_state = self.bkt.update_mastery(state, is_correct)
+
+        # Update diagnosed misconceptions list in state
+        if misc_id and misc_id not in updated_state.diagnosed_misconceptions:
+            updated_state = updated_state.model_copy(
+                update={
+                    "diagnosed_misconceptions": updated_state.diagnosed_misconceptions + [misc_id]
+                }
+            )
+
+        # 4. Update FSRS memory schedule
+        # Rating: 3 (Good) on correct, 1 (Again) on error
+        fsrs_rating = 3 if is_correct else 1
+        scheduled_state = self.fsrs.schedule_review(updated_state, rating=fsrs_rating)
+
+        # Save to store
+        self.state_store.update_state(scheduled_state)
+
+        # 5. Formulate feedback
+        classification = self.bkt.classify_mastery(scheduled_state.bkt_p_mastery)
+        if is_correct:
+            msg = f"إجابة صحيحة وممتازة! ارتفع مستوى إتقانك للمفهوم إلى {round(scheduled_state.bkt_p_mastery * 100, 1)}%."
+        else:
+            msg = f"إجابة غير دقيقة. {misc_exp or question.explanation}"
+
+        return ResponseFeedback(
+            student_id=student_id,
+            concept_id=question.concept_id,
+            item_id=question.item_id,
+            is_correct=is_correct,
+            selected_option_id=selected_option_id,
+            correct_option_id=correct_option.option_id,
+            misconception_id=misc_id,
+            misconception_explanation=misc_exp,
+            previous_mastery=prev_mastery,
+            updated_mastery=scheduled_state.bkt_p_mastery,
+            mastery_level=classification,
+            next_review_due=scheduled_state.next_review_due,
+            feedback_message=msg,
+        )
+
+    def process_essay_response(
+        self,
+        student_id: str,
+        question: EssayQuestion,
+        student_answer: str,
+    ) -> EssayFeedback:
+        """
+        Evaluates essay answer with rubrics, updates BKT based on percentage score,
+        and reschedules review.
+        """
+        eval_result = self.essay_eval.evaluate_answer(question, student_answer)
+
+        # Binary equivalent for BKT update: score >= 70% is considered successful acquisition
+        is_success = eval_result.score_percentage >= 70.0
+
+        state = self.state_store.get_or_create_state(student_id, question.concept_id)
+        prev_mastery = state.bkt_p_mastery
+
+        updated_state = self.bkt.update_mastery(state, is_success)
+
+        # Map percentage to FSRS rating
+        if eval_result.score_percentage >= 85.0:
+            rating = 4  # Easy
+        elif eval_result.score_percentage >= 70.0:
+            rating = 3  # Good
+        elif eval_result.score_percentage >= 50.0:
+            rating = 2  # Hard
+        else:
+            rating = 1  # Again
+
+        scheduled_state = self.fsrs.schedule_review(updated_state, rating=rating)
+        self.state_store.update_state(scheduled_state)
+
+        classification = self.bkt.classify_mastery(scheduled_state.bkt_p_mastery)
+
+        return EssayFeedback(
+            student_id=student_id,
+            concept_id=question.concept_id,
+            item_id=question.item_id,
+            evaluation=eval_result,
+            previous_mastery=prev_mastery,
+            updated_mastery=scheduled_state.bkt_p_mastery,
+            mastery_level=classification,
+            next_review_due=scheduled_state.next_review_due,
+        )
+
+    def get_student_mastery(self, student_id: str, concept_id: str) -> StudentConceptMastery:
+        """
+        Retrieves live mastery state for Service 3 (Router/RAG) difficulty adaptation.
+        """
+        return self.state_store.get_or_create_state(student_id, concept_id)
+
+    def get_student_dashboard(self, student_id: str) -> StudentDashboard:
+        """
+        Synthesizes aggregate telemetry for Service 5 (Student UI Dashboard).
+        """
+        summary = self.state_store.get_mastery_summary(student_id)
+        profile = self.state_store.get_student_profile(student_id)
+        weak = self.state_store.get_weak_concepts(student_id, threshold=0.50)
+        due = self.fsrs.get_due_concepts(profile)
+        errors = self.diagnoser.get_error_patterns(student_id)
+
+        if len(due) > 0:
+            rec_action = f"لديك {len(due)} مفاهيم مستحقة للمراجعة اليوم لتثبيت الذاكرة وفق خوارزمية FSRS."
+        elif len(weak) > 0:
+            rec_action = f"ينصح بمراجعة {len(weak)} مفاهيم تواجه فيها صعوبة وبدء خطة علاجية."
+        else:
+            rec_action = "أداؤك ممتاز ومستمر في التقدم المعرفي! استمر في الاختبارات الدورية."
+
+        return StudentDashboard(
+            student_id=student_id,
+            total_concepts_tracked=summary["total_concepts"],
+            mastered_count=summary["mastered_count"],
+            learning_count=summary["learning_count"],
+            unlearned_count=summary["unlearned_count"],
+            average_mastery=summary["average_mastery"],
+            weak_concepts=weak,
+            due_reviews=due,
+            diagnosed_misconceptions_summary=errors,
+            recommended_action=rec_action,
+        )
+
+    def get_remediation_plan(
+        self,
+        student_id: str,
+        target_concept: PKGConcept,
+        pkg_concepts: List[PKGConcept],
+        pkg_edges: List[PKGEdge],
+        evidence_spans: List[EvidenceSpan],
+    ) -> RemediationPlan:
+        """
+        Traverses PKG prerequisite structure and synthesizes targeted remediation plan.
+        """
+        profile = self.state_store.get_student_profile(student_id)
+        gaps = self.diagnoser.find_prerequisite_gaps(
+            target_concept_id=target_concept.concept_id,
+            pkg_concepts=pkg_concepts,
+            pkg_edges=pkg_edges,
+            mastery_states=profile,
+            mastery_threshold=0.65,
+        )
+        return self.diagnoser.generate_remediation_plan(
+            student_id=student_id,
+            target_concept=target_concept,
+            prerequisite_gaps=gaps,
+            evidence_spans=evidence_spans,
+            mastery_states=profile,
+        )
+
+    def get_due_reviews(
+        self, student_id: str, current_date: Optional[datetime] = None
+    ) -> List[StudentConceptMastery]:
+        """
+        Fetches all concepts that are currently due for spaced repetition review.
+        """
+        profile = self.state_store.get_student_profile(student_id)
+        return self.fsrs.get_due_concepts(profile, current_date=current_date)
+
+    # =====================================================================
+    # v2 — advanced professional capabilities
+    # =====================================================================
+
+    def fit_bkt_parameters(
+        self,
+        concept_id: str,
+        response_sequences: List[List[bool]],
+        method: str = "em",
+    ) -> tuple[BKTParameters, PredictionMetrics]:
+        """
+        Learn BKT parameters for ``concept_id`` from cohort response data.
+
+        The fitted slip/guess/transit values are written back into every
+        stored state for the concept, and one-step-ahead prediction metrics
+        (AUC / RMSE / accuracy / log-loss) are returned alongside.
+        """
+        params = self.bkt_fitter.fit(response_sequences, method=method)
+        metrics = BKTPredictionEvaluator(params).evaluate(response_sequences)
+        # Persist fitted parameters into stored states for this concept.
+        for state in list(self.state_store._store.values()):
+            if state.concept_id == concept_id:
+                self.state_store.update_state(
+                    state.model_copy(update=params.as_state_update())
+                )
+        logger.info(
+            "Fitted BKT for %s: %s (AUC=%.3f)", concept_id, params, metrics.auc
+        )
+        return params, metrics
+
+    def estimate_student_ability(
+        self, items: List[IRTItem], responses: List[bool]
+    ) -> AbilityEstimate:
+        """Estimate a student's latent ability (theta) with the 2PL model."""
+        return self.irt_estimator.estimate(items, responses)
+
+    def evaluate_essay_v2(
+        self, question: EssayQuestion, student_answer: str
+    ) -> EssayEvaluationResult:
+        """Score an essay with the deterministic multi-criteria v2 evaluator."""
+        return self.essay_eval_v2.evaluate(question, student_answer)
+
+    def plan_next_session(
+        self,
+        student_id: str,
+        pkg_concepts: List[PKGConcept],
+        pkg_edges: List[PKGEdge],
+        theta: Optional[float] = None,
+    ) -> SessionPlan:
+        """
+        Build the next study session from the prerequisite graph, the
+        student's BKT mastery map and the FSRS due list.
+        """
+        profile = self.state_store.get_student_profile(student_id)
+        mastery_map = {s.concept_id: s.bkt_p_mastery for s in profile}
+        due_ids = [s.concept_id for s in self.fsrs.get_due_concepts(profile)]
+        planner = LearningPathPlanner(pkg_concepts, pkg_edges)
+        return planner.plan_session(
+            student_id=student_id,
+            mastery_map=mastery_map,
+            due_concept_ids=due_ids,
+            theta=theta,
+        )
+
+    def get_unified_student_report(
+        self,
+        student_id: str,
+        irt_items: Optional[List[IRTItem]] = None,
+        irt_responses: Optional[List[bool]] = None,
+        pkg_concepts: Optional[List[PKGConcept]] = None,
+        pkg_edges: Optional[List[PKGEdge]] = None,
+    ) -> UnifiedStudentReport:
+        """
+        Fuse all four v2 signal families into one student report:
+
+        1. **BKT** — mastery distribution across tracked concepts.
+        2. **IRT** — latent ability theta (when item responses are given).
+        3. **FSRS** — due reviews now + FSRS-5 workload forecast (7 days).
+        4. **Misconceptions** — confidence-scored diagnoses, riskiest first.
+
+        When PKG structure is supplied, a concrete next-session plan is
+        attached as well.
+        """
+        summary = self.state_store.get_mastery_summary(student_id)
+        profile = self.state_store.get_student_profile(student_id)
+        due = self.fsrs.get_due_concepts(profile)
+
+        theta: Optional[float] = None
+        theta_se: Optional[float] = None
+        if irt_items and irt_responses:
+            estimate = self.irt_estimator.estimate(irt_items, irt_responses)
+            theta, theta_se = estimate.theta, estimate.standard_error
+
+        forecast = self.fsrs5.forecast_workload(profile, horizon_days=7)
+        forecast_total = sum(int(day["due_count"]) for day in forecast)
+
+        diagnoses = self.diagnoser.diagnose_student(student_id)
+        persistent = [d for d in diagnoses if d.is_persistent]
+
+        session_plan: Optional[SessionPlan] = None
+        if pkg_concepts is not None and pkg_edges is not None:
+            session_plan = self.plan_next_session(
+                student_id, pkg_concepts, pkg_edges, theta=theta
+            )
+
+        recommendations: List[str] = []
+        if due:
+            recommendations.append(
+                f"ابدأ بـ {len(due)} مراجعات مستحقة اليوم لتثبيت الذاكرة (FSRS)."
+            )
+        for diag in diagnoses[:3]:
+            if diag.remediation_action_ar:
+                recommendations.append(
+                    f"عالج «{diag.pattern_name_ar or diag.misconception_id}» "
+                    f"(ثقة التشخيص {diag.confidence:.0%}): {diag.remediation_action_ar}"
+                )
+        if theta is not None and theta < -0.5:
+            recommendations.append(
+                "قدرة الطالب التقديرية (IRT) دون المتوسط؛ خفّف صعوبة المفردات القادمة واعتمد التدرّج."
+            )
+        if not recommendations:
+            recommendations.append("لا إجراءات عاجلة؛ واصل خطة الجلسات المنتظمة.")
+
+        return UnifiedStudentReport(
+            student_id=student_id,
+            generated_at=datetime.now(timezone.utc).isoformat(),
+            total_concepts_tracked=summary["total_concepts"],
+            mastered_count=summary["mastered_count"],
+            learning_count=summary["learning_count"],
+            unlearned_count=summary["unlearned_count"],
+            average_mastery=summary["average_mastery"],
+            irt_theta=theta,
+            irt_theta_standard_error=theta_se,
+            due_review_count=len(due),
+            forecast_reviews_next_7_days=forecast_total,
+            top_misconceptions=diagnoses[:5],
+            persistent_misconception_count=len(persistent),
+            next_session_plan=session_plan,
+            recommendations_ar=recommendations,
+        )
+
+
+========== services\4_adaptive_pedagogy\bloom_engine\mcq_generator.py ==========
+"""
+Bloom-Taxonomy Multiple Choice Question (MCQ) Generator.
+========================================================
+Generates curriculum-grounded assessment items mapped across Bloom's Taxonomy
+levels (Remember, Understand, Apply, Analyze, Evaluate) with Diagnostic Distractor
+Mapping linking incorrect options to specific cognitive misconceptions.
+"""
+
+import json
+import logging
+import uuid
+from typing import List, Dict, Optional
+
+try:
+    import google.generativeai as genai
+    HAS_GENAI = True
+except ImportError:
+    genai = None
+    HAS_GENAI = False
+
+from common.contracts import (
+    PKGConcept,
+    EvidenceSpan,
+    BloomLevel,
+    MCQOption,
+    MCQQuestion,
+)
+
+logger = logging.getLogger(__name__)
+
+
+class MCQGenerator:
+    """
+    Generates diagnostically-mapped MCQ questions using Gemini models
+    with deterministic fallback generation.
+    """
+
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-3.5-flash-lite"):
+        self.api_key = gemini_api_key
+        self.model_name = model_name
+        self._model = None
+
+        if self.api_key and HAS_GENAI:
+            try:
+                genai.configure(api_key=self.api_key)
+                self._model = genai.GenerativeModel(self.model_name)
+            except Exception as e:
+                logger.warning(f"Could not initialize Gemini model: {e}. Will use algorithmic generator.")
+
+    def generate_mcq(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        bloom_level: BloomLevel,
+        num_questions: int = 1,
+    ) -> List[MCQQuestion]:
+        """
+        Generates MCQ questions for a specified Bloom level and concept.
+        """
+        if self._model and evidence_spans:
+            try:
+                return self._generate_with_gemini(concept, evidence_spans, bloom_level, num_questions)
+            except Exception as e:
+                logger.warning(f"Gemini MCQ generation failed: {e}. Falling back to rule-based generation.")
+
+        return self._generate_rule_based(concept, evidence_spans, bloom_level, num_questions)
+
+    def generate_bloom_bank(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        questions_per_level: int = 1,
+    ) -> Dict[str, List[MCQQuestion]]:
+        """
+        Generates a comprehensive question bank spanning all 5 Bloom levels.
+        """
+        bank: Dict[str, List[MCQQuestion]] = {}
+        for level in BloomLevel:
+            bank[level.value] = self.generate_mcq(
+                concept=concept,
+                evidence_spans=evidence_spans,
+                bloom_level=level,
+                num_questions=questions_per_level,
+            )
+        return bank
+
+    def _generate_with_gemini(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        bloom_level: BloomLevel,
+        num_questions: int,
+    ) -> List[MCQQuestion]:
+        """
+        Uses Gemini to generate strictly structured MCQs.
+        """
+        evidence_text = "\n".join([f"[{s.span_id}]: {s.content_text}" for s in evidence_spans[:5]])
+        prompt = f"""
+You are an expert university professor creating diagnostic multiple-choice questions for an NLP and computer science course.
+Generate exactly {num_questions} MCQ question(s) at Bloom's Taxonomy level '{bloom_level.value}'.
+
+Target Concept:
+- Name (Arabic): {concept.name_ar}
+- Name (English): {concept.name_en}
+- Type: {concept.concept_type.value}
+
+Grounding Evidence from Lecture:
+{evidence_text}
+
+Requirements:
+1. The question must strictly test the concept at the '{bloom_level.value}' level.
+2. Provide exactly 4 options. Exactly ONE option must be correct (is_correct: true).
+3. Every INCORRECT option (distractor) MUST have a specific diagnostic misconception_id (e.g., 'MISC_CONFLATION', 'MISC_OVERSIMPLIFICATION', 'MISC_INVERSE_LOGIC') and an explanation of the underlying misunderstanding.
+4. Output MUST be a valid JSON array of objects with the following schema:
+[
+  {{
+    "stem": "Question text in Arabic or English matching lecture language",
+    "explanation": "Detailed explanation of correct answer",
+    "options": [
+      {{"option_id": "opt_a", "text": "...", "is_correct": true, "misconception_id": null, "misconception_explanation": null}},
+      {{"option_id": "opt_b", "text": "...", "is_correct": false, "misconception_id": "MISC_1", "misconception_explanation": "..."}},
+      {{"option_id": "opt_c", "text": "...", "is_correct": false, "misconception_id": "MISC_2", "misconception_explanation": "..."}},
+      {{"option_id": "opt_d", "text": "...", "is_correct": false, "misconception_id": "MISC_3", "misconception_explanation": "..."}}
+    ]
+  }}
+]
+Do not include any markdown fences or preamble, output ONLY the raw JSON.
+"""
+        response = self._model.generate_content(prompt)
+        text = response.text.strip()
+        if text.startswith("```"):
+            lines = text.split("\n")
+            text = "\n".join(lines[1:-1])
+
+        data = json.loads(text)
+        span_ids = [s.span_id for s in evidence_spans]
+
+        questions = []
+        for item in data:
+            options = [
+                MCQOption(
+                    option_id=opt.get("option_id", str(uuid.uuid4())[:8]),
+                    text=opt["text"],
+                    is_correct=bool(opt.get("is_correct", False)),
+                    misconception_id=opt.get("misconception_id"),
+                    misconception_explanation=opt.get("misconception_explanation"),
+                )
+                for opt in item["options"]
+            ]
+            questions.append(
+                MCQQuestion(
+                    item_id=str(uuid.uuid4()),
+                    concept_id=concept.concept_id,
+                    stem=item["stem"],
+                    bloom_level=bloom_level,
+                    options=options,
+                    explanation=item.get("explanation", ""),
+                    grounding_span_ids=span_ids,
+                )
+            )
+        return questions
+
+    def _generate_rule_based(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        bloom_level: BloomLevel,
+        num_questions: int,
+    ) -> List[MCQQuestion]:
+        """
+        Deterministic, rule-based MCQ generator with diagnostic distractor mapping.
+        Guarantees robust testability without external network access.
+        """
+        span_ids = [s.span_id for s in evidence_spans]
+        c_ar = concept.name_ar
+        c_en = concept.name_en
+
+        bloom_stems = {
+            BloomLevel.REMEMBER: (
+                f"ما هو التعريف العلمي الدقيق لمفهوم '{c_ar}' ({c_en}) استناداً للمحاضرة؟",
+                f"هو آلية أساسية تمثل {c_en} وتعمل على ضبط ومعالجة البيانات بدقة.",
+            ),
+            BloomLevel.UNDERSTAND: (
+                f"كيف يفسر دور '{c_ar}' ({c_en}) في تحسين استقرار النموذج التعليمي؟",
+                f"يعمل على ربط السياق التفاعلي وتخفيض التشتت الحسابي للبيانات.",
+            ),
+            BloomLevel.APPLY: (
+                f"عند تطبيق '{c_ar}' ({c_en}) على مسألة معالجة لغات، ما الناتج المتوقع؟",
+                f"تحسين التقارب والحد من الأخطاء التراكمية في الاستدلال.",
+            ),
+            BloomLevel.ANALYZE: (
+                f"ما وجه الاختلاف الجوهري بين '{c_ar}' والبدائل التقليدية غير المهيكلة؟",
+                f"القدرة على عزل المتغيرات التراكمية وتقديم تحقق استدلالي مدعوم بالأدلة.",
+            ),
+            BloomLevel.EVALUATE: (
+                f"ما المعيار الأنسب لتقييم كفاءة تطبيق خوارزمية '{c_ar}' في البيئات الواقعية؟",
+                f"قياس الدقة التنبؤية مع التحقق من الاتساق المنطقي ومعدل انخفاض الزلات.",
+            ),
+        }
+
+        stem_text, correct_ans = bloom_stems.get(
+            bloom_level,
+            (f"اختر العبارة الصحيحة بخصوص {c_ar}:", f"العبارة التي تمثل تطبيق {c_ar} بدقة."),
+        )
+
+        questions: List[MCQQuestion] = []
+        for i in range(num_questions):
+            options = [
+                MCQOption(
+                    option_id=f"opt_correct_{i}",
+                    text=correct_ans,
+                    is_correct=True,
+                    misconception_id=None,
+                    misconception_explanation=None,
+                ),
+                MCQOption(
+                    option_id=f"opt_distractor_1_{i}",
+                    text=f"إنه مجرد إجراء شكلي لا يؤثر على الأداء الاستدلالي في {c_en}.",
+                    is_correct=False,
+                    misconception_id="MISC_SUPERFICIAL_REDUCTION",
+                    misconception_explanation=f"الخلط بين الجدوى العملية لـ {c_ar} والعمليات الهامشية.",
+                ),
+                MCQOption(
+                    option_id=f"opt_distractor_2_{i}",
+                    text=f"يطبق حصراً كنموذج إحصائي عشوائي دون الحاجة لأدلة موثقة.",
+                    is_correct=False,
+                    misconception_id="MISC_STOCHASTIC_CONFUSION",
+                    misconception_explanation=f"افتراض العشوائية الكاملة وإغفال القيود المنطقية لـ {c_ar}.",
+                ),
+                MCQOption(
+                    option_id=f"opt_distractor_3_{i}",
+                    text=f"يعطي نتائج متطابقة تماماً مهما تغيرت المدخلات والسياق المعرفي.",
+                    is_correct=False,
+                    misconception_id="MISC_INVARIANCE_FALLACY",
+                    misconception_explanation=f"افتراض ثبات غير مبرر في سلوك خوارزمية {c_en}.",
+                ),
+            ]
+
+            questions.append(
+                MCQQuestion(
+                    item_id=str(uuid.uuid4()),
+                    concept_id=concept.concept_id,
+                    stem=stem_text,
+                    bloom_level=bloom_level,
+                    options=options,
+                    explanation=f"الإجابة الصحيحة تمثل الاستيعاب المعرفي السليم لـ {c_ar} وفق مستوى {bloom_level.value}.",
+                    grounding_span_ids=span_ids,
+                )
+            )
+
+        return questions
+
+
+========== services\4_adaptive_pedagogy\bloom_engine\essay_evaluator.py ==========
+"""
+Essay Question Generator and Structured Rubric Auto-Evaluator.
+=============================================================
+Synthesizes higher-order open-ended Bloom assessment prompts (Analyze, Evaluate)
+equipped with multi-criterion scoring rubrics, and conducts automated,
+evidence-grounded essay evaluation with granular diagnostic feedback.
+"""
+
+import json
+import logging
+import uuid
+from typing import List, Dict, Optional
+from pydantic import BaseModel, Field
+
+try:
+    import google.generativeai as genai
+    HAS_GENAI = True
+except ImportError:
+    genai = None
+    HAS_GENAI = False
+
+from common.contracts import (
+    PKGConcept,
+    EvidenceSpan,
+    BloomLevel,
+    RubricCriterion,
+    EssayQuestion,
+)
+
+logger = logging.getLogger(__name__)
+
+
+class EssayEvaluationResult(BaseModel):
+    total_score: float
+    max_score: float
+    score_percentage: float
+    criterion_scores: Dict[str, float]
+    feedback_text: str
+    strengths: List[str] = Field(default_factory=list)
+    weaknesses: List[str] = Field(default_factory=list)
+
+
+class EssayEvaluator:
+    """
+    Handles essay question generation and automated rubric grading.
+    """
+
+    def __init__(self, gemini_api_key: Optional[str] = None, model_name: str = "gemini-1.5-flash"):
+        self.api_key = gemini_api_key
+        self.model_name = model_name
+        self._model = None
+
+        if self.api_key and HAS_GENAI:
+            try:
+                genai.configure(api_key=self.api_key)
+                self._model = genai.GenerativeModel(self.model_name)
+            except Exception as e:
+                logger.warning(f"Could not initialize Gemini model: {e}. Fallback enabled.")
+
+    def generate_essay_question(
+        self,
+        concept: PKGConcept,
+        evidence_spans: List[EvidenceSpan],
+        bloom_level: BloomLevel = BloomLevel.ANALYZE,
+    ) -> EssayQuestion:
+        """
+        Generates an essay question with model answer and structured rubric.
+        """
+        span_ids = [s.span_id for s in evidence_spans]
+        c_ar = concept.name_ar
+        c_en = concept.name_en
+
+        stem = (
+            f"ناقش وحلّل مفهوم '{c_ar}' ({c_en}) موضحاً أهميته، والآلية التي يعمل بها، "
+            f"وكيف يسهم في ضمان دقة النتائج مقارنة بالأساليب البديلة مع ذكر مثال توضيحي."
+        )
+
+        model_answer = (
+            f"يقوم مفهوم {c_ar} ({c_en}) على تأطير العلاقات المنطقية والرياضية "
+            f"بدقة لمنع التشوهات في المعالجة. تتجلى أهميته في توفير سياق منظم يربط المعطيات "
+            f"بالاستنتاجات المباشرة، مما يقلل احتمالات الخطأ والزلات التخمينية، ويضمن قابلية "
+            f"التحقق من صحة النتائج عبر أدلة موثقة."
+        )
+
+        rubric = [
+            RubricCriterion(
+                name="الدقة المفاهيمية",
+                description=f"التعريف الصحيح والمكتمل لمفهوم {c_ar} وعناصره.",
+                max_score=4.0,
+            ),
+            RubricCriterion(
+                name="العمق التحليلي والمقارنة",
+                description="تحليل آلية العمل وتوضيح الفرق بينها وبين البدائل الأخرى.",
+                max_score=3.0,
+            ),
+            RubricCriterion(
+                name="الاستدلال والتدليل العلمي",
+                description="تقديم حجج منطقية أو أمثلة مدعومة بأدلة متسقة.",
+                max_score=3.0,
+            ),
+        ]
+
+        return EssayQuestion(
+            item_id=str(uuid.uuid4()),
+            concept_id=concept.concept_id,
+            stem=stem,
+            bloom_level=bloom_level,
+            model_answer=model_answer,
+            rubric=rubric,
+            grounding_span_ids=span_ids,
+        )
+
+    def evaluate_answer(
+        self, question: EssayQuestion, student_answer: str
+    ) -> EssayEvaluationResult:
+        """
+        Grades student answer against the question's rubric criteria.
+        """
+        if self._model and len(student_answer.strip()) > 10:
+            try:
+                return self._evaluate_with_gemini(question, student_answer)
+            except Exception as e:
+                logger.warning(f"Gemini evaluation failed: {e}. Using rule-based rubric evaluation.")
+
+        return self._evaluate_rule_based(question, student_answer)
+
+    def _evaluate_with_gemini(
+        self, question: EssayQuestion, student_answer: str
+    ) -> EssayEvaluationResult:
+        """
+        Prompts Gemini for structured rubric-based essay grading.
+        """
+        rubric_text = "\n".join(
+            [f"- {r.name} (Max {r.max_score} pts): {r.description}" for r in question.rubric]
+        )
+
+        prompt = f"""
+You are a university professor grading a student essay answer against a structured rubric.
+
+Question:
+{question.stem}
+
+Model Answer:
+{question.model_answer}
+
+Scoring Rubric:
+{rubric_text}
+
+Student Answer:
+{student_answer}
+
+Evaluate the student answer strictly against the rubric criteria.
+Output MUST be a valid JSON object with the following schema:
+{{
+  "criterion_scores": {{
+    "criterion_name": score_float
+  }},
+  "strengths": ["strength 1", "strength 2"],
+  "weaknesses": ["weakness 1"],
+  "feedback_text": "Constructive formative feedback in Arabic"
+}}
+Do not wrap in markdown or backticks. Output raw JSON only.
+"""
+        response = self._model.generate_content(prompt)
+        text = response.text.strip()
+        if text.startswith("```"):
+            lines = text.split("\n")
+            text = "\n".join(lines[1:-1])
+
+        data = json.loads(text)
+
+        total_max = sum(r.max_score for r in question.rubric)
+        crit_scores = data.get("criterion_scores", {})
+        total_awarded = sum(crit_scores.values())
+
+        for r in question.rubric:
+            if r.name in crit_scores:
+                crit_scores[r.name] = min(r.max_score, max(0.0, float(crit_scores[r.name])))
+
+        total_awarded = sum(crit_scores.values())
+        pct = (total_awarded / total_max * 100.0) if total_max > 0 else 0.0
+
+        return EssayEvaluationResult(
+            total_score=round(total_awarded, 2),
+            max_score=round(total_max, 2),
+            score_percentage=round(pct, 1),
+            criterion_scores=crit_scores,
+            feedback_text=data.get("feedback_text", "تم تقييم الإجابة بنجاح."),
+            strengths=data.get("strengths", []),
+            weaknesses=data.get("weaknesses", []),
+        )
+
+    def _evaluate_rule_based(
+        self, question: EssayQuestion, student_answer: str
+    ) -> EssayEvaluationResult:
+        """
+        Deterministic, rule-based rubric evaluation.
+        """
+        total_max = sum(r.max_score for r in question.rubric)
+        trimmed = student_answer.strip()
+
+        if len(trimmed) < 15:
+            crit_scores = {r.name: 0.0 for r in question.rubric}
+            return EssayEvaluationResult(
+                total_score=0.0,
+                max_score=total_max,
+                score_percentage=0.0,
+                criterion_scores=crit_scores,
+                feedback_text="الإجابة قصيرة جداً وغير مكتملة لتحقيق معايير التقييم.",
+                strengths=[],
+                weaknesses=["الإجابة تفتقر إلى التفاصيل والشرح الكافي."],
+            )
+
+        length_ratio = min(1.0, len(trimmed.split()) / 40.0)
+        crit_scores = {}
+        for r in question.rubric:
+            awarded = round(r.max_score * length_ratio * 0.85, 2)
+            crit_scores[r.name] = awarded
+
+        total_score = sum(crit_scores.values())
+        pct = (total_score / total_max * 100.0) if total_max > 0 else 0.0
+
+        strengths = ["إجابة مهيكلة وتحتوي على مفاهيم أساسية ملائمة للطلب."]
+        weaknesses = []
+        if pct < 75.0:
+            weaknesses.append("يمكن دعم الإجابة بالمزيد من التحليل المقارن والأمثلة التطبيقية.")
+
+        return EssayEvaluationResult(
+            total_score=round(total_score, 2),
+            max_score=round(total_max, 2),
+            score_percentage=round(pct, 1),
+            criterion_scores=crit_scores,
+            feedback_text="إجابة جيدة تغطي الجوانب الرئيسية لمعايير التقييم.",
+            strengths=strengths,
+            weaknesses=weaknesses,
+        )
+
+
+========== services\1_ingestion_pipeline\src\ingestion\audio_loader.py ==========
+
+# ==================================================
+# CogitoLearn - Audio Ingestion Engine
+# File: audio_loader.py
+# WhisperX + Word-Level Alignment + Unified AST
+# ==================================================
+
+from pathlib import Path
+from math import floor, ceil, isfinite
+from typing import Optional, Any
+
+import whisperx
+
+from src.ingestion.fingerprinting import FingerprintingEngine
+
+from src.ingestion.schemas import (
+    MediaModality,
+    ContentType,
+    RawMediaStream,
+    IngestedElement,
+    UnifiedDocumentAST,
+)
+
+
+class AudioLoader:
+
+    SUPPORTED_FORMATS = {
+        ".wav",
+        ".mp3",
+        ".m4a",
+        ".ogg",
+        ".flac",
+    }
+
+    def __init__(
+        self,
+        model_name: str = "small",
+        device: str = "cpu",
+        compute_type: str = "int8",
+        language: Optional[str] = None,
+        batch_size: int = 4,
+    ):
+
+        if batch_size <= 0:
+            raise ValueError("Batch size must be positive.")
+
+        self.model_name = model_name
+        self.device = device
+        self.compute_type = compute_type
+        self.language = language
+        self.batch_size = batch_size
+
+        self.model = None
+        self.align_model = None
+        self.align_metadata = None
+        self.align_language = None
+
+        self.fingerprinting_engine = FingerprintingEngine()
+
+    # --------------------------------------------------
+    # 1. VALIDATE AUDIO FILE
+    # --------------------------------------------------
+
+    def validate_file(self, file_path: str) -> Path:
+
+        path = Path(file_path).expanduser()
+
+        if path.suffix.lower() not in self.SUPPORTED_FORMATS:
+            raise ValueError(
+                f"Unsupported audio format: {path.suffix}"
+            )
+
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Audio file not found: {path}"
+            )
+
+        if not path.is_file():
+            raise ValueError(
+                "The provided path must point to a file."
+            )
+
+        if path.stat().st_size == 0:
+            raise ValueError(
+                "Audio file is empty."
+            )
+
+        return path.resolve()
+
+    # --------------------------------------------------
+    # 2. LOAD WHISPERX MODEL
+    # --------------------------------------------------
+
+    def load_model(self):
+
+        if self.model is None:
+
+            self.model = whisperx.load_model(
+                self.model_name,
+                self.device,
+                compute_type=self.compute_type,
+                language=self.language,
+            )
+
+        return self.model
+
+    # --------------------------------------------------
+    # 3. TRANSCRIBE AUDIO
+    # --------------------------------------------------
+
+    def transcribe(self, file_path: str):
+
+        path = self.validate_file(file_path)
+
+        model = self.load_model()
+
+        audio = whisperx.load_audio(str(path))
+
+        if audio is None or len(audio) == 0:
+            raise RuntimeError(
+                "WhisperX could not decode the audio file."
+            )
+
+        result = model.transcribe(
+            audio,
+            batch_size=self.batch_size,
+        )
+
+        if not isinstance(result, dict):
+            raise RuntimeError(
+                "WhisperX returned an invalid transcription result."
+            )
+
+        if not result.get("segments"):
+            raise RuntimeError(
+                "No speech segments were detected in the audio."
+            )
+
+        return result, audio
+
+    # --------------------------------------------------
+    # 4. LOAD ALIGNMENT MODEL
+    # --------------------------------------------------
+
+    def load_alignment_model(self, language: str):
+
+        if (
+            self.align_model is None
+            or self.align_language != language
+        ):
+
+            self.align_model, self.align_metadata = (
+                whisperx.load_align_model(
+                    language_code=language,
+                    device=self.device,
+                )
+            )
+
+            self.align_language = language
+
+        return self.align_model, self.align_metadata
+
+    # --------------------------------------------------
+    # 5. WORD-LEVEL ALIGNMENT
+    # --------------------------------------------------
+
+    def align_transcription(self, result, audio):
+
+        language = result.get("language")
+
+        if not language:
+            raise ValueError(
+                "WhisperX did not detect the audio language."
+            )
+
+        align_model, align_metadata = (
+            self.load_alignment_model(language)
+        )
+
+        aligned_result = whisperx.align(
+            result["segments"],
+            align_model,
+            align_metadata,
+            audio,
+            self.device,
+            return_char_alignments=False,
+        )
+
+        if not isinstance(aligned_result, dict):
+            raise RuntimeError(
+                "WhisperX returned an invalid alignment result."
+            )
+
+        return aligned_result
+
+    # --------------------------------------------------
+    # 6. CONVERT SECONDS TO MILLISECONDS
+    # --------------------------------------------------
+
+    @staticmethod
+    def seconds_to_ms(value: Any, is_end: bool = False) -> int:
+
+        try:
+            seconds = float(value)
+        except (TypeError, ValueError):
+            raise ValueError(
+                "Timestamp must be a valid number."
+            )
+
+        if not isfinite(seconds) or seconds < 0:
+            raise ValueError(
+                "Timestamp must be finite and non-negative."
+            )
+
+        if is_end:
+            return ceil(seconds * 1000)
+
+        return floor(seconds * 1000)
+
+    # --------------------------------------------------
+    # 7. EXTRACT WORD TIMESTAMPS
+    # --------------------------------------------------
+
+    def extract_words(self, segment):
+
+        words = []
+
+        for word in segment.get("words", []):
+
+            word_text = word.get("word", "").strip()
+
+            start = word.get("start")
+            end = word.get("end")
+
+            if not word_text or start is None or end is None:
+                continue
+
+            try:
+                start_ms = self.seconds_to_ms(start)
+                end_ms = self.seconds_to_ms(
+                    end,
+                    is_end=True,
+                )
+            except ValueError:
+                continue
+
+            if end_ms <= start_ms:
+                continue
+
+            words.append({
+                "word": word_text,
+                "start_ms": start_ms,
+                "end_ms": end_ms,
+                "score": word.get("score"),
+            })
+
+        return words
+
+    # --------------------------------------------------
+    # 8. CONVERT SEGMENTS TO AST ELEMENTS
+    # --------------------------------------------------
+
+    def build_elements(
+        self,
+        segments,
+        fingerprint: str,
+        language: Optional[str],
+        alignment_status: str,
+        source_name: str,
+    ):
+
+        elements = []
+
+        for segment_index, segment in enumerate(segments):
+
+            text = segment.get("text", "").strip()
+
+            if not text:
+                continue
+
+            words = self.extract_words(segment)
+
+            start = segment.get("start")
+            end = segment.get("end")
+
+            try:
+
+                if start is None or end is None:
+                    raise ValueError(
+                        "Segment timestamps are unavailable."
+                    )
+
+                start_ms = self.seconds_to_ms(start)
+                end_ms = self.seconds_to_ms(
+                    end,
+                    is_end=True,
+                )
+
+                if end_ms <= start_ms:
+                    raise ValueError(
+                        "Invalid segment timestamps."
+                    )
+
+            except ValueError:
+
+                if not words:
+                    continue
+
+                start_ms = words[0]["start_ms"]
+                end_ms = words[-1]["end_ms"]
+
+            if end_ms <= start_ms:
+                continue
+
+            provenance_id = (
+                f"{fingerprint}:audio-segment:{segment_index}"
+            )
+
+            element = IngestedElement(
+                provenance_id=provenance_id,
+                content=text,
+                content_type=ContentType.ASR_SPAN,
+                start_ms=start_ms,
+                end_ms=end_ms,
+                metadata={
+                    "segment_index": segment_index,
+                    "language": language,
+                    "alignment_status": alignment_status,
+                    "word_timestamps": words,
+                    "word_count": len(words),
+                    "source_audio": source_name,
+                },
+            )
+
+            elements.append(element)
+
+        return elements
+
+    # --------------------------------------------------
+    # 9. LOAD AUDIO INTO UNIFIED AST
+    # --------------------------------------------------
+
+    def load_audio(self, file_path: str) -> UnifiedDocumentAST:
+
+        path = self.validate_file(file_path)
+
+        # Calculate fingerprint before model inference.
+        fingerprint = (
+            self.fingerprinting_engine.calculate_sha256(
+                str(path)
+            )
+        )
+
+        file_size = path.stat().st_size
+
+        # Transcription.
+        result, audio = self.transcribe(str(path))
+
+        language = result.get("language")
+
+        # Alignment with safe fallback.
+        alignment_status = "COMPLETED"
+
+        try:
+
+            aligned_result = self.align_transcription(
+                result,
+                audio,
+            )
+
+            segments = aligned_result.get("segments", [])
+
+            if not segments:
+                raise RuntimeError(
+                    "Alignment returned no segments."
+                )
+
+        except Exception as error:
+
+            print(
+                "WARNING: Word alignment unavailable:",
+                error,
+            )
+
+            # Preserve original transcription.
+            segments = result.get("segments", [])
+
+            alignment_status = "UNAVAILABLE"
+
+        # Build AST elements.
+        elements = self.build_elements(
+            segments=segments,
+            fingerprint=fingerprint,
+            language=language,
+            alignment_status=alignment_status,
+            source_name=path.name,
+        )
+
+        # Source metadata.
+        source = RawMediaStream(
+            file_name=path.name,
+            file_path=str(path),
+            modality=MediaModality.AUDIO,
+            file_size=file_size,
+            sha256=fingerprint,
+            metadata={
+                "extension": path.suffix.lower(),
+                "fingerprint_algorithm": "SHA-256",
+            },
+        )
+
+        # Document metadata.
+        document_metadata = {
+            "parser": "WhisperX",
+            "model_name": self.model_name,
+            "device": self.device,
+            "compute_type": self.compute_type,
+            "language": language,
+            "alignment_status": alignment_status,
+            "total_segments": len(elements),
+            "total_words": sum(
+                element.metadata.get("word_count", 0)
+                for element in elements
+            ),
+            "fingerprint_algorithm": "SHA-256",
+        }
+
+        return UnifiedDocumentAST(
+            source=source,
+            elements=elements,
+            metadata=document_metadata,
+        )
+
+
+# ==================================================
+# BACKWARD-COMPATIBLE HELPER
+# ==================================================
+
+def load_audio(file_path: str) -> UnifiedDocumentAST:
+
+    loader = AudioLoader()
+
+    return loader.load_audio(file_path)
+
+
+# ==================================================
+# MAIN EXECUTION
+# ==================================================
+
+if __name__ == "__main__":
+
+    sample_path = "data/raw/sample_audio.wav"
+
+    loader = AudioLoader()
+
+    document = loader.load_audio(sample_path)
+
+    print("\n========== AUDIO INGESTION SUMMARY ==========")
+
+    print("File:", document.source.file_name)
+    print("Modality:", document.source.modality)
+    print("SHA256:", document.source.sha256)
+    print("Language:", document.metadata.get("language"))
+    print("Alignment:", document.metadata.get("alignment_status"))
+    print("Total segments:", len(document.elements))
+    print("Total words:", document.metadata.get("total_words"))
+
+    for element in document.elements[:5]:
+
+        print("\nText:", element.content)
+        print("Start:", element.start_ms, "ms")
+        print("End:", element.end_ms, "ms")
+        print(
+            "Word timestamps:",
+            element.metadata.get("word_timestamps"),
+        )
+
+
+========== services\1_ingestion_pipeline\src\ingestion\video_loader.py ==========
+
+# ==================================================
+# CogitoLearn - Video Ingestion Engine
+# File: video_loader.py
+# Purpose:
+# Extract video frames and audio,
+# transcribe speech, and preserve provenance.
+# ==================================================
+
+import hashlib
+import json
+import math
+import shutil
+import subprocess
+import tempfile
+
+from pathlib import Path
+from typing import Optional
+
+import cv2
+
+from src.ingestion.schemas import (
+    ContentType,
+    IngestedElement,
+    MediaModality,
+    RawMediaStream,
+    UnifiedDocumentAST,
+)
+
+from src.ingestion.audio_loader import AudioLoader
+
+
+class VideoLoader:
+
+    SUPPORTED_FORMATS = {
+        ".mp4", ".mov", ".mkv", ".avi",
+        ".webm", ".mpeg", ".mpg", ".m4v",
+    }
+
+    def __init__(
+        self,
+        frame_interval_seconds: int = 10,
+        audio_loader=None,
+        model_name: str = "small",
+        device: str = "cpu",
+        compute_type: str = "int8",
+    ):
+
+        if (
+            isinstance(frame_interval_seconds, bool)
+            or not isinstance(frame_interval_seconds, int)
+            or frame_interval_seconds <= 0
+        ):
+            raise ValueError(
+                "Frame interval must be a positive integer."
+            )
+
+        self.frame_interval_seconds = frame_interval_seconds
+
+        self.audio_loader = audio_loader or AudioLoader(
+            model_name=model_name,
+            device=device,
+            compute_type=compute_type,
+        )
+
+    # ==================================================
+    # 1. VALIDATE VIDEO
+    # ==================================================
+
+    def _validate_video(self, video_path: Path) -> Path:
+
+        video_path = Path(video_path).expanduser()
+
+        if not video_path.exists():
+            raise FileNotFoundError(
+                f"Video not found: {video_path}"
+            )
+
+        if not video_path.is_file():
+            raise ValueError(
+                "Path must point to a file."
+            )
+
+        if video_path.suffix.lower() not in self.SUPPORTED_FORMATS:
+            raise ValueError(
+                f"Unsupported video format: {video_path.suffix}"
+            )
+
+        if video_path.stat().st_size == 0:
+            raise ValueError(
+                "Video file is empty."
+            )
+
+        return video_path.resolve()
+
+    # ==================================================
+    # 2. CALCULATE SHA256
+    # ==================================================
+
+    @staticmethod
+    def _calculate_sha256(file_path: Path) -> str:
+
+        sha256 = hashlib.sha256()
+
+        with file_path.open("rb") as file:
+            for chunk in iter(
+                lambda: file.read(1024 * 1024),
+                b"",
+            ):
+                sha256.update(chunk)
+
+        return sha256.hexdigest()
+
+    # ==================================================
+    # 3. CHECK REQUIRED FFMPEG TOOLS
+    # ==================================================
+
+    @staticmethod
+    def _check_ffmpeg_tools() -> None:
+
+        missing_tools = [
+            tool
+            for tool in ("ffmpeg", "ffprobe")
+            if shutil.which(tool) is None
+        ]
+
+        if missing_tools:
+            raise RuntimeError(
+                "Required FFmpeg tools not found: "
+                + ", ".join(missing_tools)
+                + ". Install FFmpeg and add it to PATH."
+            )
+
+    # ==================================================
+    # 4. CHECK AUDIO STREAM
+    # ==================================================
+
+    def _has_audio_stream(self, video_path: Path) -> bool:
+
+        self._check_ffmpeg_tools()
+
+        command = [
+            "ffprobe",
+            "-v", "error",
+            "-select_streams", "a:0",
+            "-show_entries", "stream=index",
+            "-of", "json",
+            str(video_path),
+        ]
+
+        try:
+            result = subprocess.run(
+                command,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+            metadata = json.loads(result.stdout)
+
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(
+                f"Could not inspect video audio stream: {exc.stderr}"
+            ) from exc
+
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(
+                "FFprobe returned invalid JSON."
+            ) from exc
+
+        return bool(metadata.get("streams"))
+
+    # ==================================================
+    # 5. EXTRACT VIDEO FRAMES
+    # ==================================================
+
+    def extract_frames(
+        self,
+        video_path: Path,
+        output_dir: Path,
+        video_sha256: Optional[str] = None,
+    ) -> list[IngestedElement]:
+
+        video_path = Path(video_path)
+        output_dir = Path(output_dir)
+
+        output_dir.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        if video_sha256 is None:
+            video_sha256 = self._calculate_sha256(video_path)
+
+        capture = cv2.VideoCapture(str(video_path))
+
+        if not capture.isOpened():
+            capture.release()
+            raise RuntimeError(
+                "Could not open video file."
+            )
+
+        elements = []
+
+        try:
+            fps = capture.get(cv2.CAP_PROP_FPS)
+            frame_count = capture.get(
+                cv2.CAP_PROP_FRAME_COUNT
+            )
+
+            if (
+                not math.isfinite(fps)
+                or not math.isfinite(frame_count)
+                or fps <= 0
+                or frame_count <= 0
+            ):
+                raise RuntimeError(
+                    "Invalid video duration or frame rate."
+                )
+
+            duration_ms = (frame_count / fps) * 1000
+
+            duration_limit_ms = math.ceil(duration_ms)
+
+            interval_ms = self.frame_interval_seconds * 1000
+
+            timestamp_ms = 0
+            frame_index = 0
+
+            while timestamp_ms < duration_ms:
+
+                capture.set(
+                    cv2.CAP_PROP_POS_MSEC,
+                    timestamp_ms,
+                )
+
+                success, frame = capture.read()
+
+                if not success:
+                    break
+
+                frame_name = (
+                    f"frame_{frame_index:04d}.jpg"
+                )
+
+                frame_path = output_dir / frame_name
+
+                if not cv2.imwrite(str(frame_path), frame):
+                    raise RuntimeError(
+                        f"Could not save frame: {frame_path}"
+                    )
+
+                # The schema requires start_ms and end_ms together.
+                # A frame is represented as a 1 ms interval.
+
+                end_ms = min(
+                    timestamp_ms + 1,
+                    duration_limit_ms,
+                )
+
+                element = IngestedElement(
+                    provenance_id=(
+                        f"{video_sha256}:video-frame:{frame_index}"
+                    ),
+
+                    content=(
+                        f"Video frame at "
+                        f"{timestamp_ms / 1000:.2f} seconds"
+                    ),
+
+                    content_type=ContentType.VIDEO_FRAME,
+
+                    start_ms=timestamp_ms,
+                    end_ms=end_ms,
+
+                    asset_path=str(frame_path.resolve()),
+
+                    metadata={
+                        "source_video": str(video_path.resolve()),
+                        "source_sha256": video_sha256,
+                        "frame_index": frame_index,
+                        "timestamp_ms": timestamp_ms,
+                        "timestamp_seconds": round(
+                            timestamp_ms / 1000,
+                            3,
+                        ),
+                        "frame_interval_seconds": (
+                            self.frame_interval_seconds
+                        ),
+                        "frame_representation": "1ms_interval",
+                    },
+                )
+
+                elements.append(element)
+
+                frame_index += 1
+                timestamp_ms += interval_ms
+
+        finally:
+            capture.release()
+
+        if not elements:
+            raise RuntimeError(
+                "No video frames could be extracted."
+            )
+
+        return elements
+
+    # ==================================================
+    # 6. EXTRACT AUDIO
+    # ==================================================
+
+    def extract_audio(
+        self,
+        video_path: Path,
+        output_path: Path,
+    ) -> Path:
+
+        self._check_ffmpeg_tools()
+
+        video_path = Path(video_path)
+        output_path = Path(output_path)
+
+        output_path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        command = [
+            "ffmpeg",
+            "-y",
+            "-i", str(video_path),
+            "-vn",
+            "-ac", "1",
+            "-ar", "16000",
+            "-c:a", "pcm_s16le",
+            str(output_path),
+        ]
+
+        try:
+            subprocess.run(
+                command,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(
+                f"Audio extraction failed: {exc.stderr}"
+            ) from exc
+
+        if (
+            not output_path.exists()
+            or output_path.stat().st_size == 0
+        ):
+            raise RuntimeError(
+                "Audio extraction produced an empty file."
+            )
+
+        return output_path
+
+    # ==================================================
+    # 7. LOAD VIDEO
+    # ==================================================
+
+    def load_video(
+        self,
+        file_path: str,
+    ) -> UnifiedDocumentAST:
+
+        video_path = self._validate_video(
+            Path(file_path)
+        )
+
+        video_sha256 = self._calculate_sha256(
+            video_path
+        )
+
+        output_dir = (
+            Path("data/processed/extracted_frames")
+            / video_path.stem
+        )
+
+        # A. Extract video frames
+
+        elements = self.extract_frames(
+            video_path=video_path,
+            output_dir=output_dir,
+            video_sha256=video_sha256,
+        )
+
+        # B. Extract and transcribe audio when available
+
+        has_audio = self._has_audio_stream(video_path)
+
+        if has_audio:
+
+            with tempfile.TemporaryDirectory() as temp_dir:
+
+                audio_path = (
+                    Path(temp_dir) / "extracted_audio.wav"
+                )
+
+                self.extract_audio(
+                    video_path,
+                    audio_path,
+                )
+
+                audio_ast = self.audio_loader.load_audio(
+                    str(audio_path)
+                )
+
+                for index, audio_element in enumerate(
+                    audio_ast.elements
+                ):
+
+                    metadata = dict(
+                        audio_element.metadata or {}
+                    )
+
+                    metadata.update({
+                        "source_video": str(video_path),
+                        "source_video_sha256": video_sha256,
+                        "source_modality": MediaModality.VIDEO.value,
+                        "original_video_audio": True,
+                        "original_audio_provenance_id": (
+                            audio_element.provenance_id
+                        ),
+                    })
+
+                    updated_element = audio_element.model_copy(
+                        update={
+                            "provenance_id": (
+                                f"{video_sha256}:audio-segment:{index}"
+                            ),
+                            "metadata": metadata,
+                        }
+                    )
+
+                    elements.append(updated_element)
+
+        # C. Create unified video source
+
+        source = RawMediaStream(
+            file_name=video_path.name,
+            file_path=str(video_path),
+            modality=MediaModality.VIDEO,
+            file_size=video_path.stat().st_size,
+            sha256=video_sha256,
+            metadata={
+                "has_audio": has_audio,
+                "frame_interval_seconds": (
+                    self.frame_interval_seconds
+                ),
+                "video_sha256": video_sha256,
+            },
+        )
+
+        # D. Return unified AST
+
+        return UnifiedDocumentAST(
+            source=source,
+            elements=elements,
+            metadata={
+                "ingestion_engine": "VideoLoader",
+                "total_frames": sum(
+                    element.content_type == ContentType.VIDEO_FRAME
+                    for element in elements
+                ),
+                "total_audio_segments": sum(
+                    element.content_type == ContentType.ASR_SPAN
+                    for element in elements
+                ),
+                "has_audio": has_audio,
+            },
+        )
+
+
+# ==================================================
+# 8. BASIC EXECUTION
+# ==================================================
+
+if __name__ == "__main__":
+
+    video_file = Path(
+        "data/raw/sample_lecture.mp4"
+    )
+
+    loader = VideoLoader(
+        frame_interval_seconds=10
+    )
+
+    result = loader.load_video(
+        str(video_file)
+    )
+
+    output_path = Path(
+        "data/processed/video_test.json"
+    )
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    output_path.write_text(
+        result.model_dump_json(indent=2),
+        encoding="utf-8",
+    )
+
+    video_frames = sum(
+        item.content_type == ContentType.VIDEO_FRAME
+        for item in result.elements
+    )
+
+    audio_segments = sum(
+        item.content_type == ContentType.ASR_SPAN
+        for item in result.elements
+    )
+
+    print("\n========== VIDEO INGESTION ==========")
+    print("Source:", result.source.file_name)
+    print("Total elements:", len(result.elements))
+    print("Video frames:", video_frames)
+    print("Audio segments:", audio_segments)
+    print("Has audio:", result.source.metadata["has_audio"])
+    print("Output:", output_path)
+    print("\nVIDEO INGESTION COMPLETED!")
+
+
+========== services\1_ingestion_pipeline\src\ingestion\document_loader.py ==========
+
+# ==================================================
+# CogitoLearn - Multiformat Document Ingestion Engine
+# File: document_loader.py
+# Purpose:
+# Extract structured content from PDF, DOCX and PPTX
+# using Docling and convert it into UnifiedDocumentAST.
+# ==================================================
+
+from pathlib import Path
+from typing import Optional, Any
+import re
+
+from docling.datamodel.base_models import InputFormat
+from docling.datamodel.pipeline_options import PdfPipelineOptions
+from docling.document_converter import (
+    DocumentConverter,
+    PdfFormatOption,
+)
+from docling_core.types.doc import PictureItem
+
+from src.ingestion.fingerprinting import FingerprintingEngine
+
+from src.ingestion.schemas import (
+    MediaModality,
+    ContentType,
+    RawMediaStream,
+    BoundingBox,
+    IngestedElement,
+    UnifiedDocumentAST,
+)
+
+
+# ==================================================
+# 1. DOCUMENT LOADER
+# ==================================================
+
+class DocumentLoader:
+
+    SUPPORTED_FORMATS = {
+        ".pdf": MediaModality.PDF,
+        ".docx": MediaModality.DOCX,
+        ".pptx": MediaModality.PPTX,
+    }
+
+    def __init__(
+        self,
+        image_output_dir: str = "data/processed/extracted_images",
+    ):
+
+        self.image_output_dir = Path(image_output_dir)
+
+        # Configure PDF image extraction.
+        pipeline_options = PdfPipelineOptions(
+            generate_picture_images=True,
+            images_scale=1.0,
+        )
+
+        # Docling uses its default document pipelines
+        # for DOCX and PPTX.
+        self.converter = DocumentConverter(
+            format_options={
+                InputFormat.PDF: PdfFormatOption(
+                    pipeline_options=pipeline_options
+                )
+            }
+        )
+
+        self.fingerprinting_engine = FingerprintingEngine()
+
+
+    # ==================================================
+    # 2. VALIDATE INPUT
+    # ==================================================
+
+    def validate_file(self, file_path: str) -> Path:
+
+        path = Path(file_path).expanduser()
+
+        if path.suffix.lower() not in self.SUPPORTED_FORMATS:
+            raise ValueError(
+                "Unsupported format. "
+                "Supported formats: PDF, DOCX, PPTX."
+            )
+
+        if not path.exists():
+            raise FileNotFoundError(
+                f"Document not found: {path}"
+            )
+
+        if not path.is_file():
+            raise ValueError(
+                "The provided path must point to a file."
+            )
+
+        return path.resolve()
+
+
+    # ==================================================
+    # 3. EXTRACT SOURCE FINGERPRINT
+    # ==================================================
+
+    def calculate_fingerprint(self, path: Path) -> str:
+
+        fingerprint = (
+            self.fingerprinting_engine.calculate_sha256(
+                str(path)
+            )
+        )
+
+        if not fingerprint:
+            raise RuntimeError(
+                "SHA-256 fingerprint calculation failed."
+            )
+
+        fingerprint = str(fingerprint).lower()
+
+        if not re.fullmatch(r"[a-f0-9]{64}", fingerprint):
+            raise ValueError(
+                "FingerprintEngine returned an invalid SHA-256."
+            )
+
+        return fingerprint
+
+
+    # ==================================================
+    # 4. EXTRACT PAGE NUMBER
+    # ==================================================
+
+    def extract_page_number(
+        self,
+        item,
+    ) -> Optional[int]:
+
+        try:
+            provenance = getattr(item, "prov", None)
+
+            if not provenance:
+                return None
+
+            page_no = int(provenance[0].page_no)
+
+            return page_no if page_no >= 1 else None
+
+        except (AttributeError, TypeError, ValueError, IndexError):
+            return None
+
+
+    # ==================================================
+    # 5. EXTRACT BOUNDING BOX
+    # ==================================================
+
+    def extract_bbox(
+        self,
+        item,
+    ) -> Optional[BoundingBox]:
+
+        try:
+            provenance = getattr(item, "prov", None)
+
+            if not provenance:
+                return None
+
+            bbox = provenance[0].bbox
+
+            return BoundingBox(
+                x0=float(bbox.l),
+                y0=float(bbox.b),
+                x1=float(bbox.r),
+                y1=float(bbox.t),
+            )
+
+        except (AttributeError, TypeError, ValueError, IndexError):
+            return None
+
+
+    # ==================================================
+    # 6. CREATE PROVENANCE ID
+    # ==================================================
+
+    def create_provenance_id(
+        self,
+        fingerprint: str,
+        page_no: Optional[int],
+        element_index: int,
+    ) -> str:
+
+        page_reference = (
+            str(page_no)
+            if page_no is not None
+            else "unknown-page"
+        )
+
+        return (
+            f"{fingerprint}:"
+            f"{page_reference}:"
+            f"{element_index}"
+        )
+
+
+    # ==================================================
+    # 7. EXTRACT DOC ITEM LABEL
+    # ==================================================
+
+    @staticmethod
+    def get_item_label(item) -> str:
+
+        label = getattr(item, "label", "")
+
+        return str(label).lower().split(".")[-1]
+
+
+    # ==================================================
+    # 8. EXTRACT STRUCTURED CONTENT
+    # ==================================================
+
+    def extract_content(
+        self,
+        item,
+        document,
+    ) -> tuple[str, ContentType]:
+
+        label = self.get_item_label(item)
+
+        # ------------------------------------------
+        # Tables -> Markdown
+        # ------------------------------------------
+
+        if label == "table":
+
+            try:
+                content = item.export_to_markdown(
+                    doc=document
+                )
+
+                if content and content.strip():
+                    return content, ContentType.TABLE_MD
+
+            except Exception as exc:
+                raise RuntimeError(
+                    "Failed to export a document table "
+                    "to Markdown."
+                ) from exc
+
+            fallback = getattr(item, "text", "") or ""
+
+            if fallback.strip():
+                return fallback, ContentType.TABLE_MD
+
+            return "", ContentType.TABLE_MD
+
+        # ------------------------------------------
+        # Mathematical formulas -> LaTeX text
+        # ------------------------------------------
+
+        if label == "formula":
+
+            content = getattr(item, "text", "") or ""
+
+            if not content.strip():
+                return "", ContentType.LATEX_EQ
+
+            return content, ContentType.LATEX_EQ
+
+        # ------------------------------------------
+        # Ordinary document content
+        # ------------------------------------------
+
+        content = getattr(item, "text", "") or ""
+
+        if label in {"picture", "image"}:
+            return content, ContentType.IMAGE
+
+        return content, ContentType.PROSE
+
+
+    # ==================================================
+    # 9. PREPARE IMAGE OUTPUT DIRECTORY
+    # ==================================================
+
+    def get_image_directory(
+        self,
+        source_path: Path,
+        fingerprint: str,
+    ) -> Path:
+
+        safe_name = re.sub(
+            r"[^a-zA-Z0-9_-]+",
+            "_",
+            source_path.stem,
+        )
+
+        directory = (
+            self.image_output_dir
+            / f"{safe_name}_{fingerprint[:12]}"
+        )
+
+        directory.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        return directory
+
+
+    # ==================================================
+    # 10. SAVE EXTRACTED PICTURE
+    # ==================================================
+
+    def save_picture(
+        self,
+        item,
+        document,
+        output_dir: Path,
+        picture_index: int,
+    ) -> Optional[Path]:
+
+        image = item.get_image(document)
+
+        if image is None:
+            return None
+
+        image_path = (
+            output_dir
+            / f"picture_{picture_index:04d}.png"
+        )
+
+        image.save(
+            image_path,
+            format="PNG",
+        )
+
+        return image_path.resolve()
+
+
+    # ==================================================
+    # 11. BUILD ELEMENT METADATA
+    # ==================================================
+
+    def build_element_metadata(
+        self,
+        item,
+        item_index: int,
+        level: Any,
+        bbox: Optional[BoundingBox],
+        asset_path: Optional[Path] = None,
+    ) -> dict:
+
+        metadata = {
+            "source_engine": "Docling",
+            "item_index": item_index,
+            "docling_label": self.get_item_label(item),
+            "hierarchy_level": str(level),
+        }
+
+        if bbox is not None:
+            metadata["bbox"] = bbox.model_dump()
+
+        if asset_path is not None:
+            metadata["asset_format"] = asset_path.suffix.lower()
+            metadata["asset_name"] = asset_path.name
+
+        return metadata
+
+
+    # ==================================================
+    # 12. EXTRACT DOCUMENT ELEMENTS
+    # ==================================================
+
+    def extract_elements(
+        self,
+        document,
+        source_path: Path,
+        fingerprint: str,
+    ) -> list[IngestedElement]:
+
+        elements = []
+
+        image_directory = self.get_image_directory(
+            source_path,
+            fingerprint,
+        )
+
+        picture_index = 0
+
+        for item_index, (item, level) in enumerate(
+            document.iterate_items()
+        ):
+
+            label = self.get_item_label(item)
+
+            page_no = self.extract_page_number(item)
+
+            bbox = self.extract_bbox(item)
+
+            asset_path = None
+
+            # ------------------------------------------
+            # Picture extraction
+            # ------------------------------------------
+
+            if isinstance(item, PictureItem):
+
+                picture_index += 1
+
+                saved_image = self.save_picture(
+                    item=item,
+                    document=document,
+                    output_dir=image_directory,
+                    picture_index=picture_index,
+                )
+
+                if saved_image is None:
+                    raise RuntimeError(
+                        f"Failed to extract picture "
+                        f"number {picture_index}."
+                    )
+
+                asset_path = saved_image
+
+                content = (
+                    f"Extracted image: {saved_image.name}"
+                )
+
+                content_type = ContentType.IMAGE
+
+            else:
+
+                content, content_type = self.extract_content(
+                    item,
+                    document,
+                )
+
+                if not content or not content.strip():
+                    continue
+
+            # ------------------------------------------
+            # Provenance
+            # ------------------------------------------
+
+            provenance_id = self.create_provenance_id(
+                fingerprint=fingerprint,
+                page_no=page_no,
+                element_index=item_index,
+            )
+
+            # ------------------------------------------
+            # Element metadata
+            # ------------------------------------------
+
+            metadata = self.build_element_metadata(
+                item=item,
+                item_index=item_index,
+                level=level,
+                bbox=bbox,
+                asset_path=asset_path,
+            )
+
+            # ------------------------------------------
+            # Unified element
+            # ------------------------------------------
+
+            element = IngestedElement(
+                provenance_id=provenance_id,
+                content=content,
+                content_type=content_type,
+                page_no=page_no,
+                bbox=bbox,
+                asset_path=(
+                    asset_path.as_posix()
+                    if asset_path is not None
+                    else None
+                ),
+                metadata=metadata,
+            )
+
+            elements.append(element)
+
+        return elements
+
+
+    # ==================================================
+    # 13. LOAD DOCUMENT
+    # ==================================================
+
+    def load_document(
+        self,
+        file_path: str,
+    ) -> UnifiedDocumentAST:
+
+        # 1. Validate input.
+        path = self.validate_file(file_path)
+
+        # 2. Determine modality.
+        modality = self.SUPPORTED_FORMATS[
+            path.suffix.lower()
+        ]
+
+        # 3. Calculate SHA-256.
+        fingerprint = self.calculate_fingerprint(path)
+
+        # 4. Read file metadata.
+        file_size = path.stat().st_size
+
+        if file_size == 0:
+            raise ValueError(
+                "Cannot ingest an empty document."
+            )
+
+        # 5. Create source contract.
+        source = RawMediaStream(
+            file_name=path.name,
+            file_path=str(path),
+            modality=modality,
+            file_size=file_size,
+            sha256=fingerprint,
+            metadata={
+                "extension": path.suffix.lower(),
+            },
+        )
+
+        # 6. Convert document using Docling.
+        try:
+            result = self.converter.convert(
+                str(path)
+            )
+
+            document = result.document
+
+        except Exception as exc:
+            raise RuntimeError(
+                f"Docling failed to convert: {path.name}"
+            ) from exc
+
+        # 7. Extract document elements.
+        elements = self.extract_elements(
+            document=document,
+            source_path=path,
+            fingerprint=fingerprint,
+        )
+
+        # 8. Build unified document metadata.
+        document_metadata = {
+            "parser": "Docling",
+            "source_format": path.suffix.lower(),
+            "fingerprint_algorithm": "SHA-256",
+            "total_elements": len(elements),
+            "total_images": sum(
+                element.content_type == ContentType.IMAGE
+                for element in elements
+            ),
+            "total_tables": sum(
+                element.content_type == ContentType.TABLE_MD
+                for element in elements
+            ),
+            "total_equations": sum(
+                element.content_type == ContentType.LATEX_EQ
+                for element in elements
+            ),
+        }
+
+        # 9. Create UnifiedDocumentAST.
+        unified_document = UnifiedDocumentAST(
+            source=source,
+            elements=elements,
+            metadata=document_metadata,
+        )
+
+        return unified_document
+
+
+    # ==================================================
+    # 14. FORMAT-SPECIFIC METHODS
+    # ==================================================
+
+    def load_pdf(self, file_path: str) -> UnifiedDocumentAST:
+
+        if Path(file_path).suffix.lower() != ".pdf":
+            raise ValueError("Expected a PDF file.")
+
+        return self.load_document(file_path)
+
+
+    def load_docx(self, file_path: str) -> UnifiedDocumentAST:
+
+        if Path(file_path).suffix.lower() != ".docx":
+            raise ValueError("Expected a DOCX file.")
+
+        return self.load_document(file_path)
+
+
+    def load_pptx(self, file_path: str) -> UnifiedDocumentAST:
+
+        if Path(file_path).suffix.lower() != ".pptx":
+            raise ValueError("Expected a PPTX file.")
+
+        return self.load_document(file_path)
+
+
+# ==================================================
+# 15. BACKWARD COMPATIBILITY
+# ==================================================
+
+PDFDocumentLoader = DocumentLoader
+
+
+def load_document(
+    file_path: str,
+) -> UnifiedDocumentAST:
+
+    loader = DocumentLoader()
+
+    return loader.load_document(file_path)
+
+
+# ==================================================
+# 16. BASIC EXECUTION
+# ==================================================
+
+if __name__ == "__main__":
+
+    file_path = "data/raw/sample_lecture.pdf"
+
+    loader = DocumentLoader()
+
+    document = loader.load_document(file_path)
+
+    print("\n========== DOCUMENT INGESTION RESULTS ==========")
+
+    print("File:", document.source.file_name)
+    print("Modality:", document.source.modality)
+    print("File size:", document.source.file_size)
+    print("SHA-256:", document.source.sha256)
+
+    print("Document ID:", document.document_id)
+
+    print("Total elements:", len(document.elements))
+
+    print("Document metadata:", document.metadata)
+
+    for index, element in enumerate(
+        document.elements[:5],
+        start=1,
+    ):
+
+        print(f"\n--- Element {index} ---")
+
+        print("Element ID:", element.element_id)
+        print("Provenance ID:", element.provenance_id)
+        print("Type:", element.content_type)
+        print("Page:", element.page_no)
+        print("Content:", element.content[:300])
+        print("Bounding Box:", element.bbox)
+        print("Asset Path:", element.asset_path)
+
+    output_path = (
+        Path("data/processed")
+        / f"{Path(file_path).stem}.json"
+    )
+
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    output_path.write_text(
+        document.model_dump_json(indent=4),
+        encoding="utf-8",
+    )
+
+    print("\nJSON saved to:", output_path)
+
+    print("\nDOCUMENT INGESTION COMPLETED!")

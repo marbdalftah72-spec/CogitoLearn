@@ -1,0 +1,22 @@
+﻿from pathlib import Path
+
+files = [
+    "services/5_ui_and_eval_harness/api_routes/services_registry.py",
+    "services/1_ingestion_pipeline/src/ingestion/audio_loader.py",
+    "services/1_ingestion_pipeline/src/ingestion/video_loader.py",
+    "services/1_ingestion_pipeline/src/ingestion/document_loader.py",
+    "services/4_adaptive_pedagogy/pedagogy_coordinator.py",
+    "services/4_adaptive_pedagogy/bloom_engine/mcq_generator.py",
+]
+
+for name in files:
+    p = Path(name)
+    print("\n" + "=" * 75)
+    print("FILE:", name)
+    print("=" * 75)
+    if p.exists():
+        lines = p.read_text(encoding="utf-8").splitlines()
+        for i, line in enumerate(lines, 1):
+            print(f"{i:04}: {line}")
+    else:
+        print("FILE NOT FOUND")

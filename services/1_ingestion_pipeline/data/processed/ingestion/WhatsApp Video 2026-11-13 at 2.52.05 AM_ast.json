@@ -1,0 +1,96 @@
+{
+    "document_id": "20cee19e-c161-422f-ae85-de798c003944",
+    "source": {
+        "file_name": "WhatsApp Video 2026-11-13 at 2.52.05 AM.mp4",
+        "file_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\WhatsApp Video 2026-11-13 at 2.52.05 AM.mp4",
+        "modality": "VIDEO",
+        "file_size": 436265,
+        "sha256": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9",
+        "metadata": {
+            "has_audio": true,
+            "frame_interval_seconds": 10,
+            "video_sha256": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9"
+        }
+    },
+    "elements": [
+        {
+            "element_id": "d88241f1-16e5-4a55-90ac-747a7f7620a0",
+            "provenance_id": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9:video-frame:0",
+            "content": "Video frame at 0.00 seconds",
+            "content_type": "VIDEO_FRAME",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_frames\\WhatsApp Video 2026-11-13 at 2.52.05 AM\\frame_0000.jpg",
+            "start_ms": 0,
+            "end_ms": 1,
+            "metadata": {
+                "source_video": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\WhatsApp Video 2026-11-13 at 2.52.05 AM.mp4",
+                "source_sha256": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9",
+                "frame_index": 0,
+                "timestamp_ms": 0,
+                "timestamp_seconds": 0.0,
+                "frame_interval_seconds": 10,
+                "frame_representation": "1ms_interval",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "frame_0000.jpg",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_frames\\WhatsApp Video 2026-11-13 at 2.52.05 AM\\frame_0000.jpg",
+                    "width": 864,
+                    "height": 496,
+                    "format": "JPEG",
+                    "mode": "RGB",
+                    "file_size": 80552,
+                    "aspect_ratio": 1.7419,
+                    "edge_pixels": 10822,
+                    "detected_contours": 137,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_status": "PYTESSERACT_NOT_INSTALLED"
+                }
+            }
+        },
+        {
+            "element_id": "6ff79b75-6103-447a-a901-589532ad1032",
+            "provenance_id": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9:audio-segment:0",
+            "content": "That's it.",
+            "content_type": "ASR_SPAN",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": 194,
+            "end_ms": 845,
+            "metadata": {
+                "segment_index": 0,
+                "language": "en",
+                "alignment_status": "COMPLETED",
+                "word_timestamps": [
+                    {
+                        "word": "That's",
+                        "start_ms": 194,
+                        "end_ms": 601,
+                        "score": 0.599
+                    },
+                    {
+                        "word": "it.",
+                        "start_ms": 682,
+                        "end_ms": 845,
+                        "score": 0.742
+                    }
+                ],
+                "word_count": 2,
+                "source_audio": "extracted_audio.wav",
+                "source_video": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\WhatsApp Video 2026-11-13 at 2.52.05 AM.mp4",
+                "source_video_sha256": "70e865968bc17b377a66b951986d373654134c79057ee557bd66d78706273ea9",
+                "source_modality": "VIDEO",
+                "original_video_audio": true,
+                "original_audio_provenance_id": "5fba67faf4cde6dbaa6fd36449bfbc1cd542827c1e44bf32ad9c489c277f081b:audio-segment:0"
+            }
+        }
+    ],
+    "metadata": {
+        "ingestion_engine": "VideoLoader",
+        "total_frames": 1,
+        "total_audio_segments": 1,
+        "has_audio": true
+    }
+}

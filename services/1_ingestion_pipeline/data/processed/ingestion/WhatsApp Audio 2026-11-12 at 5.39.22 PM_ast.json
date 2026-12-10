@@ -1,0 +1,1251 @@
+{
+    "document_id": "d0306ec9-6c0c-4cdd-8ebc-9f98d78914a9",
+    "source": {
+        "file_name": "WhatsApp Audio 2026-11-12 at 5.39.22 PM.ogg",
+        "file_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\WhatsApp Audio 2026-11-12 at 5.39.22 PM.ogg",
+        "modality": "AUDIO",
+        "file_size": 196221,
+        "sha256": "0340979bc6657adb62db966aa6526760063254fae1ac48135cc582091d187120",
+        "metadata": {
+            "extension": ".ogg",
+            "fingerprint_algorithm": "SHA-256"
+        }
+    },
+    "elements": [
+        {
+            "element_id": "d6f50c5b-73a2-4e7c-ad87-d2b7c1e6ba54",
+            "provenance_id": "0340979bc6657adb62db966aa6526760063254fae1ac48135cc582091d187120:audio-segment:0",
+            "content": "السلام عليكم ازايكم يا حبيبي اعملين ايه؟ كرسان طيبي بزلا هنبدأ لزبوع جاي فراصة خلاص يوم السبتة ببقى ان لاين دايما يشبه وهي بديكم يوم اجازة لامة في النص لامة الحد لامة خميس على حسن أنا بحاول قدر الامكان اخذ لي في يوم اجازة غير يوم السبتة ان لاين ريقروا مع اجازة بحسل تضروا تتذكروا وتضروا توفروا وقت المتابعة العملية التعلمة",
+            "content_type": "ASR_SPAN",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": 368,
+            "end_ms": 26023,
+            "metadata": {
+                "segment_index": 0,
+                "language": "ar",
+                "alignment_status": "COMPLETED",
+                "word_timestamps": [
+                    {
+                        "word": "السلام",
+                        "start_ms": 368,
+                        "end_ms": 728,
+                        "score": 0.638
+                    },
+                    {
+                        "word": "عليكم",
+                        "start_ms": 808,
+                        "end_ms": 1629,
+                        "score": 0.904
+                    },
+                    {
+                        "word": "ازايكم",
+                        "start_ms": 1709,
+                        "end_ms": 2209,
+                        "score": 0.635
+                    },
+                    {
+                        "word": "يا",
+                        "start_ms": 2229,
+                        "end_ms": 2269,
+                        "score": 0.002
+                    },
+                    {
+                        "word": "حبيبي",
+                        "start_ms": 2329,
+                        "end_ms": 2569,
+                        "score": 0.672
+                    },
+                    {
+                        "word": "اعملين",
+                        "start_ms": 2589,
+                        "end_ms": 2829,
+                        "score": 0.526
+                    },
+                    {
+                        "word": "ايه؟",
+                        "start_ms": 2849,
+                        "end_ms": 3650,
+                        "score": 0.882
+                    },
+                    {
+                        "word": "كرسان",
+                        "start_ms": 3750,
+                        "end_ms": 4050,
+                        "score": 0.783
+                    },
+                    {
+                        "word": "طيبي",
+                        "start_ms": 4130,
+                        "end_ms": 4510,
+                        "score": 0.852
+                    },
+                    {
+                        "word": "بزلا",
+                        "start_ms": 4550,
+                        "end_ms": 4851,
+                        "score": 0.862
+                    },
+                    {
+                        "word": "هنبدأ",
+                        "start_ms": 4871,
+                        "end_ms": 5131,
+                        "score": 0.681
+                    },
+                    {
+                        "word": "لزبوع",
+                        "start_ms": 5191,
+                        "end_ms": 5551,
+                        "score": 0.784
+                    },
+                    {
+                        "word": "جاي",
+                        "start_ms": 5651,
+                        "end_ms": 7412,
+                        "score": 0.875
+                    },
+                    {
+                        "word": "فراصة",
+                        "start_ms": 7552,
+                        "end_ms": 7892,
+                        "score": 0.783
+                    },
+                    {
+                        "word": "خلاص",
+                        "start_ms": 7952,
+                        "end_ms": 8653,
+                        "score": 0.882
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 8753,
+                        "end_ms": 8953,
+                        "score": 0.876
+                    },
+                    {
+                        "word": "السبتة",
+                        "start_ms": 8973,
+                        "end_ms": 9313,
+                        "score": 0.754
+                    },
+                    {
+                        "word": "ببقى",
+                        "start_ms": 9333,
+                        "end_ms": 9533,
+                        "score": 0.586
+                    },
+                    {
+                        "word": "ان",
+                        "start_ms": 9593,
+                        "end_ms": 9733,
+                        "score": 0.826
+                    },
+                    {
+                        "word": "لاين",
+                        "start_ms": 9793,
+                        "end_ms": 9974,
+                        "score": 0.408
+                    },
+                    {
+                        "word": "دايما",
+                        "start_ms": 10034,
+                        "end_ms": 10334,
+                        "score": 0.487
+                    },
+                    {
+                        "word": "يشبه",
+                        "start_ms": 10354,
+                        "end_ms": 10854,
+                        "score": 0.866
+                    },
+                    {
+                        "word": "وهي",
+                        "start_ms": 10954,
+                        "end_ms": 11094,
+                        "score": 0.617
+                    },
+                    {
+                        "word": "بديكم",
+                        "start_ms": 11154,
+                        "end_ms": 11555,
+                        "score": 0.63
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 11595,
+                        "end_ms": 11835,
+                        "score": 0.931
+                    },
+                    {
+                        "word": "اجازة",
+                        "start_ms": 11915,
+                        "end_ms": 13075,
+                        "score": 0.873
+                    },
+                    {
+                        "word": "لامة",
+                        "start_ms": 13256,
+                        "end_ms": 13516,
+                        "score": 0.701
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 13556,
+                        "end_ms": 13636,
+                        "score": 0.81
+                    },
+                    {
+                        "word": "النص",
+                        "start_ms": 13656,
+                        "end_ms": 13976,
+                        "score": 0.858
+                    },
+                    {
+                        "word": "لامة",
+                        "start_ms": 14036,
+                        "end_ms": 14316,
+                        "score": 0.653
+                    },
+                    {
+                        "word": "الحد",
+                        "start_ms": 14336,
+                        "end_ms": 14696,
+                        "score": 0.852
+                    },
+                    {
+                        "word": "لامة",
+                        "start_ms": 14736,
+                        "end_ms": 14896,
+                        "score": 0.442
+                    },
+                    {
+                        "word": "خميس",
+                        "start_ms": 14997,
+                        "end_ms": 15237,
+                        "score": 0.763
+                    },
+                    {
+                        "word": "على",
+                        "start_ms": 15257,
+                        "end_ms": 15317,
+                        "score": 0.784
+                    },
+                    {
+                        "word": "حسن",
+                        "start_ms": 15417,
+                        "end_ms": 16137,
+                        "score": 0.903
+                    },
+                    {
+                        "word": "أنا",
+                        "start_ms": 16197,
+                        "end_ms": 16337,
+                        "score": 0.602
+                    },
+                    {
+                        "word": "بحاول",
+                        "start_ms": 16376,
+                        "end_ms": 16758,
+                        "score": 0.877
+                    },
+                    {
+                        "word": "قدر",
+                        "start_ms": 16858,
+                        "end_ms": 17078,
+                        "score": 0.614
+                    },
+                    {
+                        "word": "الامكان",
+                        "start_ms": 17098,
+                        "end_ms": 17638,
+                        "score": 0.755
+                    },
+                    {
+                        "word": "اخذ",
+                        "start_ms": 17678,
+                        "end_ms": 17878,
+                        "score": 0.804
+                    },
+                    {
+                        "word": "لي",
+                        "start_ms": 17898,
+                        "end_ms": 17978,
+                        "score": 0.474
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 18018,
+                        "end_ms": 18098,
+                        "score": 0.804
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 18138,
+                        "end_ms": 18278,
+                        "score": 0.837
+                    },
+                    {
+                        "word": "اجازة",
+                        "start_ms": 18318,
+                        "end_ms": 19099,
+                        "score": 0.823
+                    },
+                    {
+                        "word": "غير",
+                        "start_ms": 19219,
+                        "end_ms": 19459,
+                        "score": 0.939
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 19519,
+                        "end_ms": 19659,
+                        "score": 0.918
+                    },
+                    {
+                        "word": "السبتة",
+                        "start_ms": 19679,
+                        "end_ms": 20039,
+                        "score": 0.607
+                    },
+                    {
+                        "word": "ان",
+                        "start_ms": 20079,
+                        "end_ms": 20120,
+                        "score": 0.466
+                    },
+                    {
+                        "word": "لاين",
+                        "start_ms": 20180,
+                        "end_ms": 20380,
+                        "score": 0.621
+                    },
+                    {
+                        "word": "ريقروا",
+                        "start_ms": 20540,
+                        "end_ms": 20760,
+                        "score": 0.446
+                    },
+                    {
+                        "word": "مع",
+                        "start_ms": 20780,
+                        "end_ms": 20940,
+                        "score": 0.752
+                    },
+                    {
+                        "word": "اجازة",
+                        "start_ms": 20960,
+                        "end_ms": 21280,
+                        "score": 0.755
+                    },
+                    {
+                        "word": "بحسل",
+                        "start_ms": 21300,
+                        "end_ms": 21600,
+                        "score": 0.758
+                    },
+                    {
+                        "word": "تضروا",
+                        "start_ms": 21640,
+                        "end_ms": 21921,
+                        "score": 0.626
+                    },
+                    {
+                        "word": "تتذكروا",
+                        "start_ms": 21981,
+                        "end_ms": 22821,
+                        "score": 0.623
+                    },
+                    {
+                        "word": "وتضروا",
+                        "start_ms": 22901,
+                        "end_ms": 23381,
+                        "score": 0.752
+                    },
+                    {
+                        "word": "توفروا",
+                        "start_ms": 23401,
+                        "end_ms": 23762,
+                        "score": 0.358
+                    },
+                    {
+                        "word": "وقت",
+                        "start_ms": 23802,
+                        "end_ms": 24302,
+                        "score": 0.888
+                    },
+                    {
+                        "word": "المتابعة",
+                        "start_ms": 24322,
+                        "end_ms": 25002,
+                        "score": 0.849
+                    },
+                    {
+                        "word": "العملية",
+                        "start_ms": 25343,
+                        "end_ms": 25643,
+                        "score": 0.628
+                    },
+                    {
+                        "word": "التعلمة",
+                        "start_ms": 25663,
+                        "end_ms": 26023,
+                        "score": 0.716
+                    }
+                ],
+                "word_count": 61,
+                "source_audio": "WhatsApp Audio 2026-11-12 at 5.39.22 PM.ogg"
+            }
+        },
+        {
+            "element_id": "ccca871e-141f-444e-8ef4-8779f856725f",
+            "provenance_id": "0340979bc6657adb62db966aa6526760063254fae1ac48135cc582091d187120:audio-segment:1",
+            "content": "ها حاول كمان أخذ لي بقى في يوم مع الأقل اكتبع القوة جامعة قناة السويس عشان برد تعرفه على معامل الجامعة وعشان تتعرفه على كلية تهندسة بجامعة قناة السويس أكتر وتغضو فيه وممكن بعد كالين ديرها ما فيش مشكلة بس علاق لي بقى في يوم حاول لي بقدر الإنكام ده جدوه أنها إيه هتبتبعت لكم هي بقى الأيام المظللة بالرماضي هتبقى قوة جامعة قناة السويس الأيام البيضة",
+            "content_type": "ASR_SPAN",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": 27273,
+            "end_ms": 55804,
+            "metadata": {
+                "segment_index": 1,
+                "language": "ar",
+                "alignment_status": "COMPLETED",
+                "word_timestamps": [
+                    {
+                        "word": "ها",
+                        "start_ms": 27273,
+                        "end_ms": 27333,
+                        "score": 0.366
+                    },
+                    {
+                        "word": "حاول",
+                        "start_ms": 27393,
+                        "end_ms": 27613,
+                        "score": 0.854
+                    },
+                    {
+                        "word": "كمان",
+                        "start_ms": 27653,
+                        "end_ms": 28033,
+                        "score": 0.916
+                    },
+                    {
+                        "word": "أخذ",
+                        "start_ms": 28093,
+                        "end_ms": 28273,
+                        "score": 0.665
+                    },
+                    {
+                        "word": "لي",
+                        "start_ms": 28393,
+                        "end_ms": 28513,
+                        "score": 0.837
+                    },
+                    {
+                        "word": "بقى",
+                        "start_ms": 28554,
+                        "end_ms": 28634,
+                        "score": 0.456
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 28734,
+                        "end_ms": 28894,
+                        "score": 0.788
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 28914,
+                        "end_ms": 29254,
+                        "score": 0.772
+                    },
+                    {
+                        "word": "مع",
+                        "start_ms": 29294,
+                        "end_ms": 29474,
+                        "score": 0.946
+                    },
+                    {
+                        "word": "الأقل",
+                        "start_ms": 29514,
+                        "end_ms": 30154,
+                        "score": 0.738
+                    },
+                    {
+                        "word": "اكتبع",
+                        "start_ms": 30214,
+                        "end_ms": 30634,
+                        "score": 0.837
+                    },
+                    {
+                        "word": "القوة",
+                        "start_ms": 30694,
+                        "end_ms": 32155,
+                        "score": 0.637
+                    },
+                    {
+                        "word": "جامعة",
+                        "start_ms": 32195,
+                        "end_ms": 32355,
+                        "score": 0.351
+                    },
+                    {
+                        "word": "قناة",
+                        "start_ms": 32455,
+                        "end_ms": 32675,
+                        "score": 0.468
+                    },
+                    {
+                        "word": "السويس",
+                        "start_ms": 32695,
+                        "end_ms": 33135,
+                        "score": 0.634
+                    },
+                    {
+                        "word": "عشان",
+                        "start_ms": 33175,
+                        "end_ms": 33355,
+                        "score": 0.62
+                    },
+                    {
+                        "word": "برد",
+                        "start_ms": 33395,
+                        "end_ms": 33515,
+                        "score": 0.337
+                    },
+                    {
+                        "word": "تعرفه",
+                        "start_ms": 33595,
+                        "end_ms": 33936,
+                        "score": 0.756
+                    },
+                    {
+                        "word": "على",
+                        "start_ms": 33956,
+                        "end_ms": 34076,
+                        "score": 0.671
+                    },
+                    {
+                        "word": "معامل",
+                        "start_ms": 34136,
+                        "end_ms": 34456,
+                        "score": 0.831
+                    },
+                    {
+                        "word": "الجامعة",
+                        "start_ms": 34476,
+                        "end_ms": 35416,
+                        "score": 0.78
+                    },
+                    {
+                        "word": "وعشان",
+                        "start_ms": 35496,
+                        "end_ms": 36056,
+                        "score": 0.909
+                    },
+                    {
+                        "word": "تتعرفه",
+                        "start_ms": 36136,
+                        "end_ms": 36577,
+                        "score": 0.731
+                    },
+                    {
+                        "word": "على",
+                        "start_ms": 36597,
+                        "end_ms": 36677,
+                        "score": 0.257
+                    },
+                    {
+                        "word": "كلية",
+                        "start_ms": 36737,
+                        "end_ms": 37017,
+                        "score": 0.464
+                    },
+                    {
+                        "word": "تهندسة",
+                        "start_ms": 37097,
+                        "end_ms": 37457,
+                        "score": 0.594
+                    },
+                    {
+                        "word": "بجامعة",
+                        "start_ms": 37517,
+                        "end_ms": 37717,
+                        "score": 0.352
+                    },
+                    {
+                        "word": "قناة",
+                        "start_ms": 37797,
+                        "end_ms": 37977,
+                        "score": 0.525
+                    },
+                    {
+                        "word": "السويس",
+                        "start_ms": 37997,
+                        "end_ms": 38337,
+                        "score": 0.563
+                    },
+                    {
+                        "word": "أكتر",
+                        "start_ms": 38397,
+                        "end_ms": 38677,
+                        "score": 0.88
+                    },
+                    {
+                        "word": "وتغضو",
+                        "start_ms": 38697,
+                        "end_ms": 38978,
+                        "score": 0.629
+                    },
+                    {
+                        "word": "فيه",
+                        "start_ms": 39018,
+                        "end_ms": 39858,
+                        "score": 0.887
+                    },
+                    {
+                        "word": "وممكن",
+                        "start_ms": 40098,
+                        "end_ms": 41558,
+                        "score": 0.758
+                    },
+                    {
+                        "word": "بعد",
+                        "start_ms": 41619,
+                        "end_ms": 41779,
+                        "score": 0.658
+                    },
+                    {
+                        "word": "كالين",
+                        "start_ms": 41839,
+                        "end_ms": 42079,
+                        "score": 0.484
+                    },
+                    {
+                        "word": "ديرها",
+                        "start_ms": 42099,
+                        "end_ms": 42319,
+                        "score": 0.382
+                    },
+                    {
+                        "word": "ما",
+                        "start_ms": 42339,
+                        "end_ms": 42419,
+                        "score": 0.286
+                    },
+                    {
+                        "word": "فيش",
+                        "start_ms": 42439,
+                        "end_ms": 42599,
+                        "score": 0.86
+                    },
+                    {
+                        "word": "مشكلة",
+                        "start_ms": 42619,
+                        "end_ms": 42959,
+                        "score": 0.584
+                    },
+                    {
+                        "word": "بس",
+                        "start_ms": 42979,
+                        "end_ms": 43159,
+                        "score": 0.844
+                    },
+                    {
+                        "word": "علاق",
+                        "start_ms": 43199,
+                        "end_ms": 43319,
+                        "score": 0.349
+                    },
+                    {
+                        "word": "لي",
+                        "start_ms": 43439,
+                        "end_ms": 43559,
+                        "score": 0.756
+                    },
+                    {
+                        "word": "بقى",
+                        "start_ms": 43579,
+                        "end_ms": 43659,
+                        "score": 0.298
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 43759,
+                        "end_ms": 43959,
+                        "score": 0.964
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 43979,
+                        "end_ms": 44139,
+                        "score": 0.491
+                    },
+                    {
+                        "word": "حاول",
+                        "start_ms": 44260,
+                        "end_ms": 44540,
+                        "score": 0.95
+                    },
+                    {
+                        "word": "لي",
+                        "start_ms": 44560,
+                        "end_ms": 44600,
+                        "score": 0.001
+                    },
+                    {
+                        "word": "بقدر",
+                        "start_ms": 44660,
+                        "end_ms": 44920,
+                        "score": 0.66
+                    },
+                    {
+                        "word": "الإنكام",
+                        "start_ms": 44940,
+                        "end_ms": 45360,
+                        "score": 0.687
+                    },
+                    {
+                        "word": "ده",
+                        "start_ms": 45420,
+                        "end_ms": 46320,
+                        "score": 0.833
+                    },
+                    {
+                        "word": "جدوه",
+                        "start_ms": 47421,
+                        "end_ms": 47701,
+                        "score": 0.734
+                    },
+                    {
+                        "word": "أنها",
+                        "start_ms": 47741,
+                        "end_ms": 47861,
+                        "score": 0.498
+                    },
+                    {
+                        "word": "إيه",
+                        "start_ms": 47901,
+                        "end_ms": 48101,
+                        "score": 0.53
+                    },
+                    {
+                        "word": "هتبتبعت",
+                        "start_ms": 48121,
+                        "end_ms": 48621,
+                        "score": 0.775
+                    },
+                    {
+                        "word": "لكم",
+                        "start_ms": 48661,
+                        "end_ms": 48881,
+                        "score": 0.978
+                    },
+                    {
+                        "word": "هي",
+                        "start_ms": 49001,
+                        "end_ms": 49101,
+                        "score": 0.885
+                    },
+                    {
+                        "word": "بقى",
+                        "start_ms": 49121,
+                        "end_ms": 49361,
+                        "score": 0.546
+                    },
+                    {
+                        "word": "الأيام",
+                        "start_ms": 49381,
+                        "end_ms": 49822,
+                        "score": 0.849
+                    },
+                    {
+                        "word": "المظللة",
+                        "start_ms": 49862,
+                        "end_ms": 50562,
+                        "score": 0.81
+                    },
+                    {
+                        "word": "بالرماضي",
+                        "start_ms": 51122,
+                        "end_ms": 51762,
+                        "score": 0.773
+                    },
+                    {
+                        "word": "هتبقى",
+                        "start_ms": 51922,
+                        "end_ms": 52183,
+                        "score": 0.491
+                    },
+                    {
+                        "word": "قوة",
+                        "start_ms": 52323,
+                        "end_ms": 52483,
+                        "score": 0.611
+                    },
+                    {
+                        "word": "جامعة",
+                        "start_ms": 53583,
+                        "end_ms": 53743,
+                        "score": 0.434
+                    },
+                    {
+                        "word": "قناة",
+                        "start_ms": 53823,
+                        "end_ms": 54043,
+                        "score": 0.552
+                    },
+                    {
+                        "word": "السويس",
+                        "start_ms": 54063,
+                        "end_ms": 54604,
+                        "score": 0.56
+                    },
+                    {
+                        "word": "الأيام",
+                        "start_ms": 54624,
+                        "end_ms": 55044,
+                        "score": 0.906
+                    },
+                    {
+                        "word": "البيضة",
+                        "start_ms": 55144,
+                        "end_ms": 55804,
+                        "score": 0.827
+                    }
+                ],
+                "word_count": 67,
+                "source_audio": "WhatsApp Audio 2026-11-12 at 5.39.22 PM.ogg"
+            }
+        },
+        {
+            "element_id": "63a9c613-f91d-4471-bd25-f978016df8cb",
+            "provenance_id": "0340979bc6657adb62db966aa6526760063254fae1ac48135cc582091d187120:audio-segment:2",
+            "content": "هتبقى في جمعة الاسمالية جديدة الأهلية بإذن الله هتبقى لكم بكرة بإذن الله بالليل كده و هنحاول لينشي قروبات الإنلعين على يوم السبطة ممكن ندخل الإنلعين بإذن الله معاكم بكرة بالليل أو السبطة بالليل عشان لو حد عاوز يسأل في أي حاجة يسأل قادي ما كان هفين هاي روخو الزاي التنظمات و بزيت الدفاعات الظغيرة يبقى وفهمين التنظيم بإذن الله مشزء شكرا لكم كل سنة وطيب",
+            "content_type": "ASR_SPAN",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": 56225,
+            "end_ms": 83671,
+            "metadata": {
+                "segment_index": 2,
+                "language": "ar",
+                "alignment_status": "COMPLETED",
+                "word_timestamps": [
+                    {
+                        "word": "هتبقى",
+                        "start_ms": 56225,
+                        "end_ms": 56765,
+                        "score": 0.822
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 56845,
+                        "end_ms": 56925,
+                        "score": 0.5
+                    },
+                    {
+                        "word": "جمعة",
+                        "start_ms": 57005,
+                        "end_ms": 57245,
+                        "score": 0.728
+                    },
+                    {
+                        "word": "الاسمالية",
+                        "start_ms": 57265,
+                        "end_ms": 57705,
+                        "score": 0.718
+                    },
+                    {
+                        "word": "جديدة",
+                        "start_ms": 57765,
+                        "end_ms": 57865,
+                        "score": 0.002
+                    },
+                    {
+                        "word": "الأهلية",
+                        "start_ms": 57945,
+                        "end_ms": 58345,
+                        "score": 0.676
+                    },
+                    {
+                        "word": "بإذن",
+                        "start_ms": 58425,
+                        "end_ms": 58726,
+                        "score": 0.737
+                    },
+                    {
+                        "word": "الله",
+                        "start_ms": 58766,
+                        "end_ms": 59426,
+                        "score": 0.665
+                    },
+                    {
+                        "word": "هتبقى",
+                        "start_ms": 59746,
+                        "end_ms": 60126,
+                        "score": 0.657
+                    },
+                    {
+                        "word": "لكم",
+                        "start_ms": 60166,
+                        "end_ms": 60346,
+                        "score": 0.764
+                    },
+                    {
+                        "word": "بكرة",
+                        "start_ms": 60386,
+                        "end_ms": 60666,
+                        "score": 0.718
+                    },
+                    {
+                        "word": "بإذن",
+                        "start_ms": 60686,
+                        "end_ms": 60926,
+                        "score": 0.535
+                    },
+                    {
+                        "word": "الله",
+                        "start_ms": 60946,
+                        "end_ms": 61646,
+                        "score": 0.659
+                    },
+                    {
+                        "word": "بالليل",
+                        "start_ms": 62066,
+                        "end_ms": 62406,
+                        "score": 0.828
+                    },
+                    {
+                        "word": "كده",
+                        "start_ms": 62466,
+                        "end_ms": 62886,
+                        "score": 0.779
+                    },
+                    {
+                        "word": "و",
+                        "start_ms": 62926,
+                        "end_ms": 62966,
+                        "score": 0.984
+                    },
+                    {
+                        "word": "هنحاول",
+                        "start_ms": 63006,
+                        "end_ms": 63467,
+                        "score": 0.872
+                    },
+                    {
+                        "word": "لينشي",
+                        "start_ms": 63487,
+                        "end_ms": 63827,
+                        "score": 0.574
+                    },
+                    {
+                        "word": "قروبات",
+                        "start_ms": 63867,
+                        "end_ms": 64327,
+                        "score": 0.754
+                    },
+                    {
+                        "word": "الإنلعين",
+                        "start_ms": 64427,
+                        "end_ms": 65707,
+                        "score": 0.544
+                    },
+                    {
+                        "word": "على",
+                        "start_ms": 65807,
+                        "end_ms": 66407,
+                        "score": 0.935
+                    },
+                    {
+                        "word": "يوم",
+                        "start_ms": 66467,
+                        "end_ms": 66647,
+                        "score": 0.947
+                    },
+                    {
+                        "word": "السبطة",
+                        "start_ms": 66667,
+                        "end_ms": 66987,
+                        "score": 0.563
+                    },
+                    {
+                        "word": "ممكن",
+                        "start_ms": 67027,
+                        "end_ms": 67327,
+                        "score": 0.582
+                    },
+                    {
+                        "word": "ندخل",
+                        "start_ms": 67367,
+                        "end_ms": 67587,
+                        "score": 0.785
+                    },
+                    {
+                        "word": "الإنلعين",
+                        "start_ms": 67607,
+                        "end_ms": 68548,
+                        "score": 0.789
+                    },
+                    {
+                        "word": "بإذن",
+                        "start_ms": 68628,
+                        "end_ms": 69028,
+                        "score": 0.868
+                    },
+                    {
+                        "word": "الله",
+                        "start_ms": 69048,
+                        "end_ms": 69148,
+                        "score": 0.247
+                    },
+                    {
+                        "word": "معاكم",
+                        "start_ms": 69208,
+                        "end_ms": 70228,
+                        "score": 0.88
+                    },
+                    {
+                        "word": "بكرة",
+                        "start_ms": 70308,
+                        "end_ms": 70588,
+                        "score": 0.748
+                    },
+                    {
+                        "word": "بالليل",
+                        "start_ms": 70608,
+                        "end_ms": 70848,
+                        "score": 0.518
+                    },
+                    {
+                        "word": "أو",
+                        "start_ms": 70868,
+                        "end_ms": 70968,
+                        "score": 0.994
+                    },
+                    {
+                        "word": "السبطة",
+                        "start_ms": 70988,
+                        "end_ms": 71328,
+                        "score": 0.692
+                    },
+                    {
+                        "word": "بالليل",
+                        "start_ms": 71348,
+                        "end_ms": 71628,
+                        "score": 0.679
+                    },
+                    {
+                        "word": "عشان",
+                        "start_ms": 71648,
+                        "end_ms": 71888,
+                        "score": 0.616
+                    },
+                    {
+                        "word": "لو",
+                        "start_ms": 71908,
+                        "end_ms": 71948,
+                        "score": 0.027
+                    },
+                    {
+                        "word": "حد",
+                        "start_ms": 72008,
+                        "end_ms": 72228,
+                        "score": 0.871
+                    },
+                    {
+                        "word": "عاوز",
+                        "start_ms": 72268,
+                        "end_ms": 72529,
+                        "score": 0.758
+                    },
+                    {
+                        "word": "يسأل",
+                        "start_ms": 72549,
+                        "end_ms": 72689,
+                        "score": 0.458
+                    },
+                    {
+                        "word": "في",
+                        "start_ms": 72709,
+                        "end_ms": 72769,
+                        "score": 0.496
+                    },
+                    {
+                        "word": "أي",
+                        "start_ms": 72809,
+                        "end_ms": 72969,
+                        "score": 0.802
+                    },
+                    {
+                        "word": "حاجة",
+                        "start_ms": 73069,
+                        "end_ms": 73389,
+                        "score": 0.746
+                    },
+                    {
+                        "word": "يسأل",
+                        "start_ms": 73469,
+                        "end_ms": 73749,
+                        "score": 0.83
+                    },
+                    {
+                        "word": "قادي",
+                        "start_ms": 73849,
+                        "end_ms": 74169,
+                        "score": 0.826
+                    },
+                    {
+                        "word": "ما",
+                        "start_ms": 74209,
+                        "end_ms": 74289,
+                        "score": 0.474
+                    },
+                    {
+                        "word": "كان",
+                        "start_ms": 74329,
+                        "end_ms": 74549,
+                        "score": 0.885
+                    },
+                    {
+                        "word": "هفين",
+                        "start_ms": 74569,
+                        "end_ms": 74969,
+                        "score": 0.8
+                    },
+                    {
+                        "word": "هاي",
+                        "start_ms": 74989,
+                        "end_ms": 75449,
+                        "score": 0.632
+                    },
+                    {
+                        "word": "روخو",
+                        "start_ms": 75469,
+                        "end_ms": 75709,
+                        "score": 0.57
+                    },
+                    {
+                        "word": "الزاي",
+                        "start_ms": 75729,
+                        "end_ms": 76589,
+                        "score": 0.901
+                    },
+                    {
+                        "word": "التنظمات",
+                        "start_ms": 76609,
+                        "end_ms": 77250,
+                        "score": 0.694
+                    },
+                    {
+                        "word": "و",
+                        "start_ms": 77270,
+                        "end_ms": 77290,
+                        "score": 0.001
+                    },
+                    {
+                        "word": "بزيت",
+                        "start_ms": 77310,
+                        "end_ms": 77610,
+                        "score": 0.799
+                    },
+                    {
+                        "word": "الدفاعات",
+                        "start_ms": 77630,
+                        "end_ms": 78070,
+                        "score": 0.773
+                    },
+                    {
+                        "word": "الظغيرة",
+                        "start_ms": 78090,
+                        "end_ms": 78930,
+                        "score": 0.874
+                    },
+                    {
+                        "word": "يبقى",
+                        "start_ms": 79030,
+                        "end_ms": 79230,
+                        "score": 0.494
+                    },
+                    {
+                        "word": "وفهمين",
+                        "start_ms": 79250,
+                        "end_ms": 79790,
+                        "score": 0.81
+                    },
+                    {
+                        "word": "التنظيم",
+                        "start_ms": 79890,
+                        "end_ms": 80470,
+                        "score": 0.772
+                    },
+                    {
+                        "word": "بإذن",
+                        "start_ms": 80510,
+                        "end_ms": 80810,
+                        "score": 0.631
+                    },
+                    {
+                        "word": "الله",
+                        "start_ms": 80850,
+                        "end_ms": 81010,
+                        "score": 0.389
+                    },
+                    {
+                        "word": "مشزء",
+                        "start_ms": 81070,
+                        "end_ms": 82071,
+                        "score": 0.932
+                    },
+                    {
+                        "word": "شكرا",
+                        "start_ms": 82151,
+                        "end_ms": 82431,
+                        "score": 0.817
+                    },
+                    {
+                        "word": "لكم",
+                        "start_ms": 82471,
+                        "end_ms": 82791,
+                        "score": 0.856
+                    },
+                    {
+                        "word": "كل",
+                        "start_ms": 82851,
+                        "end_ms": 82991,
+                        "score": 0.978
+                    },
+                    {
+                        "word": "سنة",
+                        "start_ms": 83051,
+                        "end_ms": 83271,
+                        "score": 0.521
+                    },
+                    {
+                        "word": "وطيب",
+                        "start_ms": 83351,
+                        "end_ms": 83671,
+                        "score": 0.841
+                    }
+                ],
+                "word_count": 66,
+                "source_audio": "WhatsApp Audio 2026-11-12 at 5.39.22 PM.ogg"
+            }
+        }
+    ],
+    "metadata": {
+        "parser": "WhisperX",
+        "model_name": "small",
+        "device": "cpu",
+        "compute_type": "int8",
+        "language": "ar",
+        "alignment_status": "COMPLETED",
+        "total_segments": 3,
+        "total_words": 194,
+        "fingerprint_algorithm": "SHA-256"
+    }
+}

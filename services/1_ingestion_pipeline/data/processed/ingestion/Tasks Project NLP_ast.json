@@ -1,0 +1,2475 @@
+{
+    "document_id": "ed8094d2-f247-46b8-9493-f7c2744fd00e",
+    "source": {
+        "file_name": "Tasks Project NLP.docx",
+        "file_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\Tasks Project NLP.docx",
+        "modality": "DOCX",
+        "file_size": 83464,
+        "sha256": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317",
+        "metadata": {
+            "extension": ".docx"
+        }
+    },
+    "elements": [
+        {
+            "element_id": "039f950f-5215-40e3-af0f-ed178c1074f7",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:0",
+            "content": "1. Multimodal Ingestion Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 0,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "c937789f-1a31-4858-94df-bad769c66000",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:1",
+            "content": "التقسيمة سليمة، لكن أضيفي PowerPoint صراحةً، وكمان استخراج المحتوى المرئي من الفيديو لو هتتعاملوا معاه، مش مجرد تحويل الصوت لنص.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 1,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "4de9393c-8ca2-4470-9cb5-00bf04dc7251",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:2",
+            "content": "2. Pedagogy Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 2,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "d8e1cfeb-c67a-4866-8995-710a2ca75316",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:3",
+            "content": "ممتاز، لكن فيه حاجة ناقصة من الملف: FSRS – Spaced Repetition، ودي مسؤولة عن تنظيم مواعيد مراجعة الطالب للمعلومات.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 3,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "711c9130-37fa-4d37-99ae-daf3f7a9738b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:4",
+            "content": "ضيفيها لمهامه.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 4,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "8ab82ebf-7847-4819-8539-3ef029f5a541",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:5",
+            "content": "3. System Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 5,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "259b3f0b-4c73-416b-8aef-d70e9e2abccf",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:6",
+            "content": "ده أكتر شخص محتاج نحدد مهامه؛ لأن UI + Backend + Caching + Testing ممكن يبقوا حمل كبير.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 6,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "7232961a-4827-4931-8e48-dd0d5fe8dc7d",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:7",
+            "content": "الأفضل يكون مسؤول عن:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 7,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "1c7af1ce-8eb1-4dda-b498-6c759ea6c666",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:8",
+            "content": "تطوير UI.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 8,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "29f323dc-2050-4a3a-977d-0dbbcfe00290",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:9",
+            "content": "ربط أجزاء المشروع من خلال FastAPI.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 9,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "d4db2edf-6115-4dd4-8c15-7726fc234593",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:10",
+            "content": "Integration بين الخدمات الخمسة.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 10,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "ae68d4f4-648b-4ec2-987e-fcb19afa1bfc",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:11",
+            "content": "Integration Testing.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 11,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "c5c28146-4f82-4897-b98c-51f142487a23",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:12",
+            "content": "أما كل شخص فيكون مسؤول عن اختبار الجزء الخاص بيه، والـ Caching يتحدد مكانه بالتنسيق مع مسؤول قاعدة البيانات والـ Backend.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 12,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "add426d0-b9f1-4c16-9d96-e8da5adb7412",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:13",
+            "content": "4. RAG & LLM Core Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 13,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "573b7a88-64e4-4430-a349-167c8f85859a",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:14",
+            "content": "تقسيمته صحيحة، وتشمل:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 14,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "6cfd8505-af8b-4642-9c12-e840d36bbaac",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:15",
+            "content": "Query Router.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 15,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "0e770ff6-7271-498d-98bd-4975de608549",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:16",
+            "content": "Summarization.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 16,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "972b09fb-d211-493d-81e4-562e77dd6754",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:17",
+            "content": "Question Answering.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 17,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "3f5593be-9785-4990-8ffe-30322679caa1",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:18",
+            "content": "Verification Gate باستخدام NLI وSymPy.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 18,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "d5271eca-346e-4a85-a6fb-726288726ea3",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:19",
+            "content": "إظهار Evidence وCitations للمستخدم.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 19,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "c3ec5694-e9a1-4754-b43f-16f30370ebe6",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:20",
+            "content": "5. Vector DB & PKG Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 20,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "5a29c3d7-48ce-47f5-825b-ff4106e62d8f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:21",
+            "content": "تقسيمته صحيحة، وتشمل:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 21,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "0119ef8a-7ab4-4995-94ba-cdd9db334654",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:22",
+            "content": "Hierarchical Chunking.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 22,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "c19bfbd4-1453-4b8d-bbe9-5591cce040a8",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:23",
+            "content": "BGE-M3 Embeddings.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 23,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "7974ff38-05c3-4d1c-a8d2-b102f29b4051",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:24",
+            "content": "Qdrant لإدارة Vector Database.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 24,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "4d1f0c6a-05f9-4617-a4f4-e3fbfd64a157",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:25",
+            "content": "PostgreSQL لتخزين البيانات المنظمة.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 25,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "10b29e2a-4345-4a02-a006-a6816eb5e7de",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:26",
+            "content": "Pedagogical Knowledge Graph (PKG).",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 26,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "33685f0e-40cb-4e02-bb98-65f7347b07cb",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:33",
+            "content": "|   Person | Task                                  | تفاصيل التاسك                                                                                                                                                             | يعتمد على   |\n|----------|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|\n|        1 | Multimodal Ingestion                  | تطوير نظام رفع ومعالجة ملفات PDF وWord وPowerPoint باستخدام Docling، واستخراج النصوص والجداول والمعادلات، ومعالجة التسجيلات الصوتية والفيديو باستخدام WhisperX.           | لا يوجد     |\n|        2 | Hierarchical Memory & Vector Database | تنفيذ Hierarchical Chunking، وإنشاء Embeddings باستخدام BGE-M3، وإدارة Qdrant وPostgreSQL، وتجهيز Hierarchical Memory وبناء Pedagogical Knowledge Graph (PKG).            | Task 1      |\n|        3 | RAG & LLM Core                        | تطوير Query Router، وتنفيذ Hybrid Retrieval، وSummarization، وQuestion Answering باستخدام LLM، وإضافة Verification Gate باستخدام NLI وSymPy، وإظهار Evidence & Citations. | Tasks 1, 2  |\n|        4 | Adaptive Pedagogy & Assessment        | تطوير نظام توليد MCQs وEssay وفق Bloom's Taxonomy، وتنفيذ Misconception Diagnosis، وتتبع مستوى الطالب باستخدام BKT، وتنظيم المراجعة باستخدام FSRS.                        | Tasks 2, 3  |\n|        5 | System Integration, UI & Testing      | تطوير واجهة المستخدم UI، وربط الخدمات باستخدام FastAPI، ودمج جميع أجزاء النظام، وإدارة Caching، وتنفيذ Testing & Evaluation.                                              | Tasks 1–4   |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 33,
+                "docling_label": "table",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "62f1b8d7-2125-41e4-9bca-fddcba8990a0",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:36",
+            "content": "| التاسك                           | المسؤولية                                                                                            | يعتمد على                                                                            |\n|----------------------------------|------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|\n| 1. Multimodal Ingestion Engineer | قراءة PDF وWord والتسجيلات والفيديو واستخراج المحتوى                                                 | ….                                                                                   |\n| 2. Vector DB & PKG Engineer      | تقسيم المحتوى إلى Chunks، إنشاء Embeddings، وتخزينها في Qdrant وPostgreSQL وبناء الـ Knowledge Graph | يبدأ بتنسيق البيانات مع Task 1، ويحتاج ناتجها الفعلي                                 |\n| 3. RAG & LLM Core Engineer       | بناء Query Router وSummarization وQ&A وVerification                                                  | يحتاج المحتوى المستخرج من Task 1، ونتائج الاسترجاع من Task 2                         |\n| 4. Pedagogy Engineer             | إنشاء MCQs وEssay وتشخيص الأخطاء ومتابعة مستوى الطالب                                                | يحتاج محتوى المحاضرات، ويستفيد من Task 2 وTask 3                                     |\n| 5. System Engineer               | الواجهة والـ Backend والربط والاختبارات                                                              | يقدر يبدأ الواجهة والـ API بالتوازي، والربط النهائي يعتمد على جاهزية الأجزاء السابقة |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 36,
+                "docling_label": "table",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "c4d013fb-5088-4160-9837-28b5a73df6ad",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:38",
+            "content": "أهم حاجة تتفقي عليها مع باقي الفريق",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 38,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "f8c08b88-07e8-442d-a219-7fa885562523",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:39",
+            "content": "قبل ما تبدأي، لازم تتفقي مع الشخص المسؤول عن Vector DB على شكل البيانات اللي هتسلميهاله.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 39,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "cc269941-f757-42e5-8de2-04d16f6ee0f3",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:40",
+            "content": "مثلًا كل جزء من المحتوى يكون فيه:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 40,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "9f889a79-214a-4a4a-973e-43de3053ca45",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:41",
+            "content": "content: النص المستخرج.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 41,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "528efd06-505b-429b-8243-2f1b92a792c1",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:42",
+            "content": "content_type: نوع المحتوى.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 42,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "62544ef2-0a1f-475e-823d-3a56c14d7a46",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:43",
+            "content": "source_file: اسم الملف الأصلي.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 43,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "48cddef5-456b-406f-bcd5-6dc0cbe3a501",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:44",
+            "content": "page_number: رقم الصفحة لو مستند.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 44,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "3a9497ef-e566-4e20-bb08-ca435a646f12",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:45",
+            "content": "start_time وend_time: لو صوت أو فيديو.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 45,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "92ccdaa4-83fe-4f4d-9c50-5e370ef8d437",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:46",
+            "content": "section: عنوان الجزء أو القسم.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 46,
+                "docling_label": "list_item",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "2a59137b-72a5-43f3-bfa7-c3c31f21de46",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:47",
+            "content": "كده الشخص اللي بعدك مش هيضطر يرجع يعدل شغلك عشان يناسب نظامه.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 47,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "386cf3dd-96c9-4274-bc99-ad7c9906d328",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:49",
+            "content": "Multimodal Ingestion Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 49,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "4b4a26bf-b28f-4289-b055-85ff17b19cca",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:50",
+            "content": "خريطة التاسك بالكامل بالترتيب",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 50,
+                "docling_label": "text",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "d3d25ca6-825c-4bb1-b63a-14701270b837",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:52",
+            "content": "|   **الترتيب** | **العنوان**                   | **هننجز إيه؟**                                                                     |\n|---------------|-------------------------------|------------------------------------------------------------------------------------|\n|             0 | Project Setup & Environment   | تجهيز المشروع وPython والمكتبات                                                    |\n|             1 | Data Contracts                | تعريف شكل الملفات الداخلة والبيانات الخارجة باستخدام Pydantic v2                   |\n|             2 | Document Ingestion            | استخراج محتوى PDF وDOCX وPPTX باستخدام Docling                                     |\n|             3 | Audio Ingestion               | تحويل التسجيلات الصوتية إلى نص باستخدام faster-whisper وWhisperX                   |\n|             4 | Video Ingestion               | استخراج الصوت من الفيديو وتجهيزه باستخدام FFmpeg ثم WhisperX                       |\n|             5 | Visual Diagram Understanding  | فهم الرسومات والمخططات باستخدام Gemini 2.5 Flash Vision                            |\n|             6 | Spatial & Temporal Provenance | حفظ رقم الصفحة ومكان المحتوى bbox وتوقيت الكلام start_ms وend_ms                   |\n|             7 | UnifiedDocumentAST            | دمج كل النتائج في صيغة موحدة                                                       |\n|             8 | File Fingerprinting           | إنشاء SHA-256 لكل ملف لمنع إعادة معالجة نفس الملف بلا داعٍ                         |\n|             9 | Error Handling & OCR Fallback | التعامل مع الملفات التالفة أو PDF الممسوح ضوئيًا والحالات التي يفشل فيها الاستخراج |\n|            10 | Testing & Golden Fixtures     | اختبار النظام على ملفات حقيقية والتأكد من صحة النتائج                              |\n|            11 | Integration & Handover        | تجهيز الناتج وتسليمه للمهندس المسؤول عن Hierarchical Memory                        |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 52,
+                "docling_label": "table",
+                "hierarchy_level": "1"
+            }
+        },
+        {
+            "element_id": "dc457f57-2344-4a88-a19f-1855cebfc706",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:53",
+            "content": "الترتيب",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 53,
+                "docling_label": "text",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "c124ddc1-2c7c-4aad-bc6a-99ea215c0de2",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:54",
+            "content": "العنوان",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 54,
+                "docling_label": "text",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "a37f9d9e-caba-41cc-9a5a-251e1593454f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:55",
+            "content": "هننجز إيه؟",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 55,
+                "docling_label": "text",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "45989990-b9e0-4cfa-92a0-f7c3ab44e33e",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:57",
+            "content": "شكل المشروع اللي بنبنيه",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 57,
+                "docling_label": "section_header",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "24628d5d-18ff-4d6e-8734-ef034d6fde4e",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:58",
+            "content": "بعد تجهيز البيئة، هننشئ الهيكل ده بالتدريج:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 58,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "9480eee1-c555-4585-afd2-7e54f44c8c6b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:59",
+            "content": "CogitoLearn/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 59,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a2b43af8-f5b0-478c-a3e4-683f7ebe9c32",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:60",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 60,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "6fe6cf25-66df-48e0-ac94-bb35f0037a86",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:61",
+            "content": "├── .venv/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 61,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "0bdbf2db-239d-4ce0-bc16-fa55b48c48c7",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:62",
+            "content": "Extracted image: picture_0001.png",
+            "content_type": "IMAGE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/Tasks_Project_NLP_ba01857a49cc/picture_0001.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 62,
+                "docling_label": "picture",
+                "hierarchy_level": "4",
+                "asset_format": ".png",
+                "asset_name": "picture_0001.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0001.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\Tasks_Project_NLP_ba01857a49cc\\picture_0001.png",
+                    "width": 687,
+                    "height": 422,
+                    "format": "PNG",
+                    "mode": "RGBA",
+                    "file_size": 11045,
+                    "aspect_ratio": 1.628,
+                    "edge_pixels": 3308,
+                    "detected_contours": 99,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_status": "PYTESSERACT_NOT_INSTALLED"
+                }
+            }
+        },
+        {
+            "element_id": "4f216cd1-39de-4608-a7e4-8b43535b3581",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:63",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 63,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a9bb8804-9e8f-4950-aa1c-465ecfa30c96",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:64",
+            "content": "├── data/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 64,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "02614b20-a7f4-44c8-8424-910d2a1607f4",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:65",
+            "content": "│   ├── raw/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 65,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "3598a44c-90b5-4f23-ab5a-57e5ea4d974f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:66",
+            "content": "│   └── processed/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 66,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "0c47510c-b4e3-466a-88d1-630b3a5acf84",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:67",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 67,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "74b676f9-75b3-4af3-b7e4-b1c21c0683f4",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:68",
+            "content": "├── src/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 68,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a78c8246-41f3-4aeb-abff-7c3e747eaf94",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:69",
+            "content": "│   └── ingestion/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 69,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "c62db045-3992-4120-bdaa-2e1a8948394a",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:70",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 70,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "bf9fb5bf-93ba-406a-b837-861c8d378047",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:71",
+            "content": "├── tests/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 71,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "80b51cd9-adc7-45ed-87da-ec69746aa92e",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:72",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 72,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "2c8e8f2c-4992-4264-82ab-6657d702c5ff",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:73",
+            "content": "Extracted image: picture_0002.png",
+            "content_type": "IMAGE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/Tasks_Project_NLP_ba01857a49cc/picture_0002.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 73,
+                "docling_label": "picture",
+                "hierarchy_level": "4",
+                "asset_format": ".png",
+                "asset_name": "picture_0002.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0002.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\Tasks_Project_NLP_ba01857a49cc\\picture_0002.png",
+                    "width": 610,
+                    "height": 757,
+                    "format": "PNG",
+                    "mode": "RGBA",
+                    "file_size": 23847,
+                    "aspect_ratio": 0.8058,
+                    "edge_pixels": 12293,
+                    "detected_contours": 351,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_status": "PYTESSERACT_NOT_INSTALLED"
+                }
+            }
+        },
+        {
+            "element_id": "0848bbf6-8ea5-4b04-8520-488e41e55a5e",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:74",
+            "content": "├── outputs/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 74,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "c7e5ad26-5804-4de6-9f77-c4b295cb5b39",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:75",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 75,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a0ae3e6f-134a-4f25-9663-f9b34fa2f1ae",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:76",
+            "content": "├── requirements.txt",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 76,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "c062f1c8-742b-4eaa-bda9-f81dd836f0f1",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:77",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 77,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "ccb618b4-fe4f-4a1b-b14d-bf548a1cb366",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:78",
+            "content": "└── README.md",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 78,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "07f0d058-695d-42ff-9dc1-48958e0f6ac0",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:84",
+            "content": "Extracted image: picture_0003.png",
+            "content_type": "IMAGE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/Tasks_Project_NLP_ba01857a49cc/picture_0003.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 84,
+                "docling_label": "picture",
+                "hierarchy_level": "4",
+                "asset_format": ".png",
+                "asset_name": "picture_0003.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0003.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\Tasks_Project_NLP_ba01857a49cc\\picture_0003.png",
+                    "width": 507,
+                    "height": 316,
+                    "format": "PNG",
+                    "mode": "RGBA",
+                    "file_size": 9573,
+                    "aspect_ratio": 1.6044,
+                    "edge_pixels": 5373,
+                    "detected_contours": 149,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_status": "PYTESSERACT_NOT_INSTALLED"
+                }
+            }
+        },
+        {
+            "element_id": "8bb5cd75-5a39-4fd5-b02a-864ffee62188",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:92",
+            "content": "CogitoLearn/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 92,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "9096d590-e10d-493c-a569-92ead02b81a9",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:93",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 93,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "76896539-83bb-4ec7-a346-64eead0f2e40",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:94",
+            "content": "├── data/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 94,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "7e172a0e-5ac4-4e16-a752-c0b8e471aa90",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:95",
+            "content": "│   ├── raw/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 95,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "6ea30e76-a0cd-46d0-b962-faa407633b72",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:96",
+            "content": "│   │   ├── pdf/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 96,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "b8dc58ed-d7d9-46c2-8eaf-87f6ba1b50c8",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:97",
+            "content": "│   │   ├── documents/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 97,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "c230aa16-1a7a-4cd7-8d94-06667c063891",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:98",
+            "content": "│   │   ├── audio/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 98,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "e2f367c4-5f87-46d7-a820-c918c8be7649",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:99",
+            "content": "│   │   └── video/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 99,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "246c3e7b-a4e5-4752-9f6d-5844e7a896c1",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:100",
+            "content": "│   │",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 100,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "b0c79536-a1f9-4a7c-95ff-d9bf7274dfd9",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:101",
+            "content": "│   ├── processed/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 101,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "bd0a803d-94de-4a3c-8136-7792569fb250",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:102",
+            "content": "│   └── fixtures/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 102,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "56e0813a-b750-4cb8-af01-7406d9258d0e",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:103",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 103,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "6b368a98-1428-44f8-a9af-1501fcfe84f2",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:104",
+            "content": "├── src/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 104,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "8584e920-c702-4f09-bd3f-85299c9b2338",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:105",
+            "content": "│   └── ingestion/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 105,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "dba517eb-6d73-4d39-94c6-5cd479f7cb61",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:106",
+            "content": "│       ├── __init__.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 106,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "9158c33f-cdcc-4a8a-b6f6-976a63ff5657",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:107",
+            "content": "│       ├── schemas.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 107,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "01769f8b-346b-4d06-ad12-1340634178ab",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:108",
+            "content": "│       ├── document_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 108,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "2b94ac14-5237-48f7-bb8c-082816ce7856",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:109",
+            "content": "│       ├── audio_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 109,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "eee45df8-2336-4af4-a9fc-c00d9bac0bb0",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:110",
+            "content": "│       ├── video_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 110,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "abb9dc12-b649-4e86-9e11-628af21f999f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:111",
+            "content": "│       ├── vision_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 111,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "77a2c0c2-d145-4094-91cc-613e8413923b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:112",
+            "content": "│       ├── provenance.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 112,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "893202f4-802b-4176-8cb0-d2e9d655ca95",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:113",
+            "content": "│       ├── fingerprint.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 113,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "1d78312b-a9c3-47fa-983d-aafe28899b37",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:114",
+            "content": "│       ├── error_handler.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 114,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "71125be8-073e-4a48-9f4a-ac2e769537c5",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:115",
+            "content": "│       └── pipeline.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 115,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "1b0716a8-0a5e-40fc-b0f4-2b2f2c1e61c5",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:116",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 116,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "f1c59fb8-b89f-46ad-ab65-6b8cfae06f66",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:117",
+            "content": "├── tests/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 117,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "19ea319e-611e-4b77-9176-9b66c2c3b2d9",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:118",
+            "content": "│   ├── test_schemas.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 118,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "52e6db44-ef25-44b7-8903-a2a4de62f1b7",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:119",
+            "content": "│   ├── test_document_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 119,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "5005b467-1646-4a84-beb2-b97095fce56b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:120",
+            "content": "│   ├── test_audio_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 120,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "70092b61-df02-4b3a-873d-88a78fdf443b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:121",
+            "content": "│   ├── test_video_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 121,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "b1258fa3-9e5e-4ddf-b3e3-d16fb2cc386c",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:122",
+            "content": "│   ├── test_vision_loader.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 122,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "b467e99a-7fcb-4274-a455-99553ee3d6fe",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:123",
+            "content": "│   ├── test_provenance.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 123,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "5ef2958e-3487-4faf-8c2f-8fbb3f10dade",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:124",
+            "content": "│   ├── test_fingerprint.py",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 124,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a38e3496-f67d-40af-b5c9-8a4800bcb72f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:125",
+            "content": "│   └── fixtures/",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 125,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "cdb5d13e-3e12-4591-8159-41d6a9c98196",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:126",
+            "content": "│",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 126,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "81505b70-8ba0-481e-bb8e-99450ee205f3",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:127",
+            "content": "├── requirements.txt",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 127,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "0916042f-b9a7-4792-9b5c-a111d2e58d51",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:128",
+            "content": "└── README.md",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 128,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "56070b3f-ca80-4982-b5f9-80e0a55c294a",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:130",
+            "content": "4. إيه اللي هنأجله لبكرة؟",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 130,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "929ec318-bd59-4dc4-a51e-eb11640bfe49",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:131",
+            "content": "| **المرحلة**          | **شغل بكرة**             |\n|----------------------|--------------------------|\n| Audio Ingestion      | faster-whisper وWhisperX |\n| Video Ingestion      | FFmpeg واستخراج الصوت    |\n| Visual Understanding | Gemini 2.5 Flash Vision  |\n| File Fingerprinting  | SHA-256                  |\n| Final Integration    | اختبار وتسليم Task 1     |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 131,
+                "docling_label": "table",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "7826c4f9-95f6-4e7a-8051-5d8429c45d86",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:132",
+            "content": "المرحلة",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 132,
+                "docling_label": "text",
+                "hierarchy_level": "6"
+            }
+        },
+        {
+            "element_id": "c49fd122-ee85-4c83-b183-a2ae8f913a2b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:133",
+            "content": "شغل بكرة",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 133,
+                "docling_label": "text",
+                "hierarchy_level": "6"
+            }
+        },
+        {
+            "element_id": "78f40b9c-9c3d-43ed-9963-5d732a20bcde",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:135",
+            "content": "خطة إكمال Task 1",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 135,
+                "docling_label": "section_header",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "6c02c1e7-bf92-4783-8629-86241e10d6e2",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:136",
+            "content": "ده الترتيب اللي هنمشي عليه، ومش هندخل في Task 2 أو أي مهمة تانية.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 136,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "cc7dceb9-cffe-424a-9a13-ab320067e404",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:137",
+            "content": "Multimodal Ingestion Engineer",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 137,
+                "docling_label": "section_header",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "85a131da-e3dc-41d5-adcb-630f2d5a8ad7",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:138",
+            "content": "تنظيف Data Contracts",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 138,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "50e95fa6-1655-4fb8-bc5c-8bd1b1dadebe",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:139",
+            "content": "إزالة التعريفات المكررة وتوحيد أنواع المحتوى.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 139,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "1a087e71-8e68-45d4-941b-6eb037ffc640",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:140",
+            "content": "الخطوة التالية",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 140,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "c5a23725-420c-4dc9-8194-17c07a455b47",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:141",
+            "content": "إكمال Document Ingestion",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 141,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "446d78ef-ca27-425e-afd4-ae7997ea19a0",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:142",
+            "content": "التأكد من PDF وDOCX وPPTX والجداول والـ bounding boxes.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 142,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "77be0e7b-93d0-4d67-b3c3-6365f7568d98",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:143",
+            "content": "Audio Ingestion",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 143,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "dfeeb8ba-87ab-4fea-9360-01e2dd704924",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:144",
+            "content": "استخراج النص والتوقيتات.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 144,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "f2b23064-31df-4b80-a371-5828aeba146f",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:145",
+            "content": "Video Ingestion",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 145,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "a78ea667-9c58-4130-a2de-08948b5fc586",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:146",
+            "content": "استخراج الصوت والتوقيتات من الفيديو.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 146,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "f65ba894-3d6d-46d3-b9cd-00913699d504",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:147",
+            "content": "Visual Diagram Understanding",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 147,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "658aa08f-4833-4405-8ff9-e7c639871fd5",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:148",
+            "content": "فهم الرسومات والمخططات.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 148,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "9ff413d2-e49e-4231-a1fb-0c8aae633d6a",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:149",
+            "content": "Provenance + Fingerprinting",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 149,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "31543754-d2c6-4934-9ea5-d180cf5b40b9",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:150",
+            "content": "حفظ مصادر المحتوى وحساب SHA-256.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 150,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "a26f8316-90c4-4e87-b5ac-09f3957a5fad",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:151",
+            "content": "Error Handling & OCR",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 151,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "5964fcf3-ee8a-4f0b-84bc-f42234f2d13b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:152",
+            "content": "معالجة الملفات التالفة والمسح الضوئي.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 152,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "3e38e817-4afe-45df-aa13-6a04fd0e45b5",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:153",
+            "content": "Testing & Golden Fixtures",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 153,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "f9874480-2cbf-4b94-8175-44c18e03aa57",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:154",
+            "content": "اختبارات شاملة على الأنواع المختلفة.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 154,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "def4a836-2c83-4e61-9ca3-c64522eb1f5d",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:155",
+            "content": "Integration & Handover",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 155,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "e8d325a0-0cf2-4a0b-b3be-5a330525c64d",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:156",
+            "content": "تجهيز الناتج النهائي للتسليم.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 156,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "7b2635a9-6fe8-442d-a077-c503aa42703b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:157",
+            "content": "تقسيمة وقت بكرة",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 157,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "9b407cdb-7e83-4413-b1f8-2b07fd97be6d",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:158",
+            "content": "| **الجزء**                              | **الوقت المتوقع**   |\n|----------------------------------------|---------------------|\n| تنظيف schemas.py وتثبيت Data Contracts | 30 دقيقة            |\n| مراجعة Document Ingestion              | 30 دقيقة            |\n| SHA-256 Fingerprinting                 | 30 دقيقة            |\n| OCR وError Handling                    | 45 دقيقة            |\n| Audio Ingestion                        | 1–1.5 ساعة          |\n| Video Ingestion                        | 45–60 دقيقة         |\n| Visual Diagram Understanding           | 1–1.5 ساعة          |\n| Golden Fixtures والاختبارات النهائية   | 45–60 دقيقة         |\n| Integration & Handover                 | 30 دقيقة            |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 158,
+                "docling_label": "table",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "682c5c3a-2605-4944-ab3f-a752e29543ff",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:159",
+            "content": "الجزء",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 159,
+                "docling_label": "text",
+                "hierarchy_level": "6"
+            }
+        },
+        {
+            "element_id": "a0c08320-1de3-4400-bfb3-c72c04cf547d",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:160",
+            "content": "الوقت المتوقع",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 160,
+                "docling_label": "text",
+                "hierarchy_level": "6"
+            }
+        },
+        {
+            "element_id": "25da3986-687f-4ec4-bae7-8a6f1a232082",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:162",
+            "content": "اقتراحي",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 162,
+                "docling_label": "section_header",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "43ca468e-8b7c-4107-a1d6-7dee49f92c5b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:163",
+            "content": "لو عندك بكرة وقت محدود، نقسم الشغل على جلستين:",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 163,
+                "docling_label": "text",
+                "hierarchy_level": "4"
+            }
+        },
+        {
+            "element_id": "fd94fc34-a5f4-4904-ac7d-32d924f187b2",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:164",
+            "content": "الجلسة الأولى: Data Contracts + Document + Fingerprinting + OCR.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 164,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "99ac2f24-5518-4c7a-9486-94bf0ba86ddf",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:165",
+            "content": "الجلسة الثانية: Audio + Video + Vision + Testing.",
+            "content_type": "PROSE",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 165,
+                "docling_label": "list_item",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "b8ae828c-612c-4435-a54c-d5b44b5bcd0b",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:166",
+            "content": "| الملف                   | وظيفته                               |\n|-------------------------|--------------------------------------|\n| schemas.py              | تعريف شكل البيانات باستخدام Pydantic |\n| document_loader.py      | تحميل واستخراج محتوى المستندات       |\n| chunking_engine.py      | تقسيم المحتوى إلى أجزاء              |\n| test_schemas.py         | اختبار الـ Schemas                   |\n| test_document_loader.py | اختبار تحميل المستندات               |\n| test_chunking_engine.py | اختبار تقسيم المحتوى                 |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 166,
+                "docling_label": "table",
+                "hierarchy_level": "5"
+            }
+        },
+        {
+            "element_id": "6d4ebe9d-b3c6-473f-b7dc-428c326ab76c",
+            "provenance_id": "ba01857a49ccf0a24235bcd6ba0509880d946b35c14ac9c997e34d58e5f82317:unknown-page:173",
+            "content": "|    |  Task                         |  Depends On                                                    |\n|----|-------------------------------|----------------------------------------------------------------|\n|  1 | Multimodal Ingestion Engineer | …                                                              |\n|  2 | Vector DB & PKG Engineer      | Task 1                                                         |\n|  3 | RAG & LLM Core Engineer       | Task 1 و Task 2                                                |\n|  4 | Pedagogy Engineer             | Task 1، ويستفيد من Task 2 و Task 3                             |\n|  5 | System Engineer               | يمكن البدء بالتوازي، والربط النهائي يعتمد على جاهزية Tasks 1–4 |",
+            "content_type": "TABLE_MD",
+            "page_no": null,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 173,
+                "docling_label": "table",
+                "hierarchy_level": "4"
+            }
+        }
+    ],
+    "metadata": {
+        "parser": "Docling",
+        "source_format": ".docx",
+        "fingerprint_algorithm": "SHA-256",
+        "total_elements": 141,
+        "total_images": 3,
+        "total_tables": 7,
+        "total_equations": 0
+    }
+}

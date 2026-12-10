@@ -1,0 +1,74 @@
+{
+  "source": {
+    "file_name": "test_with_image.docx.docx",
+    "file_path": "data\\raw\\test_with_image.docx.docx",
+    "modality": "DOCX",
+    "file_size": 87661,
+    "sha256": "851b1cbcb9ae22858fc8d4f70586aec02020a1408d03a8591463783b24226d3e"
+  },
+  "elements": [
+    {
+      "content": "Operating Systems",
+      "content_type": "PROSE",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Threads",
+      "content_type": "PROSE",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "A thread is a basic unit of CPU utilization.",
+      "content_type": "PROSE",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Threads share resources within a process.",
+      "content_type": "PROSE",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Extracted image: picture_001.png",
+      "content_type": "IMAGE",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data/processed/extracted_images/test_with_image.docx/picture_001.png",
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {
+        "vision": {
+          "width": 802,
+          "height": 446,
+          "format": "PNG",
+          "mode": "RGBA",
+          "file_size": 57954,
+          "aspect_ratio": 1.7982,
+          "edge_pixels": 21896,
+          "detected_contours": 92,
+          "ocr_text": null,
+          "ocr_status": "pytesseract_not_installed"
+        }
+      }
+    }
+  ]
+}

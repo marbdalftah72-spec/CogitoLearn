@@ -1,0 +1,726 @@
+{
+    "document_id": "8600630f-3f29-445b-9db0-5f78fb501a63",
+    "source": {
+        "file_name": "Presentation (1) - Copy.pptx",
+        "file_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\Presentation (1) - Copy.pptx",
+        "modality": "PPTX",
+        "file_size": 49637,
+        "sha256": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953",
+        "metadata": {
+            "extension": ".pptx"
+        }
+    },
+    "elements": [
+        {
+            "element_id": "e24eb2f8-bb8e-4d4c-a591-c04756072fda",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:1:0",
+            "content": "Vocabulaire Se présenter",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 0,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "9229b0d9-efd5-4cf7-b017-868eeec24c90",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:2:1",
+            "content": "Donner son nom",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 1,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "8180725b-3dd6-41b0-bfb7-e9b3df7457dc",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:2:2",
+            "content": "Comment tu t’appelles ?ما اسمك؟ Comment vous appelez-vous ?صيغة الاحترام",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 2,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "82dea10c-1c0a-46bc-b88b-e8e82d424e85",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:2:4",
+            "content": "Je m’appelle + prénom (nom).",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 4,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "47f8f24c-13d1-4f21-8450-e94ddf01866e",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:2:5",
+            "content": "Exemple : je m’appelle Audrey (Dupont).",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 5,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "f74f9efb-96ca-4779-ba78-181074b42f51",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:2:6",
+            "content": "En français, on donne d’abord son prénomالاسم  et ensuite son nomاسم العائلة",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 6,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "14a7c9ef-56af-4737-9e34-c9d1157a4412",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:3:7",
+            "content": "Donner son origine",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 7,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "f36b5ac1-5bd0-4fbc-bb77-818b03282beb",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:3:8",
+            "content": "Quelle est ta nationalité ?ما جنسيتك  / Tu viens d’où ? ماهى بلدك / Tu es de quelle origine ?ماهو اصلك  / Tu habites où ?اين تسكن",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 8,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "f330650e-44a2-4119-9941-5a6ad12aa659",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:3:9",
+            "content": "︎ Quelle est votre nationalité ? / D’où venez-vous ? / Vous êtes de quelle origine ? / Où habitez-vous ?",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 9,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "21cb5581-4806-4f72-ae13-13ca7ecfb19e",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:3:10",
+            "content": "Je suis + nationalité Je suis né à + ville Je suis de + ville J’habite à + ville / région / pays",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 10,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "bd2e4351-2ced-4a31-9b57-84d6fe1672bf",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:3:11",
+            "content": "Exemple : je suis français. Je suis né à Lyon. Je suis de Lyon. J’habite à Marseille, en Provence, en France.",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 11,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "15801539-c7e2-438d-a748-9527be76dba9",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:4:12",
+            "content": "Donner sa profession",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 12,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "3c12a0a0-c089-4c9e-bdca-4b0b47289224",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:4:13",
+            "content": "Que fais-tu dans la vie ? ماذا تعمل؟/ Quelle est ta profession ?ماهى وظيفتك  Que faites-vous dans la vie ? / Quelle est votre profession ?",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 13,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "b1af470b-4b2d-4353-9fbc-28d7bf3f16a5",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:4:14",
+            "content": "Je suis + profession Je travaille dans + domaine  مجال  Je travaille chez + nom de la société",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 14,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "abd8937c-e765-4edc-9a6e-45e0952cbf7a",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:4:15",
+            "content": "Exemple : je suis comptableمحاسب , je travaille dans la financeالمالية . Je travaille chez Microsoft",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 15,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "edc9f8f5-82e8-4f9e-99a9-7f171d25101e",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:5:16",
+            "content": "Donner son âge",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 16,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "89b9aa4e-7461-4892-9944-92a15dc3330b",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:5:17",
+            "content": "Tu as quel âge ?ما سنك  Vous avez quel âge ?",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 17,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "4907c640-8a07-4d36-a679-e84e003842ef",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:5:18",
+            "content": "J’ai + x ans",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 18,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "8b870fb3-82fb-435c-bb13-e335f6e1576b",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:5:19",
+            "content": "Exemple : j’ai 28 ans.",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 19,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "f6fc582b-979b-4dd4-b21b-1dee6bae6c93",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:6:20",
+            "content": "Parler de sa famille",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 20,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "181efb0e-34d5-444f-a869-3df89e7dc032",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:6:21",
+            "content": "Tu es marié ?هل انت متزوج  Tu as des enfants ?هل لديك اطفال  Vous êtes marié ? Vous avez des enfants ?",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 21,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "1b6bc943-45d6-45c3-b2fa-fb99e10377e2",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:6:22",
+            "content": "Je suis + situation de familleالحالة العائلية",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 22,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "4240f3d8-a94a-4150-9f52-6357f4e3d02a",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:6:23",
+            "content": "J’ai x enfant(s).",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 23,
+                "docling_label": "paragraph",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "ce8bccc5-a8ea-4e6d-bc13-173f4c14fc95",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:6:24",
+            "content": "Exemple : je suis marié, j’ai deux enfants.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 24,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "cc843d0a-1a79-422f-bfd4-d2ad3d45f29c",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:7:25",
+            "content": "Parler de ses loisirs",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 25,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "76be897e-aa72-4cbc-b58d-f22787bf1ff7",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:7:26",
+            "content": "➡︎ Quelles sont tes loisirs ? ما هى هواياتك/ Tu as des passe-temps ?هل لديك اوقات فراغ ➡︎ Quelles sont vos loisirs ? / Avez-vous des passe-temps ?",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 26,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "57d5aad7-e990-4cf1-be3b-cdc7934e64c0",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:7:27",
+            "content": "J’aime + activité / sport Je fais + activité / sport",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 27,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "f42bfcce-5f60-4463-8303-73bbaa86259f",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:7:28",
+            "content": "Exemple : j’aime la musique rock. Je fais de la guitare électrique.",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 28,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "832b0a6b-bc1e-4ad2-ab0e-6f070d8d6ec2",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:8:29",
+            "content": "Parler des langues",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 29,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "144fd12a-bd64-4fc4-90cf-1bec0a77ee17",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:8:30",
+            "content": "Tu parles quelles langues ?ما اللغات التى تتحدثها ؟ ➡︎ Quelles langues parlez-vous ?",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 30,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "b80d1c50-84c3-4292-b804-60d960644d17",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:8:31",
+            "content": "Je parle + langue(s)",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 31,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "ab8f07dc-8ec9-4bd6-a0a5-e76e6b6557fa",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:8:32",
+            "content": "Exemple : je parle français, anglais et un peu japonais.",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 32,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "338fee2a-70ad-43e1-a1b3-d974a34b2a2a",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:34",
+            "content": "Donner des informations générales",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 34,
+                "docling_label": "title",
+                "hierarchy_level": "2"
+            }
+        },
+        {
+            "element_id": "413d1faf-a3e2-4a65-aa1a-554233d65df9",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:35",
+            "content": "Quel(le) est ton / ta ____ ? ➡︎ Quel(le) est votre ____ ?",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 35,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "d02fa874-f0d3-4c3e-bbba-a3f4834eee1d",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:36",
+            "content": "Pour demander : une adresseالعنوان , un numéro de téléphoneرقم الهاتف, une adresse email, une date de naissanceتاريخ الميلاد , le prénomاسمك , etc.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 36,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "9b19ff84-7b94-462b-ab11-a4439c64a2bc",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:37",
+            "content": "Exemples :",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 37,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "4e629da2-0d6c-429c-aa98-25d9da9e614f",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:38",
+            "content": "Mon adresse est 12 boulevard Sébastopol",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 38,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "87cef757-6209-4244-9b64-88e59af2574a",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:39",
+            "content": "Mon numéro de téléphone est le 06 12 34 56 78",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 39,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "ef57dbdf-05be-4c42-8352-7689e8451a04",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:40",
+            "content": "Mon adresse mail est audreydupont@gmail.com",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 40,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "cf902f88-4835-484e-8f32-65c6a94daab4",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:41",
+            "content": "Ma date de naissance est le 19 mars 1994",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 41,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        },
+        {
+            "element_id": "47510fa8-805d-4479-9d81-f8ed41018033",
+            "provenance_id": "1d637501da71b75f150fe367dcac588f337f4c9a034d2284ac637f05c0783953:9:42",
+            "content": "Mon prénom est Audrey",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": null,
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 42,
+                "docling_label": "list_item",
+                "hierarchy_level": "3"
+            }
+        }
+    ],
+    "metadata": {
+        "parser": "Docling",
+        "source_format": ".pptx",
+        "fingerprint_algorithm": "SHA-256",
+        "total_elements": 41,
+        "total_images": 0,
+        "total_tables": 0,
+        "total_equations": 0,
+        "fingerprinting": {
+            "algorithm": "SHA-256",
+            "status": "SUCCESS"
+        },
+        "vision_processing_status": "SUCCESS"
+    }
+}

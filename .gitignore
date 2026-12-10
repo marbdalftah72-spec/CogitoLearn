@@ -54,3 +54,6 @@ data/raw_lectures/*
 .coverage
 htmlcov/
 .pytest_cache/
+
+*.mp4
+services/1_ingestion_pipeline/data/

@@ -1,0 +1,2297 @@
+{
+    "document_id": "75535dcc-6ba0-4616-8351-c17767478815",
+    "source": {
+        "file_name": "lecture 4 OS.pdf",
+        "file_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\raw\\uploads\\lecture 4 OS.pdf",
+        "modality": "PDF",
+        "file_size": 1312291,
+        "sha256": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9",
+        "metadata": {
+            "extension": ".pdf"
+        }
+    },
+    "elements": [
+        {
+            "element_id": "2b0bd45e-a1a8-4c71-8a60-2b31e8859c3a",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:0",
+            "content": "Extracted image: picture_0001.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 58.709877014160156,
+                "y0": 390.9804229736328,
+                "x1": 196.99659729003906,
+                "y1": 514.5100917816162
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0001.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 0,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 58.709877014160156,
+                    "y0": 390.9804229736328,
+                    "x1": 196.99659729003906,
+                    "y1": 514.5100917816162
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0001.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0001.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0001.png",
+                    "width": 138,
+                    "height": 124,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 22659,
+                    "aspect_ratio": 1.1129,
+                    "edge_pixels": 2974,
+                    "detected_contours": 53,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_results": [],
+                    "ocr_status": "NO_TEXT_DETECTED",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Here is the structured analysis for the multimodal educational document ingestion system:\n\n1. **Concise Description of the Image:**\n   - A circular university logo or emblem shaped like a gear, featuring a central map-like design, technological symbols, and bilingual text in English and Arabic.\n\n2. **Main Objects, Entities, and Visual Entities:**\n   - **Outer Frame:** A gear-shaped border outlining the logo.\n   - **Central Circle:** A yellow circular background containing blue land/water shapes (resembling a geographic region or the Suez Canal area), a building/skyscraper graphic with circuits, a communications tower, a satellite, and a ship.\n   - **Embellishments:** Green leafy branches at the bottom inside the circle.\n   - **Text Elements:** English text curving along the top edge of the gear, and Arabic text curving along the bottom edge.\n\n3. **Classification:**\n   - Institutional logo/emblem (contains educational/institutional illustration elements, but not a technical diagram, chart, graph, or flowchart).\n\n4. **Relationships and Connections:**\n   - The gear surrounds the central circular emblem, symbolizing engineering and machinery.\n   - The central symbols (satellite, ship, building, map) are arranged together on a yellow background to represent regional infrastructure, technology, and engineering disciplines (e.g., communications, maritime, civil/structural).\n\n5. **Important Labels or Visible Text:**\n   - **English Text (observed):** \"Faculty of Engineering - New Ismailia National University\"\n   - **Arabic Text (observed):** \"كلية الهندسة جامعة الإسماعيلية الجديدة الأهلية\" (Faculty of Engineering, New Ismailia National University)\n\n6. **Relevant Educational Meaning:**\n   - Serves as an official institutional identifier representing the \"Faculty of Engineering at New Ismailia National University,\" denoting the academic authority, branding, and contextual origin of associated educational documents."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "c11eec9c-7d36-41dd-9c21-35caced3be5a",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:1",
+            "content": "Operating Systems AIE 271",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 62.472,
+                "y0": 264.7415563636364,
+                "x1": 288.69635999999997,
+                "y1": 337.71892
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 1,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 62.472,
+                    "y0": 264.7415563636364,
+                    "x1": 288.69635999999997,
+                    "y1": 337.71892
+                }
+            }
+        },
+        {
+            "element_id": "b5f49656-a5a2-4618-ba8e-39b830b7c2c8",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:2",
+            "content": "Lecture 4: Threads",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 40.104,
+                "y0": 176.057232,
+                "x1": 268.560368,
+                "y1": 199.595168
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 2,
+                "docling_label": "text",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 40.104,
+                    "y0": 176.057232,
+                    "x1": 268.560368,
+                    "y1": 199.595168
+                }
+            }
+        },
+        {
+            "element_id": "86305baa-8349-4010-983c-e6f8b8e60f6e",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:3",
+            "content": "Dr. Emad Badry",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 522.91,
+                "y0": 112.24400000000003,
+                "x1": 699.9100000000003,
+                "y1": 136.24400000000003
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 3,
+                "docling_label": "text",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 522.91,
+                    "y0": 112.24400000000003,
+                    "x1": 699.9100000000003,
+                    "y1": 136.24400000000003
+                }
+            }
+        },
+        {
+            "element_id": "27e42728-8ef6-44bf-92fc-ad3134ebdee3",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:4",
+            "content": "Extracted image: picture_0002.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 751.7696533203125,
+                "y0": 393.4512939453125,
+                "x1": 868.7152099609375,
+                "y1": 507.1358451843262
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0002.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 4,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 751.7696533203125,
+                    "y0": 393.4512939453125,
+                    "x1": 868.7152099609375,
+                    "y1": 507.1358451843262
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0002.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0002.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0002.png",
+                    "width": 117,
+                    "height": 114,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 19852,
+                    "aspect_ratio": 1.0263,
+                    "edge_pixels": 2556,
+                    "detected_contours": 39,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "NINU",
+                    "ocr_results": [
+                        {
+                            "text": "NINU",
+                            "confidence": 0.99988
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is a structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nAn institutional emblem or logo featuring a circular seal surrounded by a gear, laurel branches, and an open book at the base, containing an illustration of a ship on water.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Gear border:** A partially visible gold-colored gear shape forming the upper outer perimeter of the logo.\n*   **Laurel wreath:** Green leafy branches framing the left and right sides of the circular emblem.\n*   **Central graphic:** A circular blue-toned window depicting a white ship (cruise/passenger vessel) sailing on blue waves.\n*   **Open book:** A stylized open book depicted at the very bottom beneath the central text and wreath.\n*   **Lettering/Acronym:** Bold black text reading \"NINU\" centrally located above the base.\n*   **Arabic text:** Arched text written in Arabic script following the curvature of the upper gear element.\n\n### 3. Visual Element Type\n*   **Type:** Institutional logo / Emblem (contains illustrative elements and text, but no diagram, chart, graph, flowchart, or table).\n\n### 4. Relationships and Connections\n*   The upper Arabic text is curved along the contour of the gear.\n*   The green laurel branches flank the central emblem symmetrically from the base up to the sides.\n*   The acronym \"NINU\" sits directly above the open book at the bottom center, anchoring the design.\n\n### 5. Important Labels or Visible Text\n*   **Acronym:** `NINU`\n*   **Arabic Text (Observation):** `جامعة الإسماعيلية الجديدة الأهبية` (Note: Text translation/interpretation should be treated as an assumption based on visual characters, but the literal visible script is Arabic text arched along the top gear).\n\n### 6. Relevant Educational Meaning\n*   This image serves as an institutional identifier (logo) for an educational establishment—specifically a university (indicated by the open book representing knowledge and the Arabic term for university/institution). It functions metadata-wise as a visual brand asset for documents, certificates, or institutional publications originating from NINU."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "18f01f3f-d000-49dc-bea4-a11c7c3a4327",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:1:5",
+            "content": "Extracted image: picture_0003.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 745.9957885742188,
+                "y0": 142.88815307617188,
+                "x1": 958.2335205078125,
+                "y1": 367.5214385986328
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0003.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 5,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 745.9957885742188,
+                    "y0": 142.88815307617188,
+                    "x1": 958.2335205078125,
+                    "y1": 367.5214385986328
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0003.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0003.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0003.png",
+                    "width": 212,
+                    "height": 225,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 12836,
+                    "aspect_ratio": 0.9422,
+                    "edge_pixels": 1898,
+                    "detected_contours": 12,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": null,
+                    "ocr_results": [],
+                    "ocr_status": "NO_TEXT_DETECTED",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is a structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nA circular graphic with a solid light-blue background displaying three major operating system logos: Microsoft Windows, Apple macOS, and Linux (Tux the penguin).\n\n### 2. Main Objects, Entities, and Visual Elements\n* **Background:** A solid bright blue circle.\n* **Top-left element:** The Microsoft Windows four-pane window icon (rendered in white).\n* **Right element:** The Apple logo featuring an apple with a leaf and a bite taken out of the right side (rendered in white).\n* **Bottom-left element:** Tux the Penguin, the official mascot of the Linux kernel (colored black, white, and orange/yellow).\n\n### 3. Visual Classification\n* **Type:** Educational illustration / Icon graphic.\n* **Exclusions:** No charts, graphs, flowcharts, tables, or complex diagrams are present.\n\n### 4. Relationships and Connections\n* The three elements are grouped together inside a single circular enclosure, placing them on equal visual footing.\n* **Assumption (Educational Context):** This spatial arrangement implies a comparison or categorization of the three dominant personal computer operating systems (Windows, macOS, and Linux).\n\n### 5. Important Labels or Visible Text\n* **Observations:** There is no readable text, labels, or captions inside the image.\n\n### 6. Relevant Educational Meaning\n* **Concept:** Introduction to major operating systems (OS) used in computing. \n* **Application:** Commonly used in introductory computer science, information technology (IT), or digital literacy materials to represent cross-platform compatibility, alternative operating systems, or the software landscape of personal computers."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "cbf315b3-8209-4f52-a1bc-f93b94303f22",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:2:6",
+            "content": "Thread Overview",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 193.62024000000002,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 6,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 43.2,
+                    "y0": 489.7210109090909,
+                    "x1": 193.62024000000002,
+                    "y1": 506.57707999999997
+                }
+            }
+        },
+        {
+            "element_id": "e174ebd5-a914-4b84-9609-f2b11149d756",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:2:7",
+            "content": "❑ A thread is a basic unit of CPU utilization; it comprises a thread ID, a program counter (PC), a register set, and a stack. It shares with other threads belonging to the same process its code section, data section, and other operating-system resources, such as open files and signals.",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 22.368,
+                "y0": 382.536,
+                "x1": 932.024,
+                "y1": 442.65799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 7,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 22.368,
+                    "y0": 382.536,
+                    "x1": 932.024,
+                    "y1": 442.65799999999996
+                }
+            }
+        },
+        {
+            "element_id": "e2539684-a824-4012-be09-8c4840e13fd0",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:2:8",
+            "content": "Extracted image: picture_0004.png",
+            "content_type": "IMAGE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 195.57125854492188,
+                "y0": 23.03240966796875,
+                "x1": 804.6788330078125,
+                "y1": 348.30377197265625
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0004.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 8,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 195.57125854492188,
+                    "y0": 23.03240966796875,
+                    "x1": 804.6788330078125,
+                    "y1": 348.30377197265625
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0004.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0004.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0004.png",
+                    "width": 609,
+                    "height": 325,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 37613,
+                    "aspect_ratio": 1.8738,
+                    "edge_pixels": 14164,
+                    "detected_contours": 46,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "code\ndata\nfiles\ncode\ndata\nfiles\nregisters\nPC\nstack\nregisters\nregisters\nregisters\nstack\nstack\nstack\nPC\nPC\nPC\nthread\nthread\nsingle-threaded process\nmultithreaded process",
+                    "ocr_results": [
+                        {
+                            "text": "code",
+                            "confidence": 0.99998
+                        },
+                        {
+                            "text": "data",
+                            "confidence": 0.99999
+                        },
+                        {
+                            "text": "files",
+                            "confidence": 0.99748
+                        },
+                        {
+                            "text": "code",
+                            "confidence": 0.9999
+                        },
+                        {
+                            "text": "data",
+                            "confidence": 0.99998
+                        },
+                        {
+                            "text": "files",
+                            "confidence": 0.91587
+                        },
+                        {
+                            "text": "registers",
+                            "confidence": 0.99995
+                        },
+                        {
+                            "text": "PC",
+                            "confidence": 0.9994
+                        },
+                        {
+                            "text": "stack",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "registers",
+                            "confidence": 0.99995
+                        },
+                        {
+                            "text": "registers",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "registers",
+                            "confidence": 0.99988
+                        },
+                        {
+                            "text": "stack",
+                            "confidence": 0.99993
+                        },
+                        {
+                            "text": "stack",
+                            "confidence": 0.99991
+                        },
+                        {
+                            "text": "stack",
+                            "confidence": 0.99992
+                        },
+                        {
+                            "text": "PC",
+                            "confidence": 0.99907
+                        },
+                        {
+                            "text": "PC",
+                            "confidence": 0.99932
+                        },
+                        {
+                            "text": "PC",
+                            "confidence": 0.99922
+                        },
+                        {
+                            "text": "thread",
+                            "confidence": 0.99998
+                        },
+                        {
+                            "text": "thread",
+                            "confidence": 0.99999
+                        },
+                        {
+                            "text": "single-threaded process",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "multithreaded process",
+                            "confidence": 0.99996
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Here is a structured analysis of the image for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image presents a side-by-side architectural comparison between a single-threaded process and a multithreaded process in operating systems, illustrating how system resources like code, data, files, registers, stacks, and program counters (PC) are shared or duplicated.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Two primary containers/diagrams:** Representing processes (left and right).\n*   **Rectangular blocks:** Representing memory components and execution context (labeled \"code\", \"data\", \"files\", \"registers\", \"PC\", and \"stack\").\n*   **Blue wavy lines:** Stylized representations of threads of execution.\n*   **Arrows:** Pointing from the text label \"thread\" to the blue wavy lines.\n*   **Labels:** Text labels identifying process types and component blocks.\n\n### 3. Type of Visual Content\n*   **Educational illustration / Diagram:** A conceptual computer science diagram contrasting single-threaded vs. multithreaded process structures.\n\n### 4. Relationships and Connections\n*   **Left Diagram (Single-threaded process):** Shows shared resources at the top (\"code\", \"data\", \"files\"), a single set of per-thread execution context blocks in the middle (\"registers\", \"PC\", \"stack\"), and one blue wavy line labeled \"thread\" pointing to the execution space.\n*   **Right Diagram (Multithreaded process):** Shows shared resources at the top (\"code\", \"data\", \"files\") spanning across columns, but divides the execution context into three separate columns—each containing its own \"registers\", \"stack\", and \"PC\"—with three corresponding blue wavy lines (threads).\n\n### 5. Important Labels and Visible Text\n*   `code`, `data`, `files`\n*   `registers`, `PC`, `stack`\n*   `thread` (with pointing arrows)\n*   `single-threaded process` (bottom left caption)\n*   `multithreaded process` (bottom right caption)\n\n### 6. Relevant Educational Meaning\nThis diagram is a standard textbook illustration used in operating systems courses to explain concurrency. It visually demonstrates that while different threads within the same process share code, data, and files, each thread maintains its own independent execution state (registers, stack, and program counter). This distinction is fundamental to understanding concurrency, process overhead, and context switching."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "dbe0240c-6bfd-44da-8b89-2329c1874a7f",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:3:9",
+            "content": "❑ Most software applications that run on modern computers and mobile devices are multithreaded. An application typically is implemented as a separate process with several threads of control.",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 19.272,
+                "y0": 455.7976837158203,
+                "x1": 911.4390869140625,
+                "y1": 496.2134246826172
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 9,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 19.272,
+                    "y0": 455.7976837158203,
+                    "x1": 911.4390869140625,
+                    "y1": 496.2134246826172
+                }
+            }
+        },
+        {
+            "element_id": "9436d77b-b0e3-4b50-8272-504ab83a8e39",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:3:10",
+            "content": "❑ A web browser might have one thread display images or text while another thread retrieves data from the network.",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 19.272,
+                "y0": 424.9491424560547,
+                "x1": 866.1420000000002,
+                "y1": 443.8172302246094
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 10,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 19.272,
+                    "y0": 424.9491424560547,
+                    "x1": 866.1420000000002,
+                    "y1": 443.8172302246094
+                }
+            }
+        },
+        {
+            "element_id": "f4e6fe84-b406-4e1e-a1e3-ff3e453839e6",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:3:11",
+            "content": "Extracted image: picture_0005.png",
+            "content_type": "IMAGE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 112.884033203125,
+                "y0": 45.781280517578125,
+                "x1": 869.4615478515625,
+                "y1": 394.9961395263672
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0005.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 11,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 112.884033203125,
+                    "y0": 45.781280517578125,
+                    "x1": 869.4615478515625,
+                    "y1": 394.9961395263672
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0005.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0005.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0005.png",
+                    "width": 756,
+                    "height": 349,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 105537,
+                    "aspect_ratio": 2.1662,
+                    "edge_pixels": 17583,
+                    "detected_contours": 213,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "Kernel\nKeyboard\nDisk",
+                    "ocr_results": [
+                        {
+                            "text": "Kernel",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "Keyboard",
+                            "confidence": 0.99998
+                        },
+                        {
+                            "text": "Disk",
+                            "confidence": 0.99994
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the provided image, here is the structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nA simple black-and-white line diagram illustrating a computer system architecture or interaction model, featuring a central \"Kernel\" component connected to a \"Keyboard\" (input) and a \"Disk\" (storage), with text blocks positioned above.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Keyboard:** Represented on the lower-left with the label \"Keyboard\".\n*   **Kernel:** Represented by a central box labeled \"Kernel\" containing a circle with wavy lines inside.\n*   **Disk:** Represented on the lower-right by a cylindrical icon labeled \"Disk\".\n*   **Text Blocks:** Six columns of unreadable/stylized text positioned above the kernel, bracketed together by a curly brace pointing downward toward the kernel.\n*   **Connecting Lines:** Straight lines connecting the keyboard and the disk to the central kernel.\n\n### 3. Visual Element Classification\n*   It is an **educational illustration / flowchart-style system diagram**.\n\n### 4. Relationships and Connections\n*   A straight line connects the **Keyboard** on the left to the central **Kernel**.\n*   A straight line connects the **Disk** on the right to the central **Kernel**.\n*   A curly bracket encompasses a set of **Text** blocks, with a pointer extending directly down into the central **Kernel** circle, suggesting a relationship between text/data processing and the kernel.\n\n### 5. Important Labels and Visible Text\n*   \"Kernel\" (centered at the bottom of the central box)\n*   \"Keyboard\" (below the keyboard icon)\n*   \"Disk\" (below the disk icon)\n*   *Observation on text blocks:* The text at the top consists of multiple columns of dense script, but the individual characters are not reliably readable due to resolution. *(Assumption: It may represent source code, documents, or data input).*\n\n### 6. Relevant Educational Meaning\n*   The diagram is likely used in a computer science, operating systems, or software engineering educational context to demonstrate the interaction between hardware input/storage devices (Keyboard, Disk) and the core operating system layer (Kernel), or how textual data is processed within a system architecture."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "d159cb1d-7dcc-4a40-b8bb-67f04e3786e3",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:4:12",
+            "content": "❑ For example, a web server accepts client requests for web pages, images, sound, and so forth. A busy web server may have several (perhaps thousands of) clients concurrently accessing it. If the web server ran as a traditional single-threaded process, it would be able to service only one client at a time, and a client might have to wait a very long time for its request to be serviced.",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 26.574010848999023,
+                "y0": 429.45082092285156,
+                "x1": 934.0289916992188,
+                "y1": 512.9898338317871
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 12,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 26.574010848999023,
+                    "y0": 429.45082092285156,
+                    "x1": 934.0289916992188,
+                    "y1": 512.9898338317871
+                }
+            }
+        },
+        {
+            "element_id": "cc41b375-5c91-4ac6-894c-984801274016",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:4:13",
+            "content": "❑ One solution is to have the server run as a single process that accepts requests. When the server receives a request, it creates a separate process to service that request.",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 27.12,
+                "y0": 364.776,
+                "x1": 923.124,
+                "y1": 403.27799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 13,
+                "docling_label": "list_item",
+                "hierarchy_level": "3",
+                "bbox": {
+                    "x0": 27.12,
+                    "y0": 364.776,
+                    "x1": 923.124,
+                    "y1": 403.27799999999996
+                }
+            }
+        },
+        {
+            "element_id": "5504d8f5-dff6-473b-b980-2fcc293657f5",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:4:14",
+            "content": "❑ If the web-server process is multithreaded, the server will create a separate thread that listens for client requests. When a request is made, rather than creating another process, the server creates a new thread to service the request and resumes listening for additional requests",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 27.12,
+                "y0": 275.3301086425781,
+                "x1": 923.934814453125,
+                "y1": 337.02984619140625
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 14,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 27.12,
+                    "y0": 275.3301086425781,
+                    "x1": 923.934814453125,
+                    "y1": 337.02984619140625
+                }
+            }
+        },
+        {
+            "element_id": "a977a5ad-a253-45ad-8068-2488435a0d30",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:4:15",
+            "content": "Extracted image: picture_0006.png",
+            "content_type": "IMAGE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 246.71597290039062,
+                "y0": 29.00970458984375,
+                "x1": 789.91552734375,
+                "y1": 243.9339599609375
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0006.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 15,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 246.71597290039062,
+                    "y0": 29.00970458984375,
+                    "x1": 789.91552734375,
+                    "y1": 243.9339599609375
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0006.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0006.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0006.png",
+                    "width": 543,
+                    "height": 215,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 22155,
+                    "aspect_ratio": 2.5256,
+                    "edge_pixels": 5053,
+                    "detected_contours": 110,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "(2) create new\n(1) request\nthread to service\nthe request\nclient\nserver\nthread\n(3) resume listening\nfor additional\nclient requests",
+                    "ocr_results": [
+                        {
+                            "text": "(2) create new",
+                            "confidence": 0.99994
+                        },
+                        {
+                            "text": "(1) request",
+                            "confidence": 0.99112
+                        },
+                        {
+                            "text": "thread to service",
+                            "confidence": 0.99993
+                        },
+                        {
+                            "text": "the request",
+                            "confidence": 0.99994
+                        },
+                        {
+                            "text": "client",
+                            "confidence": 0.99997
+                        },
+                        {
+                            "text": "server",
+                            "confidence": 0.99978
+                        },
+                        {
+                            "text": "thread",
+                            "confidence": 0.99999
+                        },
+                        {
+                            "text": "(3) resume listening",
+                            "confidence": 0.99948
+                        },
+                        {
+                            "text": "for additional",
+                            "confidence": 0.99982
+                        },
+                        {
+                            "text": "client requests",
+                            "confidence": 0.99993
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is the structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image is a simple flowchart diagram illustrating a network or multi-threaded server workflow involving a client sending a request to a server, which then spawns a thread to handle it while resuming its listening state.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   Three rectangular nodes colored light blue with black text labels: \"client\", \"server\", and \"thread\".\n*   Horizontal directional arrows connecting the nodes.\n*   A curved loop arrow pointing from and back to the \"server\" node.\n*   Numbered text labels describing the sequence of actions.\n\n### 3. Type of Visual Element\n*   Flowchart / Process Diagram.\n\n### 4. Relationships and Connections\n*   An arrow points from **client** to **server**, labeled \"(1) request\".\n*   An arrow points from **server** to **thread**, labeled \"(2) create new thread to service the request\".\n*   A loop arrow originates from and returns to the **server**, accompanied by the label \"(3) resume listening for additional client requests\".\n\n### 5. Important Labels and Visible Text\n*   `client`\n*   `server`\n*   `thread`\n*   `(1) request`\n*   `(2) create new thread to service the request`\n*   `(3) resume listening for additional client requests`\n\n### 6. Relevant Educational Meaning\nThis diagram is typically used in computer science education (such as Operating Systems or Networking courses) to demonstrate concurrent server design. It visually explains how a traditional server handles incoming client requests by delegating the servicing task to a newly created thread, allowing the main server loop to immediately continue listening for subsequent client connections without blocking."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "6e469a1b-d341-4cf0-bf2b-9d9442b81974",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:5:16",
+            "content": "Multithreading Models",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 241.07496000000006,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 16,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 43.2,
+                    "y0": 489.7210109090909,
+                    "x1": 241.07496000000006,
+                    "y1": 506.57707999999997
+                }
+            }
+        },
+        {
+            "element_id": "b5875f17-cbb0-4509-a497-7ff69bf6b2df",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:5:17",
+            "content": "Many-to-One Model",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 423.9110109090909,
+                "x1": 198.38904000000002,
+                "y1": 440.76707999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 17,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 23.4,
+                    "y0": 423.9110109090909,
+                    "x1": 198.38904000000002,
+                    "y1": 440.76707999999996
+                }
+            }
+        },
+        {
+            "element_id": "ce323479-fdd8-4d54-b410-c9eba6349a4c",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:5:18",
+            "content": "❑ The many-to-one model maps many user-level threads to one kernel thread.",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 385.676,
+                "x1": 591.0800000000002,
+                "y1": 402.578
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 18,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 23.4,
+                    "y0": 385.676,
+                    "x1": 591.0800000000002,
+                    "y1": 402.578
+                }
+            }
+        },
+        {
+            "element_id": "3a218a68-f399-4e72-8d5c-38e1c7689fce",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:5:19",
+            "content": "❑ Because only one thread can access the kernel at a time, multiple threads are unable to run in parallel on multicore systems.",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 346.826,
+                "x1": 935.0880000000001,
+                "y1": 363.728
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 19,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 23.4,
+                    "y0": 346.826,
+                    "x1": 935.0880000000001,
+                    "y1": 363.728
+                }
+            }
+        },
+        {
+            "element_id": "18938248-fee8-4c7b-94b1-f52a7f718413",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:5:20",
+            "content": "Extracted image: picture_0007.png",
+            "content_type": "IMAGE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 321.7856750488281,
+                "y0": 69.00146484375,
+                "x1": 708.2041015625,
+                "y1": 280.62530517578125
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0007.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 20,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 321.7856750488281,
+                    "y0": 69.00146484375,
+                    "x1": 708.2041015625,
+                    "y1": 280.62530517578125
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0007.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0007.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0007.png",
+                    "width": 386,
+                    "height": 212,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 23394,
+                    "aspect_ratio": 1.8208,
+                    "edge_pixels": 5815,
+                    "detected_contours": 60,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "user threads\nuser\nspace\nkernel\nspace\nkernel threads",
+                    "ocr_results": [
+                        {
+                            "text": "user threads",
+                            "confidence": 0.99877
+                        },
+                        {
+                            "text": "user",
+                            "confidence": 0.9986
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99965
+                        },
+                        {
+                            "text": "kernel",
+                            "confidence": 0.99992
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99986
+                        },
+                        {
+                            "text": "kernel threads",
+                            "confidence": 0.99997
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is a structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image is a computer science architectural diagram illustrating the concept of a \"many-to-one\" thread mapping model, specifically showing multiple user threads mapped onto a single kernel thread across the boundary between user space and kernel space.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Divided Box:** A large rectangle split horizontally into two sections (top and bottom).\n*   **Wavy Lines (Blue):** Represent threads (four in the upper section, one in the lower section).\n*   **Connecting Lines:** Straight black lines that connect each of the upper user threads to a small central box/node located at the boundary line.\n*   **Small Box:** A small square marker situated on the horizontal dividing line where the user threads converge.\n\n### 3. Type of Visual Content\n*   Diagram / Educational Illustration (Operating Systems thread model diagram).\n\n### 4. Relationships and Connections\n*   Four **user threads** (in user space) connect downward and converge at a single point/marker on the boundary line.\n*   That central meeting point connects downward to a single **kernel thread** (in kernel space).\n*   This visually demonstrates a many-to-one relationship (many user threads multiplexed to one kernel thread).\n\n### 5. Important Labels and Visible Text\n*   `user threads` (top-center)\n*   `user space` (top-right)\n*   `kernel space` (bottom-right)\n*   `kernel threads` (bottom-center)\n\n### 6. Relevant Educational Meaning\nThis diagram is a standard textbook illustration used in operating systems courses (typically covering multithreading models like the Many-to-One model). It teaches how multiple user-level threads share a single scheduling entity in the kernel, highlighting concepts such as user-space thread management versus kernel visibility and potential blocking behavior."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "3a126965-5304-4d71-a71f-bccccf0ed9d3",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:21",
+            "content": "One-to-One Model",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 26.664,
+                "y0": 502.147072,
+                "x1": 187.19020799999998,
+                "y1": 519.023328
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 21,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 26.664,
+                    "y0": 502.147072,
+                    "x1": 187.19020799999998,
+                    "y1": 519.023328
+                }
+            }
+        },
+        {
+            "element_id": "58150b0a-194c-4cb7-b228-414bdf7fc0ba",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:22",
+            "content": "❑ The one-to-one model maps each user thread to a kernel thread.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 29.76,
+                "y0": 459.9344711303711,
+                "x1": 510.7460000000004,
+                "y1": 477.9043998718262
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 22,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 29.76,
+                    "y0": 459.9344711303711,
+                    "x1": 510.7460000000004,
+                    "y1": 477.9043998718262
+                }
+            }
+        },
+        {
+            "element_id": "42931995-59f7-4796-a1e5-e2b9891e98c3",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:23",
+            "content": "❑ It provides more concurrency than the many-to-one model by allowing another thread to run when a thread makes a blocking system call.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 396.9441833496094,
+                "x1": 929.6471557617188,
+                "y1": 437.1055603027344
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 23,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 30.48,
+                    "y0": 396.9441833496094,
+                    "x1": 929.6471557617188,
+                    "y1": 437.1055603027344
+                }
+            }
+        },
+        {
+            "element_id": "f8c37164-4f6b-44ba-9b02-377d051fabcf",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:24",
+            "content": "❑ It also allows multiple threads to run in parallel on multiprocessors.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 354.5150146484375,
+                "x1": 539.65,
+                "y1": 372.95762634277344
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 24,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 30.48,
+                    "y0": 354.5150146484375,
+                    "x1": 539.65,
+                    "y1": 372.95762634277344
+                }
+            }
+        },
+        {
+            "element_id": "26e99578-9573-4316-b634-30b98f17b6f5",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:25",
+            "content": "❑ The only drawback to this model is that creating a user thread requires creating the corresponding kernel thread, and a large number of kernel threads may burden the performance of a system.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 283.07794189453125,
+                "x1": 939.9627685546875,
+                "y1": 323.12664794921875
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 25,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 30.48,
+                    "y0": 283.07794189453125,
+                    "x1": 939.9627685546875,
+                    "y1": 323.12664794921875
+                }
+            }
+        },
+        {
+            "element_id": "7158ed99-0c32-4ea8-af6e-ba9cd4a590af",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:6:26",
+            "content": "Extracted image: picture_0008.png",
+            "content_type": "IMAGE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 313.5299987792969,
+                "y0": 40.2523193359375,
+                "x1": 693.1041870117188,
+                "y1": 261.2334289550781
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0008.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 26,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 313.5299987792969,
+                    "y0": 40.2523193359375,
+                    "x1": 693.1041870117188,
+                    "y1": 261.2334289550781
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0008.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0008.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0008.png",
+                    "width": 379,
+                    "height": 221,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 21032,
+                    "aspect_ratio": 1.7149,
+                    "edge_pixels": 5848,
+                    "detected_contours": 21,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "user threads\nuser\nspace\nkernel\nspace\nkernel threads",
+                    "ocr_results": [
+                        {
+                            "text": "user threads",
+                            "confidence": 0.99989
+                        },
+                        {
+                            "text": "user",
+                            "confidence": 0.99861
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99971
+                        },
+                        {
+                            "text": "kernel",
+                            "confidence": 0.99992
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99957
+                        },
+                        {
+                            "text": "kernel threads",
+                            "confidence": 0.99961
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Here is a structured analysis of the image for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nA conceptual diagram illustrating a one-to-one threading model (likely representing a one-to-one multithreading model in operating systems), showing the relationship between user-space threads and kernel-space threads.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Bounding Box / Container:** A large rectangular frame divided horizontally into two halves.\n*   **Top Region:** Represents \"user space\" containing user threads.\n*   **Bottom Region:** Represents \"kernel space\" containing kernel threads.\n*   **Thread Representations:** Wavy blue vertical lines symbolizing threads.\n*   **Connecting Lines:** Short vertical black lines linking each user thread to its corresponding kernel thread across the boundary.\n\n### 3. Type of Visual Element\n*   Educational illustration / architectural diagram.\n\n### 4. Relationships and Connections\n*   There is a horizontal boundary dividing user space (top) and kernel space (bottom).\n*   Each user thread (wavy blue line in user space) connects via a vertical black line directly to a corresponding kernel thread (wavy blue line in kernel space) in a 1:1 mapping.\n\n### 5. Important Labels and Visible Text\n*   \"user threads\" (top center)\n*   \"user space\" (top right)\n*   \"kernel space\" (bottom right)\n*   \"kernel threads\" (bottom center)\n\n### 6. Relevant Educational Meaning\n*   **Observation:** The diagram visually models the 1:1 multithreading model where every user-level thread is mapped to a dedicated kernel-level thread.\n*   **Assumption/Context:** Typically used in operating systems textbooks (such as Silberschatz, Galvin, and Gagne's *Operating System Concepts*) to explain thread management models and contrast them with many-to-one or many-to-many models."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "3c6739e3-ae99-4fa2-96b2-af6eebb665c8",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:7:27",
+            "content": "Many-to-Many Model",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 22.872,
+                "y0": 496.28707199999997,
+                "x1": 212.42848,
+                "y1": 513.163328
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 27,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 22.872,
+                    "y0": 496.28707199999997,
+                    "x1": 212.42848,
+                    "y1": 513.163328
+                }
+            }
+        },
+        {
+            "element_id": "c19576a3-25fd-4b29-bbfe-96ea5832f160",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:7:28",
+            "content": "❑ The many-to-many model multiplexes many user-level threads to a smaller or equal number of kernel threads.",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 27.024,
+                "y0": 450.141968,
+                "x1": 843.2237839999998,
+                "y1": 467.066504
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 28,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 27.024,
+                    "y0": 450.141968,
+                    "x1": 843.2237839999998,
+                    "y1": 467.066504
+                }
+            }
+        },
+        {
+            "element_id": "99c38cc1-81da-4a7f-aec9-3168528b5dca",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:7:29",
+            "content": "❑ One variation on the many-to-many model still multiplexes many user level threads to a smaller or equal number of kernel threads but also allows a user-level thread to be bound to a kernel thread. This variation is sometimes referred to as the two-level model.",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 33.216,
+                "y0": 136.846,
+                "x1": 593.492,
+                "y1": 218.57799999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 29,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 33.216,
+                    "y0": 136.846,
+                    "x1": 593.492,
+                    "y1": 218.57799999999997
+                }
+            }
+        },
+        {
+            "element_id": "95ce4d45-b6ec-486a-9661-31ec26261e01",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:7:30",
+            "content": "Extracted image: picture_0009.png",
+            "content_type": "IMAGE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 319.5441589355469,
+                "y0": 251.42144775390625,
+                "x1": 655.7708740234375,
+                "y1": 430.01830291748047
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0009.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 30,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 319.5441589355469,
+                    "y0": 251.42144775390625,
+                    "x1": 655.7708740234375,
+                    "y1": 430.01830291748047
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0009.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0009.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0009.png",
+                    "width": 336,
+                    "height": 179,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 18246,
+                    "aspect_ratio": 1.8771,
+                    "edge_pixels": 4861,
+                    "detected_contours": 26,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "user threads\nuser\nspace\nkernel\nspace\nkernel threads",
+                    "ocr_results": [
+                        {
+                            "text": "user threads",
+                            "confidence": 0.97244
+                        },
+                        {
+                            "text": "user",
+                            "confidence": 0.99916
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99881
+                        },
+                        {
+                            "text": "kernel",
+                            "confidence": 0.99989
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99965
+                        },
+                        {
+                            "text": "kernel threads",
+                            "confidence": 0.99924
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is the structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image is a computer science architecture diagram illustrating the many-to-many threading model, showing the relationship and mapping between user-space threads and kernel-space threads.\n\n### 2. Main Objects, Entities, and Visual Elements\n* **Horizontal Dividing Line:** Separates the diagram into an upper \"user space\" and a lower \"kernel space\".\n* **Blue Wavy Lines (Threads):** Four blue wavy symbols in the upper section representing user threads, and three blue wavy symbols in the lower section representing kernel threads.\n* **Central Node:** A small square located on the dividing line acting as a scheduler or multiplexing point.\n* **Connecting Lines:** Straight black lines connecting each user thread and kernel thread to the central node.\n\n### 3. Type of Visual\n* Educational diagram (operating systems thread model).\n\n### 4. Relationships and Connections\n* **Many-to-Many Mapping:** Multiple user threads (4) and multiple kernel threads (3) are all connected through a central scheduling/multiplexing mechanism on the boundary line between user space and kernel space. \n* **Spatial Separation:** User-level entities are grouped in the top half (\"user space\"), while kernel-level entities are grouped in the bottom half (\"kernel space\").\n\n### 5. Important Labels and Visible Text\n* `\"user threads\"` (top)\n* `\"user space\"` (right top)\n* `\"kernel threads\"` (bottom)\n* `\"kernel space\"` (right bottom)\n\n### 6. Relevant Educational Meaning\n* **Observation:** The diagram demonstrates how a multi-threading model handles concurrency by allowing multiple user threads to be mapped to or multiplexed across a pool of kernel threads.\n* **Assumption (Educational Context):** This specifically represents the **Many-to-Many multithreading model** (as described in standard operating systems textbooks like Silberschatz, Galvin, and Gagne), where any number of user threads multiplexes onto an equal or smaller number of kernel threads."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "24bf50eb-8e48-4174-b050-174fac09ef38",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:7:31",
+            "content": "Extracted image: picture_0010.png",
+            "content_type": "IMAGE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 618.9779663085938,
+                "y0": 63.372894287109375,
+                "x1": 903.5676879882812,
+                "y1": 240.34356689453125
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0010.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 31,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 618.9779663085938,
+                    "y0": 63.372894287109375,
+                    "x1": 903.5676879882812,
+                    "y1": 240.34356689453125
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0010.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0010.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0010.png",
+                    "width": 285,
+                    "height": 177,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 19793,
+                    "aspect_ratio": 1.6102,
+                    "edge_pixels": 4816,
+                    "detected_contours": 59,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "user threads\nuser\nspace\nkernel\nspace\nkernel threads",
+                    "ocr_results": [
+                        {
+                            "text": "user threads",
+                            "confidence": 0.99034
+                        },
+                        {
+                            "text": "user",
+                            "confidence": 0.99849
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99989
+                        },
+                        {
+                            "text": "kernel",
+                            "confidence": 0.99994
+                        },
+                        {
+                            "text": "space",
+                            "confidence": 0.99987
+                        },
+                        {
+                            "text": "kernel threads",
+                            "confidence": 0.99804
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the provided image, here is a structured analysis for an educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image is a conceptual computer science diagram illustrating a many-to-one thread mapping model, separating user space from kernel space.\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Divided Box:** A large rectangle split horizontally into two sections (\"user space\" on top, \"kernel space\" on the bottom).\n*   **Wavy Lines (Blue):** Represent threads (labeled as \"user threads\" at the top and \"kernel threads\" at the bottom).\n*   **Central Small Box/Junction:** A small square located on the dividing line where multiple lines converge.\n*   **Connecting Lines:** Straight lines connecting individual user threads and kernel threads to the central junction (with one exception on the right side).\n\n### 3. Type of Visual Element\n*   Educational diagram / architectural model.\n\n### 4. Relationships and Connections\n*   Multiple user threads in the upper region connect downward to a single point/entity on the boundary between user space and kernel space.\n*   Multiple kernel threads in the lower region connect upward to the same central point.\n*   This visually represents a **many-to-one mapping** relationship (many user-level threads mapped to a single kernel thread or scheduler entity).\n\n### 5. Important Labels or Visible Text\n*   \"user threads\"\n*   \"user space\"\n*   \"kernel threads\"\n*   \"kernel space\"\n\n### 6. Relevant Educational Meaning\n*   **Observation:** The diagram contrasts user-space execution entities with kernel-space execution entities. \n*   **Assumption/Context:** In operating systems education (such as standard textbook diagrams from *Operating System Concepts* by Silberschatz, Galvin, and Gagne), this specifically illustrates the **Many-to-One thread model**, where many user-level threads are managed by a library and mapped to a single kernel thread, meaning the entire process blocks if one thread makes a blocking system call."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "54541c13-5835-442b-9041-a187cd9a30bd",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:8:32",
+            "content": "Multicore Programming",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 251.91660000000007,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 32,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 43.2,
+                    "y0": 489.7210109090909,
+                    "x1": 251.91660000000007,
+                    "y1": 506.57707999999997
+                }
+            }
+        },
+        {
+            "element_id": "72b57a6a-0033-4899-b791-89db354fe93f",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:8:33",
+            "content": "❑ On a system with a single computing core, concurrency merely means that the execution of the threads will be interleaved over time, because the processing core is capable of executing only one thread at a time.",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 393.9812774658203,
+                "x1": 923.0040893554688,
+                "y1": 434.0384292602539
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 33,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 28.56,
+                    "y0": 393.9812774658203,
+                    "x1": 923.0040893554688,
+                    "y1": 434.0384292602539
+                }
+            }
+        },
+        {
+            "element_id": "40f00d84-1171-4209-8096-9fe33bec0bba",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:8:34",
+            "content": "❑ On a system with multiple cores, however, concurrency means that some threads can run in parallel, because the system can assign a separate thread to each core",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 319.6843566894531,
+                "x1": 932.2579956054688,
+                "y1": 360.01771545410156
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 34,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 28.56,
+                    "y0": 319.6843566894531,
+                    "x1": 932.2579956054688,
+                    "y1": 360.01771545410156
+                }
+            }
+        },
+        {
+            "element_id": "f7dcd4a9-3c1e-464a-b3ce-34e75a9d3558",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:8:35",
+            "content": "❑ A concurrent system supports more than one task by allowing all the tasks to make progress. In contrast, a parallel system can perform more than one task simultaneously.",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 250.57958984375,
+                "x1": 922.72,
+                "y1": 290.7628479003906
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 35,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 28.56,
+                    "y0": 250.57958984375,
+                    "x1": 922.72,
+                    "y1": 290.7628479003906
+                }
+            }
+        },
+        {
+            "element_id": "919888e7-56a0-49b6-b00b-4d8db6bd24a2",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:8:36",
+            "content": "Extracted image: picture_0011.png",
+            "content_type": "IMAGE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 263.9951171875,
+                "y0": 26.03271484375,
+                "x1": 742.1869506835938,
+                "y1": 219.42098999023438
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0011.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 36,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 263.9951171875,
+                    "y0": 26.03271484375,
+                    "x1": 742.1869506835938,
+                    "y1": 219.42098999023438
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0011.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0011.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0011.png",
+                    "width": 478,
+                    "height": 193,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 13134,
+                    "aspect_ratio": 2.4767,
+                    "edge_pixels": 7618,
+                    "detected_contours": 27,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "single core\nT1\nT2\nT3\nT₄\nT1\nT_{2\nT3\nT4\nT1\ntime\ncore 1\nT1\nT{3\nT1\nT3\nT,\ncore 2\nT2\nTA\nT2\n人4\nT2\ntime",
+                    "ocr_results": [
+                        {
+                            "text": "single core",
+                            "confidence": 0.99983
+                        },
+                        {
+                            "text": "T1",
+                            "confidence": 0.75198
+                        },
+                        {
+                            "text": "T2",
+                            "confidence": 0.74302
+                        },
+                        {
+                            "text": "T3",
+                            "confidence": 0.80672
+                        },
+                        {
+                            "text": "T₄",
+                            "confidence": 0.61565
+                        },
+                        {
+                            "text": "T1",
+                            "confidence": 0.77169
+                        },
+                        {
+                            "text": "T_{2",
+                            "confidence": 0.62692
+                        },
+                        {
+                            "text": "T3",
+                            "confidence": 0.8721
+                        },
+                        {
+                            "text": "T4",
+                            "confidence": 0.59119
+                        },
+                        {
+                            "text": "T1",
+                            "confidence": 0.76682
+                        },
+                        {
+                            "text": "time",
+                            "confidence": 0.99994
+                        },
+                        {
+                            "text": "core 1",
+                            "confidence": 0.99512
+                        },
+                        {
+                            "text": "T1",
+                            "confidence": 0.75214
+                        },
+                        {
+                            "text": "T{3",
+                            "confidence": 0.64293
+                        },
+                        {
+                            "text": "T1",
+                            "confidence": 0.81422
+                        },
+                        {
+                            "text": "T3",
+                            "confidence": 0.93656
+                        },
+                        {
+                            "text": "T,",
+                            "confidence": 0.8096
+                        },
+                        {
+                            "text": "core 2",
+                            "confidence": 0.99914
+                        },
+                        {
+                            "text": "T2",
+                            "confidence": 0.80112
+                        },
+                        {
+                            "text": "TA",
+                            "confidence": 0.7595
+                        },
+                        {
+                            "text": "T2",
+                            "confidence": 0.79935
+                        },
+                        {
+                            "text": "人4",
+                            "confidence": 0.67127
+                        },
+                        {
+                            "text": "T2",
+                            "confidence": 0.83144
+                        },
+                        {
+                            "text": "time",
+                            "confidence": 0.99997
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Here is the structured analysis of the image for a multimodal educational document ingestion system:\n\n### 1. Concise Description of the Image\nThe image illustrates CPU scheduling concepts, comparing task execution sequences on a single-core processor versus a dual-core processor over time.\n\n### 2. Main Objects, Entities, and Visual Elements\n* **Processors / Rows:** Labeled timelines for \"single core\", \"core 1\", and \"core 2\".\n* **Time Blocks:** Sequentially ordered rectangular cells representing time slices or task allocations.\n* **Tasks:** Text labels inside the cells ($T_1, T_2, T_3, T_4$, and ellipsis $...$).\n* **Timeline Arrows:** Horizontal arrows pointing to the right labeled \"time\".\n* **Color Coding:** Alternating blue and grey shading for the time blocks in the single-core view, and distinct coloring/patterning across cores.\n\n### 3. Type of Visual Element\n* Diagram (Educational illustration / timing diagram for computer science/operating systems).\n\n### 4. Relationships and Connections\n* **Top diagram (Single Core):** Shows tasks $T_1, T_2, T_3, T_4$ executing sequentially in a repeating round-robin fashion on a single processor core along a single timeline.\n* **Bottom diagram (Multi-Core):** Shows tasks partitioned and executed concurrently across two cores (`core 1` executes $T_1, T_3$; `core 2` executes $T_2, T_4$) over parallel timelines.\n\n### 5. Important Labels and Visible Text\n* `single core`\n* `core 1`\n* `core 2`\n* `time` (with directional arrows)\n* `T1`, `T2`, `T3`, `T4`, `...`\n\n### 6. Relevant Educational Meaning\nThis diagram is typically used in Operating Systems textbooks to demonstrate the fundamental difference between uniprocessor scheduling (interleaving tasks sequentially on one core) and multiprocessor scheduling (distributing workloads across multiple cores to achieve parallelism and improve performance)."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "093e3b37-8b54-44fe-b3f5-05ff2cb5ea88",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:37",
+            "content": "Types of Parallelism",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 38.736,
+                "y0": 491.81101090909095,
+                "x1": 211.80144000000004,
+                "y1": 508.66708
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 37,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 38.736,
+                    "y0": 491.81101090909095,
+                    "x1": 211.80144000000004,
+                    "y1": 508.66708
+                }
+            }
+        },
+        {
+            "element_id": "2ab4054e-4a7d-426d-9aea-811a7ab19239",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:38",
+            "content": "❑ In general, there are two types of parallelism: data parallelism and task parallelism.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 440.236,
+                "x1": 653.7,
+                "y1": 457.138
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 38,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 31.848,
+                    "y0": 440.236,
+                    "x1": 653.7,
+                    "y1": 457.138
+                }
+            }
+        },
+        {
+            "element_id": "efd04528-2da7-4678-af3d-19d788bd8a55",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:39",
+            "content": "❑ Data parallelism focuses on distributing subsets of the same data across multiple computing cores and performing the same operation on each core.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 380.236,
+                "x1": 900.1920000000001,
+                "y1": 418.738
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 39,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 31.848,
+                    "y0": 380.236,
+                    "x1": 900.1920000000001,
+                    "y1": 418.738
+                }
+            }
+        },
+        {
+            "element_id": "abc20d29-bc23-4b94-9273-7cf8359d5dd0",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:40",
+            "content": "❑ Consider, for example, summing the contents of an array of size N. On a single-core system, one thread would simply sum the elements [0] . . . [N - 1].",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 322.056,
+                "x1": 920.528,
+                "y1": 360.558
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 40,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 31.848,
+                    "y0": 322.056,
+                    "x1": 920.528,
+                    "y1": 360.558
+                }
+            }
+        },
+        {
+            "element_id": "715ab9f2-7ab9-4d0c-a5eb-07175cb80073",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:41",
+            "content": "❑ On a dual-core system, however, thread A, running on core 0, could sum the elements [0] . . . [N ∕ 2 - 1] while thread B, running on core 1, could sum the elements [N ∕ 2] . . . [N - 1]. The two threads would be running in parallel on separate computing cores.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 234.14196800000002,
+                "x1": 917.3,
+                "y1": 294.248
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 41,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 31.848,
+                    "y0": 234.14196800000002,
+                    "x1": 917.3,
+                    "y1": 294.248
+                }
+            }
+        },
+        {
+            "element_id": "ca47767f-0d63-4a11-9a24-20ebfbf8482e",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:9:42",
+            "content": "Extracted image: picture_0012.png",
+            "content_type": "IMAGE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 263.32861328125,
+                "y0": 70.44357299804688,
+                "x1": 730.9874267578125,
+                "y1": 204.68731689453125
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0012.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 42,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 263.32861328125,
+                    "y0": 70.44357299804688,
+                    "x1": 730.9874267578125,
+                    "y1": 204.68731689453125
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0012.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0012.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0012.png",
+                    "width": 468,
+                    "height": 135,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 9570,
+                    "aspect_ratio": 3.4667,
+                    "edge_pixels": 4831,
+                    "detected_contours": 30,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "data\ndata\nparallelism\ncore 0\ncore 1\ncore 2\ncore 3",
+                    "ocr_results": [
+                        {
+                            "text": "data",
+                            "confidence": 0.99972
+                        },
+                        {
+                            "text": "data",
+                            "confidence": 0.99993
+                        },
+                        {
+                            "text": "parallelism",
+                            "confidence": 0.99995
+                        },
+                        {
+                            "text": "core 0",
+                            "confidence": 0.98561
+                        },
+                        {
+                            "text": "core 1",
+                            "confidence": 0.99215
+                        },
+                        {
+                            "text": "core 2",
+                            "confidence": 0.94701
+                        },
+                        {
+                            "text": "core 3",
+                            "confidence": 0.92761
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the image provided, here is a structured analysis for a multimodal educational document ingestion system:\n\n1. **Concise Description of the Image:**\n   * A conceptual diagram illustrating the principle of data parallelism, showing a single dataset divided into four sections, each processed simultaneously by a different processor core.\n\n2. **Main Objects, Entities, and Visual Elements:**\n   * **Top element:** A large, contiguous horizontal bar divided into four grey, rectangular segments representing partitioned \"data\".\n   * **Bottom elements:** Four separate light blue rectangular boxes representing processing units labeled \"core 0\", \"core 1\", \"core 2\", and \"core 3\".\n   * **Connectors:** Four vertical downward-pointing arrows originating from each data segment and pointing directly to each corresponding core.\n\n3. **Type of Visual Element:**\n   * Educational diagram/schematic.\n\n4. **Relationships and Connections:**\n   * Each of the four distinct sections of the \"data\" block maps one-to-one to a unique processing core via a directed arrow, indicating that separate pieces of data are being distributed across multiple cores for concurrent processing.\n\n5. **Important Labels or Visible Text:**\n   * \"data\" (positioned above the segmented bar)\n   * \"data parallelism\" (positioned to the left of the core diagram)\n   * \"core 0\", \"core 1\", \"core 2\", \"core 3\" (each inside one of the four blue core boxes)\n\n6. **Relevant Educational Meaning:**\n   * The image visually defines **data parallelism**, a parallel computing approach where a single task's data is split up and distributed across multiple computing cores so that operations can be performed on different subsets of the data simultaneously, improving execution speed."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "27655b10-9dde-45f3-ace4-cb213dd2af2d",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:10:43",
+            "content": "❑ Task parallelism involves distributing not data but tasks (threads) across multiple computing cores. Each thread is performing a unique operation. Different Threads may be operating on the same data, or they may be operating on different data.",
+            "content_type": "PROSE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 21.84,
+                "y0": 451.106,
+                "x1": 926.715576171875,
+                "y1": 511.7510013580322
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 43,
+                "docling_label": "checkbox_unselected",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 21.84,
+                    "y0": 451.106,
+                    "x1": 926.715576171875,
+                    "y1": 511.7510013580322
+                }
+            }
+        },
+        {
+            "element_id": "2bb66626-ca7b-4f22-aff8-466814a433ed",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:10:44",
+            "content": "❑ Fundamentally, data parallelism involves the distribution of data across multiple cores, and task parallelism involves the distribution of tasks across multiple cores.",
+            "content_type": "PROSE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 24.504,
+                "y0": 385.656,
+                "x1": 932.216,
+                "y1": 424.15799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 44,
+                "docling_label": "list_item",
+                "hierarchy_level": "2",
+                "bbox": {
+                    "x0": 24.504,
+                    "y0": 385.656,
+                    "x1": 932.216,
+                    "y1": 424.15799999999996
+                }
+            }
+        },
+        {
+            "element_id": "f15686ae-cba1-4a09-9429-26a4cf3f367f",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:10:45",
+            "content": "Extracted image: picture_0013.png",
+            "content_type": "IMAGE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 244.58555603027344,
+                "y0": 169.61724853515625,
+                "x1": 798.0585327148438,
+                "y1": 355.9322509765625
+            },
+            "asset_path": "C:/Users/COMPU MART/CogitoLearn/data/processed/extracted_images/lecture_4_OS_cf3e00a59edd/picture_0013.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 45,
+                "docling_label": "picture",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 244.58555603027344,
+                    "y0": 169.61724853515625,
+                    "x1": 798.0585327148438,
+                    "y1": 355.9322509765625
+                },
+                "asset_format": ".png",
+                "asset_name": "picture_0013.png",
+                "vision": {
+                    "processor": "OpenCV",
+                    "image_name": "picture_0013.png",
+                    "image_path": "C:\\Users\\COMPU MART\\CogitoLearn\\data\\processed\\extracted_images\\lecture_4_OS_cf3e00a59edd\\picture_0013.png",
+                    "width": 553,
+                    "height": 186,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 14771,
+                    "aspect_ratio": 2.9731,
+                    "edge_pixels": 5317,
+                    "detected_contours": 25,
+                    "processing_status": "SUCCESS",
+                    "ocr_text": "data\ntask\nparallelism\ncore 0\ncore 1\ncore 2\ncore 3",
+                    "ocr_results": [
+                        {
+                            "text": "data",
+                            "confidence": 0.99995
+                        },
+                        {
+                            "text": "task",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "parallelism",
+                            "confidence": 0.99996
+                        },
+                        {
+                            "text": "core 0",
+                            "confidence": 0.99038
+                        },
+                        {
+                            "text": "core 1",
+                            "confidence": 0.99766
+                        },
+                        {
+                            "text": "core 2",
+                            "confidence": 0.99626
+                        },
+                        {
+                            "text": "core 3",
+                            "confidence": 0.95669
+                        }
+                    ],
+                    "ocr_status": "SUCCESS",
+                    "ocr_engine": "RapidOCR",
+                    "gemini_vision": {
+                        "status": "SUCCESS",
+                        "model": "gemini-3.5-flash-lite",
+                        "description": "Based on the provided image, here is a structured analysis for a multimodal educational document ingestion system:\n\n### 1. Concise Description\nA schematic diagram illustrating the concept of **task parallelism**, showing a central \"data\" source distributing or directing work across multiple independent processing units (\"cores\").\n\n### 2. Main Objects, Entities, and Visual Elements\n*   **Top rectangle:** A wide, grey horizontal bar labeled \"data\".\n*   **Bottom rectangles:** Four smaller, light-blue rectangular boxes labeled \"core 0\", \"core 1\", \"core 2\", and \"core 3\", arranged horizontally in a row.\n*   **Connectors:** Four downward-pointing arrows originating from the bottom of the \"data\" bar, each pointing toward one of the four core boxes.\n*   **Side label:** Text reading \"task parallelism\" positioned to the left of the diagram.\n\n### 3. Type of Visual Element\n*   **Diagram / Educational Illustration:** It is a conceptual schematic diagram used in computer science/parallel computing education.\n\n### 4. Relationships and Connections\n*   The grey \"data\" block sits at the top as the source/distributor.\n*   Four directional arrows link the central data block to each of the four separate computing cores (`core 0` through `core 3`), indicating how tasks or data flows from the source out to the parallel processing units.\n\n### 5. Important Labels and Visible Text\n*   \"data\" (above the top bar)\n*   \"task parallelism\" (on the left side)\n*   \"core 0\" (inside the first blue box)\n*   \"core 1\" (inside the second blue box)\n*   \"core 2\" (inside the third blue box)\n*   \"core 3\" (inside the fourth blue box)\n\n### 6. Relevant Educational Meaning\n*   **Observation:** The diagram visually defines \"task parallelism\" as a computing model where different tasks (or instructions) are distributed across multiple processing cores simultaneously.\n*   **Assumption:** In an educational context (such as parallel computing, computer architecture, or operating systems), this illustrates MIMD (Multiple Instruction, Multiple Data) or task-based concurrency where independent tasks operate concurrently."
+                    }
+                }
+            }
+        },
+        {
+            "element_id": "5926a26c-2238-470d-a8db-b50331abfd90",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:46",
+            "content": "Benefits of threads",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 202.81859999999998,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 46,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 43.2,
+                    "y0": 489.7210109090909,
+                    "x1": 202.81859999999998,
+                    "y1": 506.57707999999997
+                }
+            }
+        },
+        {
+            "element_id": "cbb7aa77-c00c-4221-9c58-f82fe5905fd8",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:47",
+            "content": "Responsiveness.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 426.7910109090909,
+                "x1": 149.37,
+                "y1": 443.64707999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 47,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 26.496,
+                    "y0": 426.7910109090909,
+                    "x1": 149.37,
+                    "y1": 443.64707999999996
+                }
+            }
+        },
+        {
+            "element_id": "d23815ba-0a53-4285-929a-1eeaf9141f11",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:48",
+            "content": "Multithreading an interactive application may allow a program to continue running even if part of it is blocked or is performing a lengthy operation, thereby increasing responsiveness to the user.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 375.866,
+                "x1": 926.4419999999999,
+                "y1": 412.964
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 48,
+                "docling_label": "text",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 25.464,
+                    "y0": 375.866,
+                    "x1": 926.4419999999999,
+                    "y1": 412.964
+                }
+            }
+        },
+        {
+            "element_id": "d33db2ad-4db5-4f4f-80e9-24d93e5a38ef",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:49",
+            "content": "Resource sharing",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 334.50581818181814,
+                "x1": 158.57399999999998,
+                "y1": 349.64599999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 49,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 25.464,
+                    "y0": 334.50581818181814,
+                    "x1": 158.57399999999998,
+                    "y1": 349.64599999999996
+                }
+            }
+        },
+        {
+            "element_id": "5d8d66d1-d6e5-40b5-a16c-10b73f80c443",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:50",
+            "content": "Threads share the memory and the resources of the process to which they belong by default. The benefit of sharing code and data is that it allows an application to have several different threads of activity within the same address space.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 277.121968,
+                "x1": 922.632,
+                "y1": 314.224
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 50,
+                "docling_label": "text",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 25.464,
+                    "y0": 277.121968,
+                    "x1": 922.632,
+                    "y1": 314.224
+                }
+            }
+        },
+        {
+            "element_id": "7593471c-e4b8-40be-85e5-6763081deb3c",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:51",
+            "content": "Economy",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 234.8158181818182,
+                "x1": 98.496,
+                "y1": 249.95600000000002
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 51,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 26.496,
+                    "y0": 234.8158181818182,
+                    "x1": 98.496,
+                    "y1": 249.95600000000002
+                }
+            }
+        },
+        {
+            "element_id": "609bc5bd-04b5-4d73-a4ce-4c5232b38c76",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:52",
+            "content": "Thread creation consumes less time and memory than process creation. Additionally, context switching is typically faster between threads than between processes.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 184.55600000000004,
+                "x1": 922.626,
+                "y1": 221.654
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 52,
+                "docling_label": "text",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 25.464,
+                    "y0": 184.55600000000004,
+                    "x1": 922.626,
+                    "y1": 221.654
+                }
+            }
+        },
+        {
+            "element_id": "e07bfa78-e446-47c3-a96f-6cebad5bb890",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:53",
+            "content": "Scalability",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 137.54581818181816,
+                "x1": 107.55000000000001,
+                "y1": 152.68600000000004
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 53,
+                "docling_label": "section_header",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 26.496,
+                    "y0": 137.54581818181816,
+                    "x1": 107.55000000000001,
+                    "y1": 152.68600000000004
+                }
+            }
+        },
+        {
+            "element_id": "78b582ba-cfb8-4ecb-aa56-d6f6daddce3e",
+            "provenance_id": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9:11:54",
+            "content": "Where threads may be running in parallel on different processing cores. A single-threaded process can run on only one processor, regardless how many are available.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 82.92000000000002,
+                "x1": 932.182,
+                "y1": 120.01400000000001
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "source_engine": "Docling",
+                "item_index": 54,
+                "docling_label": "text",
+                "hierarchy_level": "1",
+                "bbox": {
+                    "x0": 26.496,
+                    "y0": 82.92000000000002,
+                    "x1": 932.182,
+                    "y1": 120.01400000000001
+                }
+            }
+        }
+    ],
+    "metadata": {
+        "parser": "Docling",
+        "source_format": ".pdf",
+        "fingerprint_algorithm": "SHA-256",
+        "total_elements": 55,
+        "total_images": 13,
+        "total_tables": 0,
+        "total_equations": 0,
+        "fingerprinting": {
+            "algorithm": "SHA-256",
+            "status": "SUCCESS"
+        },
+        "vision_processing_status": "SUCCESS"
+    }
+}

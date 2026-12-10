@@ -1,0 +1,511 @@
+﻿import importlib
+import json
+import logging
+import os
+import re
+import sys
+import tempfile
+import time
+import types
+import uuid
+from pathlib import Path
+from typing import Any, BinaryIO, Dict, List, Optional, Union
+
+import numpy as np
+import requests
+
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
+try:
+    import google.generativeai as genai
+except ImportError:
+    genai = None
+
+logger = logging.getLogger(__name__)
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
+if ROOT_DIR not in sys.path:
+    sys.path.append(ROOT_DIR)
+
+if load_dotenv is not None:
+    for env_candidate in (
+        os.path.join(ROOT_DIR, ".env"),
+        os.path.join(ROOT_DIR, "configs", ".env"),
+    ):
+        if os.path.exists(env_candidate):
+            load_dotenv(env_candidate, override=False)
+
+
+def _install_gemini_hf_interceptor() -> None:
+    # Replaces SentenceTransformer / CrossEncoder with lightweight versions so
+    # the other services don't download large HuggingFace models locally.
+
+    class GeminiSentenceTransformer:
+        def __init__(self, model_name_or_path: str = "", *args: Any, **kwargs: Any) -> None:
+            self.model_name = model_name_or_path
+            self.embed_model = os.getenv("GEMINI_EMBED_MODEL", "models/gemini-embedding-001")
+            # must match the vector size the Qdrant collection was created with
+            self._dim = int(os.getenv("EMBED_DIM", "1024"))
+
+        def get_sentence_embedding_dimension(self) -> int:
+            return self._dim
+
+        def _fit_dim(self, arr: np.ndarray) -> np.ndarray:
+            # pad with zeros or truncate so every vector has exactly self._dim values
+            width = arr.shape[1]
+            if width < self._dim:
+                return np.pad(arr, ((0, 0), (0, self._dim - width)))
+            if width > self._dim:
+                return arr[:, : self._dim]
+            return arr
+
+        def encode(
+            self,
+            sentences: Union[str, List[str]],
+            batch_size: int = 32,
+            show_progress_bar: bool = False,
+            convert_to_numpy: bool = True,
+            normalize_embeddings: bool = True,
+            **kwargs: Any,
+        ) -> Any:
+            single_input = isinstance(sentences, str)
+            texts = [sentences] if single_input else list(sentences)
+            if not texts:
+                return np.zeros((0, self._dim), dtype=np.float32)
+
+            api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+            if not api_key or genai is None:
+                raise RuntimeError("GEMINI_API_KEY is not set, cannot compute embeddings.")
+            genai.configure(api_key=api_key)
+
+            extra: Dict[str, Any] = {}
+            if "gemini-embedding" in self.embed_model:
+                extra["output_dimensionality"] = self._dim
+
+            vectors: List[List[float]] = []
+            for i in range(0, len(texts), batch_size):
+                batch = [t if t.strip() else " " for t in texts[i : i + batch_size]]
+                res = genai.embed_content(model=self.embed_model, content=batch, **extra)
+                emb = res.get("embedding", [])
+                if emb and isinstance(emb[0], (int, float)):
+                    vectors.append(emb)
+                else:
+                    vectors.extend(emb)
+
+            arr = self._fit_dim(np.asarray(vectors, dtype=np.float32))
+            if normalize_embeddings and arr.size > 0:
+                norms = np.linalg.norm(arr, axis=1, keepdims=True)
+                norms[norms == 0] = 1.0
+                arr = arr / norms
+
+            if single_input:
+                return arr[0] if convert_to_numpy else arr[0].tolist()
+            return arr if convert_to_numpy else arr.tolist()
+
+    class FastAPICrossEncoder:
+        def __init__(self, model_name: str = "", *args: Any, **kwargs: Any) -> None:
+            self.model_name = model_name
+
+        def predict(self, sentences: List[Any], *args: Any, **kwargs: Any) -> np.ndarray:
+            # simple word-overlap score instead of a real cross-encoder
+            scores: List[float] = []
+            for pair in sentences:
+                if isinstance(pair, (list, tuple)) and len(pair) >= 2:
+                    q_tokens = set(re.findall(r"\w+", str(pair[0]).lower()))
+                    d_tokens = set(re.findall(r"\w+", str(pair[1]).lower()))
+                    if not q_tokens or not d_tokens:
+                        scores.append(0.0)
+                    else:
+                        overlap = len(q_tokens & d_tokens) / len(q_tokens)
+                        scores.append(float(overlap))
+                else:
+                    scores.append(0.5)
+            return np.asarray(scores, dtype=np.float32)
+
+    try:
+        st_mod = importlib.import_module("sentence_transformers")
+        st_mod.SentenceTransformer = GeminiSentenceTransformer  # type: ignore[attr-defined]
+        st_mod.CrossEncoder = FastAPICrossEncoder  # type: ignore[attr-defined]
+    except ImportError:
+        fake_st = types.ModuleType("sentence_transformers")
+        fake_st.SentenceTransformer = GeminiSentenceTransformer  # type: ignore[attr-defined]
+        fake_st.CrossEncoder = FastAPICrossEncoder  # type: ignore[attr-defined]
+        sys.modules["sentence_transformers"] = fake_st
+
+
+_install_gemini_hf_interceptor()
+
+from common.contracts import BoundingBox, EvidenceSpan, MediaModality, UnifiedDocumentAST
+
+
+class MissingAPIKeyError(RuntimeError):
+    """Raised when no LLM API key is configured."""
+
+
+class UnifiedLLMAdapter:
+    # LLM wrapper used by the RAG engine. Works with Gemini or any
+    # OpenAI-compatible endpoint (Groq, OpenAI, ...).
+
+    def __init__(self) -> None:
+        self.base_url = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
+        self.groq_model = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+        self.gemini_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+
+    def _resolve_provider(self) -> tuple[str, str]:
+        preferred = os.getenv("LLM_PROVIDER", "").strip().lower()
+        gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+        groq_key = (
+            os.getenv("GROQ_API_KEY")
+            or os.getenv("LLM_API_KEY")
+            or os.getenv("OPENAI_API_KEY")
+            or ""
+        )
+
+        if preferred == "gemini" and gemini_key:
+            return "gemini", gemini_key
+        if preferred in ("groq", "openai") and groq_key:
+            return "openai_compat", groq_key
+
+        if gemini_key:
+            return "gemini", gemini_key
+        if groq_key:
+            return "openai_compat", groq_key
+
+        raise MissingAPIKeyError(
+            "No LLM API key configured. Set GEMINI_API_KEY (or GOOGLE_API_KEY) or GROQ_API_KEY "
+            "in a .env file at the project root or in your environment variables."
+        )
+
+    def _call_gemini(
+        self, api_key: str, prompt: str, system: str, temperature: float, max_tokens: int
+    ) -> str:
+        if genai is None:
+            raise RuntimeError("google-generativeai package is not installed.")
+        genai.configure(api_key=api_key)
+        model = genai.GenerativeModel(
+            model_name=self.gemini_model,
+            system_instruction=system if system else None,
+        )
+        response = model.generate_content(
+            prompt,
+            generation_config={
+                "temperature": temperature,
+                "max_output_tokens": max_tokens,
+            },
+        )
+        return (getattr(response, "text", None) or "").strip()
+
+    def _call_openai_compat(
+        self, api_key: str, prompt: str, system: str, temperature: float, max_tokens: int
+    ) -> str:
+        resp = requests.post(
+            f"{self.base_url}/chat/completions",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": self.groq_model,
+                "messages": [
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": temperature,
+                "max_tokens": max_tokens,
+            },
+            timeout=90,
+        )
+        if resp.status_code in (413, 429):
+            err = RuntimeError(f"Rate limited ({resp.status_code}): {resp.text}")
+            err.status_code = resp.status_code  # type: ignore[attr-defined]
+            raise err
+        resp.raise_for_status()
+        data = resp.json()
+        return data["choices"][0]["message"]["content"].strip()
+
+    def call_llm(
+        self,
+        prompt: str,
+        system: str = "You are an AI Academic Tutor.",
+        temperature: float = 0.0,
+        max_tokens: int = 800,
+        retries: int = 4,
+    ) -> str:
+        provider, api_key = self._resolve_provider()
+        for attempt in range(retries):
+            try:
+                if provider == "gemini":
+                    return self._call_gemini(api_key, prompt, system, temperature, max_tokens)
+                return self._call_openai_compat(api_key, prompt, system, temperature, max_tokens)
+            except MissingAPIKeyError:
+                raise
+            except Exception as exc:
+                status_code = getattr(exc, "status_code", None)
+                if status_code in (413, 429) and attempt < retries - 1:
+                    wait = 8 * (attempt + 1)
+                    logger.warning("LLM rate limited (%s). Waiting %ss...", status_code, wait)
+                    time.sleep(wait)
+                elif attempt == retries - 1:
+                    raise
+                else:
+                    time.sleep(2)
+        return ""
+
+    @staticmethod
+    def parse_json(text: str) -> Optional[Dict[str, Any]]:
+        match = re.search(r"\{.*\}", text, re.S)
+        if not match:
+            return None
+        try:
+            return json.loads(match.group(0))
+        except Exception:
+            return None
+
+
+class Service1IngestionAdapter:
+    # Connects uploaded files to Service 1's loaders. PDFs go through
+    # pypdfium2 first and fall back to Gemini when no text is found.
+
+    def __init__(self, fallback_pipeline: Any) -> None:
+        self.fallback_pipeline = fallback_pipeline
+        self._service1_root = os.path.join(ROOT_DIR, "services", "1_ingestion_pipeline")
+        self._doc_loader: Any = None
+        self._audio_loader: Any = None
+        self._video_loader: Any = None
+
+    def _ensure_service1_path(self) -> None:
+        if self._service1_root not in sys.path:
+            sys.path.insert(0, self._service1_root)
+
+    def _get_doc_loader(self) -> Any:
+        if self._doc_loader is None:
+            self._ensure_service1_path()
+            loader_mod = importlib.import_module("src.ingestion.document_loader")
+            image_dir = os.path.join(ROOT_DIR, "data", "processed", "extracted_images")
+            self._doc_loader = loader_mod.DocumentLoader(image_output_dir=image_dir)
+        return self._doc_loader
+
+    def _get_audio_loader(self) -> Any:
+        if self._audio_loader is None:
+            self._ensure_service1_path()
+            audio_mod = importlib.import_module("src.ingestion.audio_loader")
+            self._audio_loader = audio_mod.AudioLoader()
+        return self._audio_loader
+
+    def _get_video_loader(self) -> Any:
+        if self._video_loader is None:
+            self._ensure_service1_path()
+            video_mod = importlib.import_module("src.ingestion.video_loader")
+            self._video_loader = video_mod.VideoLoader(audio_loader=self._get_audio_loader())
+        return self._video_loader
+
+    @staticmethod
+    def _map_modality(ext: str) -> MediaModality:
+        if ext == ".pdf":
+            return MediaModality.PDF
+        if ext == ".docx":
+            return MediaModality.DOCX
+        if ext in (".mp3", ".wav", ".m4a", ".ogg", ".flac"):
+            return MediaModality.AUDIO
+        if ext in (".mp4", ".mkv", ".mov", ".avi", ".webm"):
+            return MediaModality.VIDEO
+        return MediaModality.SLIDES
+
+    @staticmethod
+    def _extract_pdf_pypdfium_fallback(temp_path: str, lecture_id: str) -> List[EvidenceSpan]:
+        try:
+            pdfium = importlib.import_module("pypdfium2")
+        except ImportError:
+            return []
+
+        spans: List[EvidenceSpan] = []
+        pdf = pdfium.PdfDocument(temp_path)
+        try:
+            for page_idx in range(len(pdf)):
+                page = pdf[page_idx]
+                textpage = page.get_textpage()
+                text = (textpage.get_text_range() or "").strip()
+                textpage.close()
+                page.close()
+                if text:
+                    spans.append(
+                        EvidenceSpan(
+                            span_id=str(uuid.uuid4()),
+                            lecture_id=lecture_id,
+                            hierarchy_level=0,
+                            modality_kind="PROSE",
+                            content_text=text,
+                            page_no=page_idx + 1,
+                        )
+                    )
+        finally:
+            pdf.close()
+        return spans
+
+    @staticmethod
+    def _extract_pdf_gemini_ocr(raw_bytes: bytes, lecture_id: str) -> List[EvidenceSpan]:
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+        if not api_key or genai is None:
+            return []
+        try:
+            genai.configure(api_key=api_key)
+            model = genai.GenerativeModel(os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+            prompt = (
+                "Extract all readable text, headings, bullet points, and formulas from this lecture PDF. "
+                "Separate each slide/page with '---SLIDE---'. Output only the extracted text."
+            )
+            res = model.generate_content(
+                [prompt, {"mime_type": "application/pdf", "data": raw_bytes}]
+            )
+            extracted = (getattr(res, "text", None) or "").strip()
+            if not extracted:
+                return []
+            slides = [s.strip() for s in extracted.split("---SLIDE---") if s.strip()]
+            return [
+                EvidenceSpan(
+                    span_id=str(uuid.uuid4()),
+                    lecture_id=lecture_id,
+                    hierarchy_level=0,
+                    modality_kind="PROSE",
+                    content_text=slide_text,
+                    page_no=idx + 1,
+                )
+                for idx, slide_text in enumerate(slides)
+            ]
+        except Exception as exc:
+            logger.warning("Gemini PDF OCR fallback failed: %s", exc)
+            return []
+
+    @staticmethod
+    def _convert_elements_to_spans(elements: List[Any], lecture_id: str) -> List[EvidenceSpan]:
+        spans: List[EvidenceSpan] = []
+        for elem in elements:
+            content = (getattr(elem, "content", "") or "").strip()
+            if not content:
+                continue
+            ctype = getattr(elem, "content_type", "PROSE")
+            modality_kind = ctype.value if hasattr(ctype, "value") else str(ctype)
+            elem_bbox = getattr(elem, "bbox", None)
+            bbox = None
+            if elem_bbox is not None:
+                bbox = BoundingBox(
+                    x0=float(elem_bbox.x0),
+                    y0=float(elem_bbox.y0),
+                    x1=float(elem_bbox.x1),
+                    y1=float(elem_bbox.y1),
+                )
+            spans.append(
+                EvidenceSpan(
+                    span_id=str(getattr(elem, "element_id", None) or uuid.uuid4()),
+                    lecture_id=lecture_id,
+                    hierarchy_level=0,
+                    modality_kind=modality_kind,
+                    content_text=content,
+                    page_no=getattr(elem, "page_no", None),
+                    bbox=bbox,
+                    start_ms=getattr(elem, "start_ms", None),
+                    end_ms=getattr(elem, "end_ms", None),
+                )
+            )
+        return spans
+
+    async def ingest_media(
+        self, file_stream: BinaryIO, filename: str, course_id: str
+    ) -> UnifiedDocumentAST:
+        lecture_id = str(uuid.uuid4())
+        suffix = Path(filename or "lecture.txt").suffix.lower()
+        modality = self._map_modality(suffix)
+
+        file_stream.seek(0)
+        raw_bytes = file_stream.read()
+
+        if suffix == ".txt":
+            text = raw_bytes.decode("utf-8", errors="replace").strip()
+            txt_spans = (
+                [
+                    EvidenceSpan(
+                        span_id=str(uuid.uuid4()),
+                        lecture_id=lecture_id,
+                        hierarchy_level=0,
+                        modality_kind="PROSE",
+                        content_text=text,
+                        page_no=1,
+                    )
+                ]
+                if text
+                else []
+            )
+            return UnifiedDocumentAST(
+                lecture_id=lecture_id,
+                course_id=course_id,
+                title=filename,
+                modality=modality,
+                total_spans=len(txt_spans),
+                spans=txt_spans,
+                raw_markdown=text,
+            )
+
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix or ".bin") as tmp:
+            tmp.write(raw_bytes)
+            temp_path = tmp.name
+
+        try:
+            spans: List[EvidenceSpan] = []
+            if suffix == ".pdf":
+                spans = self._extract_pdf_pypdfium_fallback(temp_path, lecture_id)
+                if not spans:
+                    spans = self._extract_pdf_gemini_ocr(raw_bytes, lecture_id)
+            elif suffix in (".docx", ".pptx"):
+                doc_ast = self._get_doc_loader().load_document(temp_path)
+                spans = self._convert_elements_to_spans(doc_ast.elements, lecture_id)
+            elif suffix in (".wav", ".mp3", ".m4a", ".ogg", ".flac"):
+                audio_ast = self._get_audio_loader().load_audio(temp_path)
+                spans = self._convert_elements_to_spans(audio_ast.elements, lecture_id)
+            elif suffix in (".mp4", ".mkv", ".mov", ".avi", ".webm"):
+                video_ast = self._get_video_loader().load_video(temp_path)
+                spans = self._convert_elements_to_spans(video_ast.elements, lecture_id)
+            else:
+                file_stream.seek(0)
+                return await self.fallback_pipeline.ingest_media(file_stream, filename, course_id)
+
+            raw_md = "\n\n".join(s.content_text for s in spans)
+            return UnifiedDocumentAST(
+                lecture_id=lecture_id,
+                course_id=course_id,
+                title=filename,
+                modality=modality,
+                total_spans=len(spans),
+                spans=spans,
+                raw_markdown=raw_md,
+            )
+        finally:
+            try:
+                os.remove(temp_path)
+            except OSError:
+                pass
+
+
+ingestion_mod = importlib.import_module("services.1_ingestion_pipeline.pipeline")
+memory_mod = importlib.import_module("services.2_memory_and_pkg.memory_service")
+rag_mod = importlib.import_module("services.3_router_and_verifier.rag_engine")
+pedagogy_mod = importlib.import_module("services.4_adaptive_pedagogy.pedagogy_coordinator")
+
+gemini_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
+
+_base_ingestion_pipeline = ingestion_mod.IngestionPipeline(gemini_api_key=gemini_key)
+ingestion_pipeline = Service1IngestionAdapter(_base_ingestion_pipeline)
+memory_service = memory_mod.MemoryService(
+    qdrant_url=os.getenv("QDRANT_URL"),
+    qdrant_api_key=os.getenv("QDRANT_API_KEY"),
+)
+llm_adapter = UnifiedLLMAdapter()
+rag_engine = rag_mod.RAGEngine(memory_service=memory_service, llm=llm_adapter)
+pedagogy_coordinator = pedagogy_mod.PedagogyCoordinator(
+    gemini_api_key=gemini_key,
+    state_persistence_path=os.path.join(ROOT_DIR, "data", "student_states.json"),
+)
+
+lecture_store: Dict[str, Dict[str, Any]] = {}

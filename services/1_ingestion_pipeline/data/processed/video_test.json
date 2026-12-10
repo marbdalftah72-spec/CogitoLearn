@@ -1,0 +1,1391 @@
+{
+  "source": {
+    "file_name": "sample_lecture.mp4.mp4",
+    "file_path": "data\\raw\\sample_lecture.mp4.mp4",
+    "modality": "VIDEO",
+    "file_size": 228879092,
+    "sha256": "b45fbbeeb59a25db02f031b848f6cf40f554c64cc5a408ab42499e9ffcc8d129"
+  },
+  "elements": [
+    {
+      "content": "Video frame at 0.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0000.jpg",
+      "start_ms": 0,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 10.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0001.jpg",
+      "start_ms": 10000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 20.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0002.jpg",
+      "start_ms": 20000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 30.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0003.jpg",
+      "start_ms": 30000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 40.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0004.jpg",
+      "start_ms": 40000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 50.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0005.jpg",
+      "start_ms": 50000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 60.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0006.jpg",
+      "start_ms": 60000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 70.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0007.jpg",
+      "start_ms": 70000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 80.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0008.jpg",
+      "start_ms": 80000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 90.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0009.jpg",
+      "start_ms": 90000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 100.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0010.jpg",
+      "start_ms": 100000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 110.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0011.jpg",
+      "start_ms": 110000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 120.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0012.jpg",
+      "start_ms": 120000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 130.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0013.jpg",
+      "start_ms": 130000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 140.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0014.jpg",
+      "start_ms": 140000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 150.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0015.jpg",
+      "start_ms": 150000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 160.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0016.jpg",
+      "start_ms": 160000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 170.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0017.jpg",
+      "start_ms": 170000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 180.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0018.jpg",
+      "start_ms": 180000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 190.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0019.jpg",
+      "start_ms": 190000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 200.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0020.jpg",
+      "start_ms": 200000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 210.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0021.jpg",
+      "start_ms": 210000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 220.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0022.jpg",
+      "start_ms": 220000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 230.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0023.jpg",
+      "start_ms": 230000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 240.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0024.jpg",
+      "start_ms": 240000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 250.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0025.jpg",
+      "start_ms": 250000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 260.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0026.jpg",
+      "start_ms": 260000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 270.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0027.jpg",
+      "start_ms": 270000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 280.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0028.jpg",
+      "start_ms": 280000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 290.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0029.jpg",
+      "start_ms": 290000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 300.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0030.jpg",
+      "start_ms": 300000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 310.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0031.jpg",
+      "start_ms": 310000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 320.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0032.jpg",
+      "start_ms": 320000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 330.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0033.jpg",
+      "start_ms": 330000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 340.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0034.jpg",
+      "start_ms": 340000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 350.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0035.jpg",
+      "start_ms": 350000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 360.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0036.jpg",
+      "start_ms": 360000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 370.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0037.jpg",
+      "start_ms": 370000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 380.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0038.jpg",
+      "start_ms": 380000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 390.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0039.jpg",
+      "start_ms": 390000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 400.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0040.jpg",
+      "start_ms": 400000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 410.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0041.jpg",
+      "start_ms": 410000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 420.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0042.jpg",
+      "start_ms": 420000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 430.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0043.jpg",
+      "start_ms": 430000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 440.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0044.jpg",
+      "start_ms": 440000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 450.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0045.jpg",
+      "start_ms": 450000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 460.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0046.jpg",
+      "start_ms": 460000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 470.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0047.jpg",
+      "start_ms": 470000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 480.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0048.jpg",
+      "start_ms": 480000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 490.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0049.jpg",
+      "start_ms": 490000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 500.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0050.jpg",
+      "start_ms": 500000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 510.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0051.jpg",
+      "start_ms": 510000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 520.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0052.jpg",
+      "start_ms": 520000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 530.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0053.jpg",
+      "start_ms": 530000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 540.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0054.jpg",
+      "start_ms": 540000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 550.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0055.jpg",
+      "start_ms": 550000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 560.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0056.jpg",
+      "start_ms": 560000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 570.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0057.jpg",
+      "start_ms": 570000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 580.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0058.jpg",
+      "start_ms": 580000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 590.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0059.jpg",
+      "start_ms": 590000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 600.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0060.jpg",
+      "start_ms": 600000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 610.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0061.jpg",
+      "start_ms": 610000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 620.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0062.jpg",
+      "start_ms": 620000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 630.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0063.jpg",
+      "start_ms": 630000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 640.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0064.jpg",
+      "start_ms": 640000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 650.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0065.jpg",
+      "start_ms": 650000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 660.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0066.jpg",
+      "start_ms": 660000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 670.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0067.jpg",
+      "start_ms": 670000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 680.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0068.jpg",
+      "start_ms": 680000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 690.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0069.jpg",
+      "start_ms": 690000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 700.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0070.jpg",
+      "start_ms": 700000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 710.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0071.jpg",
+      "start_ms": 710000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 720.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0072.jpg",
+      "start_ms": 720000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 730.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0073.jpg",
+      "start_ms": 730000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 740.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0074.jpg",
+      "start_ms": 740000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 750.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0075.jpg",
+      "start_ms": 750000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 760.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0076.jpg",
+      "start_ms": 760000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 770.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0077.jpg",
+      "start_ms": 770000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 780.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0078.jpg",
+      "start_ms": 780000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 790.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0079.jpg",
+      "start_ms": 790000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 800.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0080.jpg",
+      "start_ms": 800000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 810.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0081.jpg",
+      "start_ms": 810000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 820.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0082.jpg",
+      "start_ms": 820000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 830.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0083.jpg",
+      "start_ms": 830000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 840.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0084.jpg",
+      "start_ms": 840000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 850.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0085.jpg",
+      "start_ms": 850000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 860.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0086.jpg",
+      "start_ms": 860000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 870.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0087.jpg",
+      "start_ms": 870000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 880.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0088.jpg",
+      "start_ms": 880000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 890.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0089.jpg",
+      "start_ms": 890000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 900.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0090.jpg",
+      "start_ms": 900000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 910.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0091.jpg",
+      "start_ms": 910000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 920.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0092.jpg",
+      "start_ms": 920000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 930.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0093.jpg",
+      "start_ms": 930000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 940.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0094.jpg",
+      "start_ms": 940000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 950.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0095.jpg",
+      "start_ms": 950000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "Video frame at 960.00 seconds",
+      "content_type": "VIDEO_FRAME",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": "data\\processed\\extracted_frames\\sample_lecture.mp4\\frame_0096.jpg",
+      "start_ms": 960000,
+      "end_ms": null,
+      "metadata": {}
+    },
+    {
+      "content": "السلام عليكم ورحمة الله وبركاته",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 453,
+      "end_ms": 10342,
+      "metadata": {}
+    },
+    {
+      "content": "هنا سيتم فرزة مثلا نأخذ إجزامبل لأننا نعمل فرزة بين أنواع الفكهة عن استخدام الشبكة العصرية مبدأياً كده فبصنا للشكلة أنا عايزة أعمل فرزة أول حاجة لازم أدخل نوع الفكهة على سنسور سنسور ده هو لا يحدد لي نوع الفكهة وإدخل على الشبكة العصرية",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 10780,
+      "end_ms": 33629,
+      "metadata": {}
+    },
+    {
+      "content": "سورة هي حدد الخصائص بتعطي بتعطي الفاك هدية وبعد كتن تخلع شبك العصبي عشان تطلع لي عملية التصنيف",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 33629,
+      "end_ms": 42050,
+      "metadata": {}
+    },
+    {
+      "content": "فأول حاجة نستخدم ثلاثة سنسور، السنسور الأولاني للشكل، السنسور الثاني للملمس، السنسور الثاني للوازن الحسس الأولاني اللوها خاصة بالشكل في الحالة دياء لما أولا أقزم بالنحنة بنقول على نوعين من فكه وليكن زي التفاح والبرتوان مثلاً في ثلاثة نوع من الحسسات أقدر أحكم على نوع فكه دي",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 42708,
+      "end_ms": 67261,
+      "metadata": {}
+    },
+    {
+      "content": "بالنسبة للشكل",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 67261,
+      "end_ms": 73049,
+      "metadata": {}
+    },
+    {
+      "content": "حساسة الثانية الخاصة بالملمس ايما نعم ايما خشنا حساسة الثالث الخاصة بالوزن ايما بالكويمة بتاعته ايما اكبر من 1 بوند ايما اقل من 1 بوند خرك السنسل في الحالة دي يدخل على الشبكة العصبي اذا ماحن شايفين بعدما يطلع دمستديرا دي نعم ده اكبر من 1 بوند يطلع الخرج بتاعت كل السنسل ودخلوا على مين الشبكة العصبي",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 74028,
+      "end_ms": 101264,
+      "metadata": {}
+    },
+    {
+      "content": "زي ما هو مضح بالشبل فلنه لو قلمت مثلا عن البرتوغان والتفاح لو قلمنا مثلا بالنسبة للشكل والملمس والوازن هقول بالنسبة الورنج في الحالة دي الورنج هتكون ايه اولا هتبقى مستديرة خشنة الملمس اقلي من باونت فنه قلت دي الوقت احنا احنا قلنا في حالة مستديرة هتاخد كيمت واحد في حالة بيضويت الشكل هتاخد سالب واحد",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 102277,
+      "end_ms": 132044,
+      "metadata": {}
+    },
+    {
+      "content": "إذا كان هناك أكثر من 1 باوند سالب 1 أو أقل من 1 باوند سالب 1 أو أقل من 1",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 132601,
+      "end_ms": 153408,
+      "metadata": {}
+    },
+    {
+      "content": "بالنسبة للأبل بتنين نضع في الحالة ديبران مستديرة نعمة أقل من 1 بو نضع في الحالة ديبران واحد واحد سلب واحد يبقى دول لتنين فكتر وهي تخلورك امبوت للشبك العصبي ب1 وبتنين يعني أنا عندي 2 امبوت حتى اللالي 1 او بت واحد",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 153914,
+      "end_ms": 179092,
+      "metadata": {}
+    },
+    {
+      "content": "او قبل او رنجي او او او او او او او او او او او او او او او او او او او او او او او او او او",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 179547,
+      "end_ms": 207796,
+      "metadata": {}
+    },
+    {
+      "content": "او بيتنيل على الوات بلجمع على البيس وبعد كده سمشن وبعد كده ندخل على اكتفيشن فونكشن او اكتفيشن فونكشن المستخدمة هنا هارد اليم خلاص يا شباب بالنسبة للهارد اليم طبعا نخدناها قبل كده في المحضر التانية او الولم مش فكرة ان هي بالشكل ده خلاص و الخرق ابتاعة عندي اللي هو A",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 208167,
+      "end_ms": 235808,
+      "metadata": {}
+    },
+    {
+      "content": "هذا بالنسبة لشبكة باستخدام النورة متورة يمكنك التمثيل باستخدام المتليب سورة هذا الشبكة بردو عندي احنا عندنا هرد اللمة في الحالة دي اهتس و اهه هرد اللم و دابلو في البي لول امبوط بلص البي ليل بايس الموجودة عندي معيه و في الحالة دي عنها ديسيشان باوند ربطاعة اياما دي قبل اياما دي اورونج",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 237040,
+      "end_ms": 266234,
+      "metadata": {}
+    },
+    {
+      "content": "إدلاة الموجودة عندي ستبقى أبراعا لنا باستخدمها ستبقى الو كترون سبوز فونكشون مضربة في الإيكسي الإنبوت بلاصل بيتساوي الأوبوت لها موجودة عندي هل هنا لأننا نستخدم نوع للشبكة عندي أبراعا من سنجي اللير برسترون كم إنبوت عندي هنا اتنين إنبوت كم أوبوت وان أوبوت خلاص",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 266690,
+      "end_ms": 294179,
+      "metadata": {}
+    },
+    {
+      "content": "او او او او او او او او او او او او او او او او او او او او او او",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 294517,
+      "end_ms": 324132,
+      "metadata": {}
+    },
+    {
+      "content": "نحن لدينا السنجل لير برسيبترون نخطنا من حتة السنجل لير برسيبترون بستخدى العمل لينيار سيبربول بين اتنين كتاجوري اذا لدينا نوعين يجب ان نفصل ما بينهم عن طريق السنجل لير برسيبترون",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 324520,
+      "end_ms": 349917,
+      "metadata": {}
+    },
+    {
+      "content": "الخط الفاصل دايماً متعامد على متجه الوزن",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 350305,
+      "end_ms": 360717,
+      "metadata": {}
+    },
+    {
+      "content": "يتم إزاحت وفوق أو تحت عن طريق الأفسيط أو البيس اللي هو موجودة عندما يحشيحنا عندنا الدلة اللي بتحكم هنا عبارة عن WB بلاس البيس بتاعب بلاس في الحالة دي حسب مهما موجودة في الاتفاشن فونكشن كل الاتفاشن فونكشن بتدديل أو فأنا عندي الدلة بتاعتي بتم الإزاحة للخط الفاصل اللي هو decision boundary ده عن طريق استخدام البيس تزمهو متوردة عندي لو أنا عندي بواحل وبتنين كتج",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 361072,
+      "end_ms": 389810,
+      "metadata": {}
+    },
+    {
+      "content": "فاودي اجزامل بسيط هنا عندي مثلا لوانا عندي اعمل انشياليزيشن للويت كده و1 و1 بتساوي سالب و1 وw1 و2 بتساوي بتساوي فانا عندي الاوبوت في الحالة دي عبر عني بيساوي هستغضم اكتفجون فونكشن اسم الهارد الام الكل في n والهارد الام طبعاً wb بلاس البيه هتبعه هنا السالب واحد للفكتر بتاعي للويت واحد والويت اتنين اضربهم في الامبوت الوابي بلاس البيس خلاص",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 389810,
+      "end_ms": 417991,
+      "metadata": {}
+    },
+    {
+      "content": "لو حصل ضرب الويت مع الإنبوط أكبر من أو يساوي السالب واحد وفي الحالة دي الخرجة هي كون ايه واحد لو العكس لو حصل ضرب الويت مع الإنبوط بتاعي أقل من السالب بي وفي الحالة دي الأوت هي كون ايه سالب واحد وهنا دي بي مستسلني الشكل المظلل",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 417991,
+      "end_ms": 441835,
+      "metadata": {}
+    },
+    {
+      "content": "يحتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح المتجه الداخل في الحالة دي أبو يساوي احتوي على وضح الم",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 442915,
+      "end_ms": 470742,
+      "metadata": {}
+    },
+    {
+      "content": "حلو الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى الى",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 470978,
+      "end_ms": 500290,
+      "metadata": {}
+    },
+    {
+      "content": "يجب أن تقوم بعمل ثلاثة فواجهة مطلوبة في كام شباب ثلاثة فواجهة مطلوبة في ثلاثة فواجهة مطلوبة في ثلاثة فواجهة مطلوبة في ثلاثة فواجهة",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 500358,
+      "end_ms": 523274,
+      "metadata": {}
+    },
+    {
+      "content": "لكي تطلع لك مواجهة بلاسل بايس تدخل على الهارد للم توم تطلع للأوت سواء كان قبل أو أورنج معايا فأنا عندي W1, W1, W2, W3 دو كلهم احنا نعملهم انشلايزيشن من عندينا احنا خلاص حسنا عشان احنا لبنصمهم الشبكة خلاص ب1 وبتنين وبتلاتة دول هبات خارج بتاع السنسور سنسور للشيب سنسور الملمس سنسور الويت",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 523696,
+      "end_ms": 553480,
+      "metadata": {}
+    },
+    {
+      "content": "يجب عليهم البيل والبايس معايا فأنا عندي هنا طبعا لو الخرق بتاعي واحد معنى ها انه نوع الفاكة اللي طالع علي قبل طب السالب واحد معنى ها ان الفاكة اللي طالع علي اورنج خلاص",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 553835,
+      "end_ms": 577156,
+      "metadata": {}
+    },
+    {
+      "content": "يوجد إنبوط بواحد بيتنين",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 581105,
+      "end_ms": 597170,
+      "metadata": {}
+    },
+    {
+      "content": "فالحالة ديية ديسيشن باوند رهيبا بالشكل دا مع تقاطه خط الفكتر بتاع الويت متعمد عليه معي شباب فانا مثالهم يكون اننا ندخل تقنشي الويت خاص بالدخل بتاع الشبكة صفر واحد صفر يعني معنى اننا الويت واحد واحد عبار عن صفر وويت واحد اتنين عبار عن واحد الويت واحد تلاتة عبار عن صفر",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 597170,
+      "end_ms": 621385,
+      "metadata": {}
+    },
+    {
+      "content": "مضروب في مين الانبود بتاكتار شبكة العصبية اللو عندي ب1 ب2 ب3 حسب الملأ اللي سنسور وحسب اي بلاس هو هنا مستخدم الوفيسيط عندي بصفر يعني الوفيسيط اللي موجودة عندي او البيس بمعنى اصحق حطه كنت بصفر بزيره فهي اللي ماهوههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههه",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 621858,
+      "end_ms": 650343,
+      "metadata": {}
+    },
+    {
+      "content": "كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول نحن نفعل إنشلاليزيشن للويت كما نقول",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 651052,
+      "end_ms": 671032,
+      "metadata": {}
+    },
+    {
+      "content": "أبارة عن كوصين، أبارة عن إنبات فيكتور بتاع الويت زيرو واحد زيرو مضروب في عندي فواحد سلب واحد سلب واحد زمحنا قلنا فأول اللكتش فلاس بلاس زيرو بتاع البيس هتطلع لهينا إيه سلب واحد معي شباب نجل الأبل إيه هتساوي الهار بليمس",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 671757,
+      "end_ms": 695450,
+      "metadata": {}
+    },
+    {
+      "content": "لكل من بانكو الصين نشلازيسي نويت بتاعي زيرو واحد زيرو مضروب في الانبد فكتور بتاعي سنسور ده سنسور زدي واحد واحد سالو واحد بلص البيس بتاعي حديد دي لي واحد معنى السالو واحد فوقانت الأورانش معنى واحد معنى هانية قبل معا شباب نجي",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 696175,
+      "end_ms": 724272,
+      "metadata": {}
+    },
+    {
+      "content": "لو أنا دخلت حاجة الميز شاو الشرم معيانة بحسن الشكل يبتعو المفروض الشكل البرتوانا دائما ملمسها خشن",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 725453,
+      "end_ms": 738380,
+      "metadata": {}
+    },
+    {
+      "content": "إذا كنت أردت أن أخبرتها بأنها كانت عبارة عن ناعن وكانت عبارة عن سالب واحد وكانت سالب واحد",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 738734,
+      "end_ms": 759558,
+      "metadata": {}
+    },
+    {
+      "content": "يجب أن يأخذ الملمس بطحة بردوانا يمكن أن تأخذ الملمس بطحة بردوانا",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 759558,
+      "end_ms": 773632,
+      "metadata": {}
+    },
+    {
+      "content": "كما نرى نضرب الويت فكتور مع الامبود بطاقة بلاس بيس بلعبارة عن صفر نضرب صفر في سلب 1 بلاس 0 في سلب 1",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 774087,
+      "end_ms": 794219,
+      "metadata": {}
+    },
+    {
+      "content": "يبقى في حرادة الله حالي أورنج يبقى هنا قدر النوران تورك النهوى يعمل تدكت النوح حتى معه وجود شرم عيانة في شكل ملمس بتاعي بتاعي بتاعي البورتوائي اللي حصل معنا إنه هنا لما كان الدخل أقرب من الأورنج عن الأبل",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 794219,
+      "end_ms": 817439,
+      "metadata": {}
+    },
+    {
+      "content": "اكليديانس ديستانس اربيت في خارج بحيث انه يكون اربيل اورانج من الابل اكليديانس ديستانس بتعتي الاستهى بين دو ده او سافة",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 817760,
+      "end_ms": 831378,
+      "metadata": {}
+    },
+    {
+      "content": "ارابتني من الابل كنت هقول الابل انما الاكلدينس ديستانس يقومون باستخدام نوراو نتورك باستخدام الاكلدينس ديستانس يقومون باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك باستخدام نوراو نتورك",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 832019,
+      "end_ms": 859643,
+      "metadata": {}
+    },
+    {
+      "content": "تعمل لينيار سيبرابل للفصل بين اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري اتنين كتاجري",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 860099,
+      "end_ms": 888297,
+      "metadata": {}
+    },
+    {
+      "content": "أكثر من إمبوت في الحالة دي لازم أعمل مقدرش أعمل لينيار سيبربول بينه في الحالة دي ستخدم ملتي ليرمتريكستوك لكالسفكشن",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 888888,
+      "end_ms": 909037,
+      "metadata": {}
+    },
+    {
+      "content": "في حالة أكثر من إنبوت لا أستطيع استخدام أكثر من إنبوت لأنه أنا أعمل كلاسفكشن بطوط بين أكثر من طيب لأنه أنا عشان أعمل بين اتنين طيب اللي داخل على السير بتاعيك كم بيأبرا عن اتنين طيب",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 909745,
+      "end_ms": 930299,
+      "metadata": {}
+    },
+    {
+      "content": "سأعمل أكثر من أبوط في الحالة ليستغنس سنجل لير سيبربول سأستخدم الملتي لير نورا نتورك",
+      "content_type": "ASR_SPAN",
+      "page_no": null,
+      "bbox": null,
+      "asset_path": null,
+      "start_ms": 930586,
+      "end_ms": 945925,
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source": {
+    "file_name": "test_with_image.pptx",
+    "file_path": "data\\raw\\test_with_image.pptx",
+    "modality": "PPTX",
+    "file_size": 65332,
+    "sha256": "dbc76369f656a971c48ae8805b48857511fda66d14adc09f89eb66b64668e522"
+  },
+  "elements": [
+    {
+      "content": "Extracted image: picture_001.png",
+      "content_type": "IMAGE",
+      "page_no": 1,
+      "bbox": null,
+      "asset_path": "data/processed/extracted_images/test_with_image/picture_001.png",
+      "start_ms": null,
+      "end_ms": null,
+      "metadata": {
+        "vision": {
+          "width": 609,
+          "height": 325,
+          "format": "PNG",
+          "mode": "RGB",
+          "file_size": 37613,
+          "aspect_ratio": 1.8738,
+          "edge_pixels": 14164,
+          "detected_contours": 46,
+          "ocr_text": null,
+          "ocr_status": "pytesseract_not_installed"
+        }
+      }
+    }
+  ]
+}

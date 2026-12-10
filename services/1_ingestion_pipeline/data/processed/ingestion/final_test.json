@@ -1,0 +1,1005 @@
+{
+    "source": {
+        "file_name": "sample_lecture.pdf",
+        "file_path": "data\\raw\\sample_lecture.pdf",
+        "modality": "PDF",
+        "file_size": 1312291,
+        "sha256": "cf3e00a59edde9359b4e63254c3051d5134dd132ddf330a09090aad2b785e0c9"
+    },
+    "elements": [
+        {
+            "content": "Extracted image: picture_001.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 58.709877014160156,
+                "y0": 390.9804229736328,
+                "x1": 196.99659729003906,
+                "y1": 514.5100917816162
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_001.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 138,
+                    "height": 124,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 22659,
+                    "aspect_ratio": 1.1129,
+                    "edge_pixels": 2974,
+                    "detected_contours": 53,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Operating Systems AIE 271",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 62.472,
+                "y0": 264.7415563636364,
+                "x1": 288.69635999999997,
+                "y1": 337.71892
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Lecture 4: Threads",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 40.104,
+                "y0": 176.057232,
+                "x1": 268.560368,
+                "y1": 199.595168
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Dr. Emad Badry",
+            "content_type": "PROSE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 522.91,
+                "y0": 112.24400000000003,
+                "x1": 699.9100000000003,
+                "y1": 136.24400000000003
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_002.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 751.7696533203125,
+                "y0": 393.4512939453125,
+                "x1": 868.7152099609375,
+                "y1": 507.1358451843262
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_002.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 117,
+                    "height": 114,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 19852,
+                    "aspect_ratio": 1.0263,
+                    "edge_pixels": 2556,
+                    "detected_contours": 39,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Extracted image: picture_003.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": {
+                "x0": 745.9957885742188,
+                "y0": 142.88815307617188,
+                "x1": 958.2335205078125,
+                "y1": 367.5214385986328
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_003.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 212,
+                    "height": 225,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 12836,
+                    "aspect_ratio": 0.9422,
+                    "edge_pixels": 1898,
+                    "detected_contours": 12,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Thread Overview",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 193.62024000000002,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ A thread is a basic unit of CPU utilization; it comprises a thread ID, a program counter (PC), a register set, and a stack. It shares with other threads belonging to the same process its code section, data section, and other operating-system resources, such as open files and signals.",
+            "content_type": "PROSE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 22.368,
+                "y0": 382.536,
+                "x1": 932.024,
+                "y1": 442.65799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_004.png",
+            "content_type": "IMAGE",
+            "page_no": 2,
+            "bbox": {
+                "x0": 195.57125854492188,
+                "y0": 23.03240966796875,
+                "x1": 804.6788330078125,
+                "y1": 348.30377197265625
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_004.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 609,
+                    "height": 325,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 37613,
+                    "aspect_ratio": 1.8738,
+                    "edge_pixels": 14164,
+                    "detected_contours": 46,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "❑ Most software applications that run on modern computers and mobile devices are multithreaded. An application typically is implemented as a separate process with several threads of control.",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 19.272,
+                "y0": 455.7976837158203,
+                "x1": 911.4390869140625,
+                "y1": 496.2134246826172
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ A web browser might have one thread display images or text while another thread retrieves data from the network.",
+            "content_type": "PROSE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 19.272,
+                "y0": 424.9491424560547,
+                "x1": 866.1420000000002,
+                "y1": 443.8172302246094
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_005.png",
+            "content_type": "IMAGE",
+            "page_no": 3,
+            "bbox": {
+                "x0": 112.884033203125,
+                "y0": 45.781280517578125,
+                "x1": 869.4615478515625,
+                "y1": 394.9961395263672
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_005.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 756,
+                    "height": 349,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 105537,
+                    "aspect_ratio": 2.1662,
+                    "edge_pixels": 17583,
+                    "detected_contours": 213,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "❑ For example, a web server accepts client requests for web pages, images, sound, and so forth. A busy web server may have several (perhaps thousands of) clients concurrently accessing it. If the web server ran as a traditional single-threaded process, it would be able to service only one client at a time, and a client might have to wait a very long time for its request to be serviced.",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 26.574010848999023,
+                "y0": 429.45082092285156,
+                "x1": 934.0289916992188,
+                "y1": 512.9898338317871
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ One solution is to have the server run as a single process that accepts requests. When the server receives a request, it creates a separate process to service that request.",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 27.12,
+                "y0": 364.776,
+                "x1": 923.124,
+                "y1": 403.27799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ If the web-server process is multithreaded, the server will create a separate thread that listens for client requests. When a request is made, rather than creating another process, the server creates a new thread to service the request and resumes listening for additional requests",
+            "content_type": "PROSE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 27.12,
+                "y0": 275.3301086425781,
+                "x1": 923.934814453125,
+                "y1": 337.02984619140625
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_006.png",
+            "content_type": "IMAGE",
+            "page_no": 4,
+            "bbox": {
+                "x0": 246.71597290039062,
+                "y0": 29.00970458984375,
+                "x1": 789.91552734375,
+                "y1": 243.9339599609375
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_006.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 543,
+                    "height": 215,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 22155,
+                    "aspect_ratio": 2.5256,
+                    "edge_pixels": 5053,
+                    "detected_contours": 110,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Multithreading Models",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 241.07496000000006,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Many-to-One Model",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 423.9110109090909,
+                "x1": 198.38904000000002,
+                "y1": 440.76707999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ The many-to-one model maps many user-level threads to one kernel thread.",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 385.676,
+                "x1": 591.0800000000002,
+                "y1": 402.578
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ Because only one thread can access the kernel at a time, multiple threads are unable to run in parallel on multicore systems.",
+            "content_type": "PROSE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 23.4,
+                "y0": 346.826,
+                "x1": 935.0880000000001,
+                "y1": 363.728
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_007.png",
+            "content_type": "IMAGE",
+            "page_no": 5,
+            "bbox": {
+                "x0": 321.7856750488281,
+                "y0": 69.00146484375,
+                "x1": 708.2041015625,
+                "y1": 280.62530517578125
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_007.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 386,
+                    "height": 212,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 23394,
+                    "aspect_ratio": 1.8208,
+                    "edge_pixels": 5815,
+                    "detected_contours": 60,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "One-to-One Model",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 26.664,
+                "y0": 502.147072,
+                "x1": 187.19020799999998,
+                "y1": 519.023328
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ The one-to-one model maps each user thread to a kernel thread.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 29.76,
+                "y0": 459.9344711303711,
+                "x1": 510.7460000000004,
+                "y1": 477.9043998718262
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ It provides more concurrency than the many-to-one model by allowing another thread to run when a thread makes a blocking system call.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 396.9441833496094,
+                "x1": 929.6471557617188,
+                "y1": 437.1055603027344
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ It also allows multiple threads to run in parallel on multiprocessors.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 354.5150146484375,
+                "x1": 539.65,
+                "y1": 372.95762634277344
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ The only drawback to this model is that creating a user thread requires creating the corresponding kernel thread, and a large number of kernel threads may burden the performance of a system.",
+            "content_type": "PROSE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 30.48,
+                "y0": 283.07794189453125,
+                "x1": 939.9627685546875,
+                "y1": 323.12664794921875
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_008.png",
+            "content_type": "IMAGE",
+            "page_no": 6,
+            "bbox": {
+                "x0": 313.5299987792969,
+                "y0": 40.2523193359375,
+                "x1": 693.1041870117188,
+                "y1": 261.2334289550781
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_008.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 379,
+                    "height": 221,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 21032,
+                    "aspect_ratio": 1.7149,
+                    "edge_pixels": 5848,
+                    "detected_contours": 21,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Many-to-Many Model",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 22.872,
+                "y0": 496.28707199999997,
+                "x1": 212.42848,
+                "y1": 513.163328
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ The many-to-many model multiplexes many user-level threads to a smaller or equal number of kernel threads.",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 27.024,
+                "y0": 450.141968,
+                "x1": 843.2237839999998,
+                "y1": 467.066504
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ One variation on the many-to-many model still multiplexes many user level threads to a smaller or equal number of kernel threads but also allows a user-level thread to be bound to a kernel thread. This variation is sometimes referred to as the two-level model.",
+            "content_type": "PROSE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 33.216,
+                "y0": 136.846,
+                "x1": 593.492,
+                "y1": 218.57799999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_009.png",
+            "content_type": "IMAGE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 319.5441589355469,
+                "y0": 251.42144775390625,
+                "x1": 655.7708740234375,
+                "y1": 430.01830291748047
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_009.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 336,
+                    "height": 179,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 18246,
+                    "aspect_ratio": 1.8771,
+                    "edge_pixels": 4861,
+                    "detected_contours": 26,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Extracted image: picture_010.png",
+            "content_type": "IMAGE",
+            "page_no": 7,
+            "bbox": {
+                "x0": 618.9779663085938,
+                "y0": 63.372894287109375,
+                "x1": 903.5676879882812,
+                "y1": 240.34356689453125
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_010.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 285,
+                    "height": 177,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 19793,
+                    "aspect_ratio": 1.6102,
+                    "edge_pixels": 4816,
+                    "detected_contours": 59,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Multicore Programming",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 251.91660000000007,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ On a system with a single computing core, concurrency merely means that the execution of the threads will be interleaved over time, because the processing core is capable of executing only one thread at a time.",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 393.9812774658203,
+                "x1": 923.0040893554688,
+                "y1": 434.0384292602539
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ On a system with multiple cores, however, concurrency means that some threads can run in parallel, because the system can assign a separate thread to each core",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 319.6843566894531,
+                "x1": 932.2579956054688,
+                "y1": 360.01771545410156
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ A concurrent system supports more than one task by allowing all the tasks to make progress. In contrast, a parallel system can perform more than one task simultaneously.",
+            "content_type": "PROSE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 28.56,
+                "y0": 250.57958984375,
+                "x1": 922.72,
+                "y1": 290.7628479003906
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_011.png",
+            "content_type": "IMAGE",
+            "page_no": 8,
+            "bbox": {
+                "x0": 263.9951171875,
+                "y0": 26.03271484375,
+                "x1": 742.1869506835938,
+                "y1": 219.42098999023438
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_011.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 478,
+                    "height": 193,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 13134,
+                    "aspect_ratio": 2.4767,
+                    "edge_pixels": 7618,
+                    "detected_contours": 27,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Types of Parallelism",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 38.736,
+                "y0": 491.81101090909095,
+                "x1": 211.80144000000004,
+                "y1": 508.66708
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ In general, there are two types of parallelism: data parallelism and task parallelism.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 440.236,
+                "x1": 653.7,
+                "y1": 457.138
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ Data parallelism focuses on distributing subsets of the same data across multiple computing cores and performing the same operation on each core.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 380.236,
+                "x1": 900.1920000000001,
+                "y1": 418.738
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ Consider, for example, summing the contents of an array of size N. On a single-core system, one thread would simply sum the elements [0] . . . [N - 1].",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 322.056,
+                "x1": 920.528,
+                "y1": 360.558
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ On a dual-core system, however, thread A, running on core 0, could sum the elements [0] . . . [N ∕ 2 - 1] while thread B, running on core 1, could sum the elements [N ∕ 2] . . . [N - 1]. The two threads would be running in parallel on separate computing cores.",
+            "content_type": "PROSE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 31.848,
+                "y0": 234.14196800000002,
+                "x1": 917.3,
+                "y1": 294.248
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_012.png",
+            "content_type": "IMAGE",
+            "page_no": 9,
+            "bbox": {
+                "x0": 263.32861328125,
+                "y0": 70.44357299804688,
+                "x1": 730.9874267578125,
+                "y1": 204.68731689453125
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_012.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 468,
+                    "height": 135,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 9570,
+                    "aspect_ratio": 3.4667,
+                    "edge_pixels": 4831,
+                    "detected_contours": 30,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "❑ Task parallelism involves distributing not data but tasks (threads) across multiple computing cores. Each thread is performing a unique operation. Different Threads may be operating on the same data, or they may be operating on different data.",
+            "content_type": "PROSE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 21.84,
+                "y0": 451.106,
+                "x1": 926.715576171875,
+                "y1": 511.7510013580322
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "❑ Fundamentally, data parallelism involves the distribution of data across multiple cores, and task parallelism involves the distribution of tasks across multiple cores.",
+            "content_type": "PROSE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 24.504,
+                "y0": 385.656,
+                "x1": 932.216,
+                "y1": 424.15799999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Extracted image: picture_013.png",
+            "content_type": "IMAGE",
+            "page_no": 10,
+            "bbox": {
+                "x0": 244.58555603027344,
+                "y0": 169.61724853515625,
+                "x1": 798.0585327148438,
+                "y1": 355.9322509765625
+            },
+            "asset_path": "data/processed/extracted_images/sample_lecture/picture_013.png",
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {
+                "vision": {
+                    "width": 553,
+                    "height": 186,
+                    "format": "PNG",
+                    "mode": "RGB",
+                    "file_size": 14771,
+                    "aspect_ratio": 2.9731,
+                    "edge_pixels": 5317,
+                    "detected_contours": 25,
+                    "ocr_text": null,
+                    "ocr_status": "pytesseract_not_installed"
+                }
+            }
+        },
+        {
+            "content": "Benefits of threads",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 43.2,
+                "y0": 489.7210109090909,
+                "x1": 202.81859999999998,
+                "y1": 506.57707999999997
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Responsiveness.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 426.7910109090909,
+                "x1": 149.37,
+                "y1": 443.64707999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Multithreading an interactive application may allow a program to continue running even if part of it is blocked or is performing a lengthy operation, thereby increasing responsiveness to the user.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 375.866,
+                "x1": 926.4419999999999,
+                "y1": 412.964
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Resource sharing",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 334.50581818181814,
+                "x1": 158.57399999999998,
+                "y1": 349.64599999999996
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Threads share the memory and the resources of the process to which they belong by default. The benefit of sharing code and data is that it allows an application to have several different threads of activity within the same address space.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 277.121968,
+                "x1": 922.632,
+                "y1": 314.224
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Economy",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 234.8158181818182,
+                "x1": 98.496,
+                "y1": 249.95600000000002
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Thread creation consumes less time and memory than process creation. Additionally, context switching is typically faster between threads than between processes.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 25.464,
+                "y0": 184.55600000000004,
+                "x1": 922.626,
+                "y1": 221.654
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Scalability",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 137.54581818181816,
+                "x1": 107.55000000000001,
+                "y1": 152.68600000000004
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        },
+        {
+            "content": "Where threads may be running in parallel on different processing cores. A single-threaded process can run on only one processor, regardless how many are available.",
+            "content_type": "PROSE",
+            "page_no": 11,
+            "bbox": {
+                "x0": 26.496,
+                "y0": 82.92000000000002,
+                "x1": 932.182,
+                "y1": 120.01400000000001
+            },
+            "asset_path": null,
+            "start_ms": null,
+            "end_ms": null,
+            "metadata": {}
+        }
+    ]
+}

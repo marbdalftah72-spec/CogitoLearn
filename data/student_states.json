@@ -1,0 +1,170 @@
+{
+  "student_01::natural_language_processing": {
+    "student_id": "student_01",
+    "concept_id": "natural_language_processing",
+    "bkt_p_mastery": 0.9388,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.3,
+    "fsrs_difficulty": 10.0,
+    "next_review_due": "2026-12-11T13:33:18.290833+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_STOCHASTIC_CONFUSION",
+      "MISC_INVERSE_LOGIC",
+      "MISC_OVERSIMPLIFICATION"
+    ]
+  },
+  "student_01::threads_overview": {
+    "student_id": "student_01",
+    "concept_id": "threads_overview",
+    "bkt_p_mastery": 0.5651,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 1.15,
+    "fsrs_difficulty": 5.0,
+    "next_review_due": "2026-12-08T23:07:16.143592+00:00",
+    "diagnosed_misconceptions": []
+  },
+  "student_01::concept_49adba00-2727-4b49-b718-8c4f40c38c1d": {
+    "student_id": "student_01",
+    "concept_id": "concept_49adba00-2727-4b49-b718-8c4f40c38c1d",
+    "bkt_p_mastery": 0.9991,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 2.01,
+    "fsrs_difficulty": 5.0,
+    "next_review_due": "2026-12-09T23:48:30.848849+00:00",
+    "diagnosed_misconceptions": []
+  },
+  "student_02::natural_language_processing": {
+    "student_id": "student_02",
+    "concept_id": "natural_language_processing",
+    "bkt_p_mastery": 0.9991,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 2.01,
+    "fsrs_difficulty": 5.0,
+    "next_review_due": "2026-12-10T00:36:17.080369+00:00",
+    "diagnosed_misconceptions": []
+  },
+  "student_01::tokenization": {
+    "student_id": "student_01",
+    "concept_id": "tokenization",
+    "bkt_p_mastery": 0.1988,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.3,
+    "fsrs_difficulty": 10.0,
+    "next_review_due": "2026-12-11T17:59:09.193784+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_CONFLATION",
+      "MISC_INVERSE_LOGIC",
+      "MISC_OVERSIMPLIFICATION"
+    ]
+  },
+  "student_01::tf_idf": {
+    "student_id": "student_01",
+    "concept_id": "tf_idf",
+    "bkt_p_mastery": 0.5344,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.3,
+    "fsrs_difficulty": 7.0,
+    "next_review_due": "2026-12-11T15:07:42.336699+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_OVERSIMPLIFICATION",
+      "MISC_INVERSE_LOGIC"
+    ]
+  },
+  "student_01::bag_of_words": {
+    "student_id": "student_01",
+    "concept_id": "bag_of_words",
+    "bkt_p_mastery": 0.8736,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.397,
+    "fsrs_difficulty": 8.0,
+    "next_review_due": "2026-12-11T15:55:33.630217+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_INVERSE_LOGIC",
+      "MISC_CONFLATION",
+      "MISC_OVERSIMPLIFICATION"
+    ]
+  },
+  "student_01::stemming": {
+    "student_id": "student_01",
+    "concept_id": "stemming",
+    "bkt_p_mastery": 0.8833,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.397,
+    "fsrs_difficulty": 7.0,
+    "next_review_due": "2026-12-11T16:14:42.551428+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_OVERSIMPLIFICATION",
+      "MISC_CONFLATION"
+    ]
+  },
+  "student_01::concept_205fd065-5f6a-4d04-ab66-48f6314cae0f": {
+    "student_id": "student_01",
+    "concept_id": "concept_205fd065-5f6a-4d04-ab66-48f6314cae0f",
+    "bkt_p_mastery": 0.9723,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.438,
+    "fsrs_difficulty": 6.0,
+    "next_review_due": "2026-12-11T16:20:17.037097+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_OVERSIMPLIFICATION"
+    ]
+  },
+  "student_01::concept_c5dd7ca4-ce6b-4b9c-9b69-9eb32d16c2d4": {
+    "student_id": "student_01",
+    "concept_id": "concept_c5dd7ca4-ce6b-4b9c-9b69-9eb32d16c2d4",
+    "bkt_p_mastery": 0.9671,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.437,
+    "fsrs_difficulty": 6.0,
+    "next_review_due": "2026-12-11T16:26:32.798306+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_INVERSE_LOGIC"
+    ]
+  },
+  "student_01::concept_59959f56-9303-4c86-8c1e-0dc79c11a66c": {
+    "student_id": "student_01",
+    "concept_id": "concept_59959f56-9303-4c86-8c1e-0dc79c11a66c",
+    "bkt_p_mastery": 0.9838,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.457,
+    "fsrs_difficulty": 6.0,
+    "next_review_due": "2026-12-11T17:15:33.770945+00:00",
+    "diagnosed_misconceptions": [
+      "MISC_OVERSIMPLIFICATION"
+    ]
+  },
+  "student_01::concept_6dd1c258-48f6-442f-bc16-dec1ac4fa236": {
+    "student_id": "student_01",
+    "concept_id": "concept_6dd1c258-48f6-442f-bc16-dec1ac4fa236",
+    "bkt_p_mastery": 0.9939,
+    "bkt_p_slip": 0.1,
+    "bkt_p_guess": 0.2,
+    "bkt_p_transit": 0.15,
+    "fsrs_stability": 0.502,
+    "fsrs_difficulty": 6.0,
+    "next_review_due": "2026-12-11T17:38:31.853027+00:00",
+    "diagnosed_misconceptions": []
+  }
+}

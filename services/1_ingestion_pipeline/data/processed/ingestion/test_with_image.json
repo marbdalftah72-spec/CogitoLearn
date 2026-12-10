@@ -1,0 +1,20 @@
+{
+    "source": {
+        "file_name": "test_with_image.pptx",
+        "file_path": "data\\raw\\test_with_image.pptx",
+        "modality": "PPTX",
+        "file_size": 65332,
+        "sha256": "dbc76369f656a971c48ae8805b48857511fda66d14adc09f89eb66b64668e522"
+    },
+    "elements": [
+        {
+            "content": "Extracted image: picture_001.png",
+            "content_type": "IMAGE",
+            "page_no": 1,
+            "bbox": null,
+            "asset_path": "data/processed/extracted_images/test_with_image/picture_001.png",
+            "start_ms": null,
+            "end_ms": null
+        }
+    ]
+}
