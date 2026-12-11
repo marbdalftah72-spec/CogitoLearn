@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CogitoLearn — نسخة العرض المخففة</title>
+<meta name="description" content="CogitoLearn: محرك تعلم مؤسس على الدليل من محاضرات الجامعة، تقييم تكيفي، وأفاتار/هولوغرام هرمي.">
+<style>
+:root{--bg:#070b16;--card:#101a30;--line:#24365e;--tx:#eef3ff;--mut:#a9bad8;--acc:#38e1c6;--acc2:#7aa7ff;--warn:#ffcf6e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#173a6e,transparent),var(--bg);color:var(--tx);line-height:1.75}
+a{color:var(--acc)}header{padding:56px 20px 30px;text-align:center}
+h1{font-size:clamp(38px,7vw,72px);margin:0;letter-spacing:.5px}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:820px;margin:14px auto;font-size:18px}
+.badge{display:inline-block;border:1px solid var(--line);background:#0d1730;border-radius:999px;padding:4px 14px;color:var(--warn);font-size:14px}
+main{max-width:1120px;margin:auto;padding:10px 18px 60px}
+h2{font-size:28px;margin:44px 0 14px;border-right:4px solid var(--acc);padding-right:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{font-size:13px;color:var(--acc);font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--line)}th{color:var(--acc)}
+.timeline{display:flex;gap:0;flex-wrap:wrap}.tl{flex:1;min-width:220px;background:var(--card);border:1px solid var(--line);padding:16px}
+.tl b{color:var(--acc2)}
+button{background:var(--acc);color:#04231d;border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;font-size:15px}
+button.alt{background:#1a2b4d;color:var(--tx);border:1px solid var(--line)}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;background:#16264a;color:var(--tx);border:1px solid var(--line)}
+.bar{height:12px;background:#0a1428;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .5s}
+.holo{background:#000;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.stage{position:relative;width:min(92vw,520px);aspect-ratio:1;margin:10px auto;background:#000}
+.face{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;animation:bob 2.6s ease-in-out infinite}
+.face:nth-child(1){transform:translateY(-27%)}.face:nth-child(2){transform:translateX(27%) rotate(90deg)}
+.face:nth-child(3){transform:translateY(27%) rotate(180deg)}.face:nth-child(4){transform:translateX(-27%) rotate(270deg)}
+@keyframes bob{0%,100%{opacity:.85}50%{opacity:1}}
+.small{color:var(--mut);font-size:14px}footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid var(--line)}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0a1428;color:var(--tx);font-size:16px}
+#ans{white-space:pre-wrap;background:#0a1428;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:70px}
+</style>
+</head>
+<body>
+<header>
+<div class="badge">نسخة عرض مخففة — الابتلاع والتضمين الثقيل يعملان محليًا، وهذه الصفحة للعرض والتجربة</div>
+<h1>Cogito<span>Learn</span></h1>
+<p class="sub">محرك تعلّم متعدد الوسائط مؤسَّس على الدليل من محاضرات الجامعة: ابتلاع المحاضرة، فهرسة متجهية ورسم معرفة، إجابة بدليل، تقييم تكيفي يقيس الإتقان، ثم أفاتار يشرح داخل هرم هولوغرام.</p>
+<p><a href="#demo"><button>جرّب العرض التفاعلي</button></a> <a href="#hologram"><button class="alt">وضع الهولوغرام</button></a></p>
+</header>
+<main>
+
+<h2>الخدمات الخمس</h2>
+<div class="grid">
+<div class="card"><div class="num">SERVICE 1</div><h3>الابتلاع متعدد الوسائط</h3><p>استخراج نص المحاضرات من PDF وWord وPowerPoint والصوت، وتقطيعها إلى وحدات قابلة للفهرسة.</p></div>
+<div class="card"><div class="num">SERVICE 2</div><h3>قواعد المتجهات ورسم المعرفة</h3><p>تضمينات BGE-M3 في Qdrant وبناء رسم معرفة شخصي PKG يربط المفاهيم بعلاقاتها.</p></div>
+<div class="card"><div class="num">SERVICE 3</div><h3>RAG ونموذج اللغة</h3><p>استرجاع مؤسَّس على الدليل وإجابة مقيدة بالمصدر مع اقتباسات قابلة للتحقق.</p></div>
+<div class="card"><div class="num">SERVICE 4</div><h3>التربية التعليمية التكيفية</h3><p>BKT وIRT وFSRS: توليد أسئلة Bloom، تشخيص مفاهيم خاطئة، وجدولة مراجعة بحسب الإتقان.</p></div>
+<div class="card"><div class="num">SERVICE 5</div><h3>النظام والربط</h3><p>بوابة FastAPI وواجهة الطالب وربط الخدمات بعقود موحدة، ولوحة متابعة للإتقان.</p></div>
+<div class="card"><div class="num">AVATAR</div><h3>الأفاتار والهولوغرام</h3><p>طبقة عرض فقط: جسر توجيه يحوّل رد المنسّق التربوي إلى كلام وحركة داخل هرم Pepper's Ghost.</p></div>
+</div>
+
+<h2>تقسيم مهام الفريق الرسمي</h2>
+<table>
+<tr><th>العضو</th><th>المسؤولية</th></tr>
+<tr><td>يمنى أيمن</td><td>الابتلاع متعدد الوسائط</td></tr>
+<tr><td>محمد علاء</td><td>قواعد المتجهات ورسم المعرفة الشخصي PKG</td></tr>
+<tr><td>محمد السيد</td><td>RAG ونموذج اللغة LLM</td></tr>
+<tr><td>عمار عبد الفتاح</td><td>التربية التعليمية التكيفية</td></tr>
+<tr><td>نور الدين</td><td>النظام والربط</td></tr>
+<tr><td>قائد الفريق</td><td>غير مسمّى في التقسيم الرسمي</td></tr>
+</table>
+
+<h2>الجدول الزمني</h2>
+<div class="timeline">
+<div class="tl"><b>12 نوفمبر 2026</b><br>بداية المشروع وتوزيع الخدمات الخمس على الفريق.</div>
+<div class="tl"><b>أثناء التطوير</b><br>بناء الخدمات وربطها بعقود موحدة، وإضافة طبقة الأفاتار والهولوغرام.</div>
+<div class="tl"><b>قبل 1 ديسمبر 2026</b><br>الهدف: نسخة جاهزة قبل المناقشة.</div>
+</div>
+
+<h2 id="demo">عرض تفاعلي مخفف</h2>
+<div class="grid">
+<div class="card">
+<h3>اسأل بدليل (محاكاة خفيفة)</h3>
+<input id="q" placeholder="مثال: ما هو BKT؟ أو اكتب: هولوغرام / مراجعة">
+<p><button onclick="ask()">اسأل</button></p>
+<div id="ans">الإجابة هنا، مع سطر الدليل.</div>
+<p class="small">في النسخة الكاملة تأتي الإجابة من RAG على محاضرات مرفوعة؛ هنا قاعدة معرفة صغيرة داخل الصفحة حتى يعمل الرابط بلا خادم ثقيل.</p>
+</div>
+<div class="card">
+<h3>اختبار تكيفي مصغّر (BKT)</h3>
+<p id="quizQ"></p><div id="opts"></div>
+<p>إتقان المفهوم:</p><div class="bar"><i id="mastery" style="width:30%"></i></div>
+<p class="small" id="quizMsg">كل إجابة تحدّث احتمال الإتقان كما في نموذج BKT.</p>
+</div>
+</div>
+
+<h2>الإضافات الخمس عشرة</h2>
+<div class="grid" id="adds"></div>
+
+<h2 id="hologram">الأفاتار والهولوغرام الهرمي</h2>
+<div class="holo">
+<p class="small">ضع هرم أكريليك شفافًا مقلوبًا في منتصف الشاشة على خلفية سوداء: أربع نسخ مدوّرة 0° و90° و180° و270° تنعكس فتظهر الشخصية قائمة داخل الهرم من أربع جهات. شخصية عامة للعرض، لا صورة شخص حقيقي.</p>
+<div class="stage" id="stage">
+<div class="face">🧑‍🏫</div><div class="face">🧑‍🏫</div><div class="face">🧑‍🏫</div><div class="face">🧑‍🏫</div>
+</div>
+<p><button onclick="speak()">انطق ترحيبًا</button> <button class="alt" onclick="document.getElementById('stage').requestFullscreen&&document.getElementById('stage').requestFullscreen()">ملء الشاشة للهرم</button></p>
+<p class="small">المقاس المعتمد: تابلت 10.9–11 بوصة بنسبة قريبة من 4:3، هرم قاعدة 16×16 سم وقمة 2×2 سم وارتفاع 7 سم وزاوية وجه 45°، أكريليك 2–3 مم.</p>
+</div>
+
+<h2>خطة الهولوغرام — تقسيم الفريق</h2>
+<table>
+<tr><th>العضو</th><th>المسؤولية</th></tr>
+<tr><td>محمد</td><td>الأفاتار ثلاثي الأبعاد VRM</td></tr>
+<tr><td>محمد علاء</td><td>عرض الهولوغرام</td></tr>
+<tr><td>نور</td><td>المحادثة الصوتية</td></tr>
+<tr><td>عمار</td><td>ربط RAG</td></tr>
+<tr><td>يمنى</td><td>التكامل النهائي والاختبار</td></tr>
+</table>
+<p class="small">الشخصية الجاهزة مفضّلة في خطة الهولوغرام: شخصية VRM جاهزة تُربط بالمحادثة الصوتية وRAG ثم تُعرض داخل الهرم، بدل بناء شخصية من الصفر.</p>
+
+<h2>حدود النسخة المخففة بصراحة</h2>
+<div class="card"><p>هذه الصفحة ثابتة وتعمل من رابط عام بلا دفع. المشروع الكامل بمكتباته الثقيلة (torch وBGE-M3 وDocling وWhisperX وQdrant) يحتاج ذاكرة بالجيجابايت، فيعمل محليًا أو على استضافة أكبر؛ الباك إند الخفيف المرفق مع النسخة يقدّم واجهات JSON للفريق والإضافات والاختبار والأسئلة بلا نماذج محلية.</p></div>
+</main>
+<footer>CogitoLearn — نسخة عرض مخففة للمناقشة والعرض، والمشروع الكامل يعمل محليًا.</footer>
+<script>
+const KB=[
+["bkt","BKT نموذج احتمالي يقدّر إتقان الطالب لكل مفهوم ويحدّثه مع كل إجابة.","الدليل: خدمة التربية التعليمية — BKT مع ملاءمة EM."],
+["هولوغرام","الهولوغرام هنا انعكاس Pepper's Ghost: أربع صور مدوّرة على شاشة سوداء تنعكس على أوجه هرم أكريليك فتظهر قائمة داخله.","الدليل: قسم الأفاتار والهولوغرام — هرم 16/2/7 سم."],
+["مراجعة","FSRS يجدول المراجعة بحسب قابلية الاسترجاع، فتعود المفاهيم الضعيفة قبل نسيانها.","الدليل: إضافة مخطط المراجعات المستحقة."],
+["rag","RAG يسترجع مقاطع المحاضرة الأقرب للسؤال ثم يقيّد إجابة النموذج بها مع اقتباس.","الدليل: خدمة RAG وLLM — إجابة مؤسسة على الدليل."]];
+function ask(){const q=document.getElementById('q').value.toLowerCase();const hit=KB.find(k=>q.includes(k[0]));
+document.getElementById('ans').textContent=hit?hit[1]+"\n"+hit[2]:"لا دليل في قاعدة العرض الصغيرة لهذا السؤال. جرّب: BKT أو هولوغرام أو مراجعة أو RAG.\nالدليل: قاعدة صريحة — لا إجابة بلا دليل.";}
+const QUIZ=[
+["في BKT، ماذا يحدث لاحتمال الإتقان بعد إجابة صحيحة؟",["يرتفع","ينخفض دائمًا","لا يتغير أبدًا"],0],
+["ما وظيفة FSRS؟",["جدولة المراجعة قبل النسيان","رسم الهرم","ترجمة المحاضرة"],0],
+["لماذا أربع نسخ مدوّرة في صفحة الهولوغرام؟",["لتنعكس على أوجه الهرم الأربعة","لزيادة حجم الملف","لإخفاء الشخصية"],0]];
+let qi=0,m=0.30;
+function renderQ(){const[q,o]=QUIZ[qi%QUIZ.length];document.getElementById('quizQ').textContent=q;
+document.getElementById('opts').innerHTML=o.map((x,i)=>`<button class="opt" onclick="answer(${i})">${x}</button>`).join('');}
+function answer(i){const ok=i===QUIZ[qi%QUIZ.length][2];m=ok?m+(1-m)*0.35:m*0.6;qi++;
+document.getElementById('mastery').style.width=Math.round(m*100)+'%';
+document.getElementById('quizMsg').textContent=(ok?'صحيحة. ':'غير صحيحة، وسيعود المفهوم في المراجعة. ')+'الإتقان الآن '+Math.round(m*100)+'٪.';renderQ();}
+renderQ();
+const ADDS=["BKT واعٍ بالنسيان × FSRS","بوابة جودة أسئلة مؤسسة على الدليل","جسر توجيه الأفاتار","معايرة ثقة الطالب","إعادة ترتيب RAG بحسب ضعف المفاهيم","خريطة حرارة مفاهيم للمعلم","عنقدة المفاهيم الخاطئة","حارس بُعد التضمين 1024","مخطط مراجعات مستحقة","مسار متطلبات سابقة","تحليل بنود الاختبار","مختار بنود IRT تكيفي","فاحص اقتباسات التأريض","تقرير جلسة موحّد","محاكي طالب افتراضي"];
+document.getElementById('adds').innerHTML=ADDS.map((a,i)=>`<div class="card"><div class="num">إضافة ${String(i+1).padStart(2,'0')}</div><h3>${a}</h3></div>`).join('');
+function speak(){try{const u=new SpeechSynthesisUtterance('أهلًا بكم في CogitoLearn، محرك تعلم مؤسس على الدليل من محاضراتكم.');u.lang='ar-EG';speechSynthesis.speak(u);}catch(e){}}
+</script>
+</body>
+</html>
