@@ -74,8 +74,8 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:14px}
 
 <section id="holo" class="tab">
 <div class="card"><h3>المعلم الهولوغرامي</h3>
-<p class="mut">أربع لوحات رؤوسها للداخل على خلفية سوداء. ضع الهرم الأكريليك المقلوب في منتصف الشاشة بملء الشاشة.</p>
-<div id="holoWrap"><canvas id="holoCanvas" width="900" height="900"></canvas></div>
+<p class="mut">المعلم الواقعي بنظارة وكتاب في أربع لوحات على خلفية سوداء. ضع الهرم الأكريليك المقلوب في منتصف الشاشة بملء الشاشة.</p>
+<div id="holoWrap"><iframe id="holoFrame" src="hologram.html" title="المعلم الهولوغرامي" style="width:100%;height:820px;border:0;background:#000"></iframe></div>
 <p><button class="btn primary" id="speakBtn">اجعل المعلم يتكلم</button>
 <button class="btn" id="fsBtn">ملء الشاشة</button></p>
 <p id="holoTxt" class="acc"></p></div>
@@ -170,7 +170,7 @@ r.start();};
 /* Hologram: 4 panels, heads inward */
 let holoText='مرحبًا، أنا معلمك الهولوغرامي',speakingUntil=0;
 function holoSay(t){holoText=t;$('holoTxt').textContent=t;speakingUntil=Date.now()+Math.min(6000,1200+t.length*45);}
-$('speakBtn').onclick=()=>{holoSay('مرحبًا بك في CogitoLearn، اسألني عن محاضرتك');say(holoText);};
+$('speakBtn').onclick=()=>{const f=$('holoFrame');f&&f.contentWindow&&f.contentWindow.postMessage({type:'avatar-directive',payload:{text:'مرحبًا بك في CogitoLearn، اسألني عن محاضرتك',emotion:'warm',gesture:'nod'}},'*');};
 $('fsBtn').onclick=()=>$('holoWrap').requestFullscreen&&$('holoWrap').requestFullscreen();
 function drawTeacher(ctx,x,y,s,rot,t){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);
 const bob=Math.sin(t/500)*4,mouth=Date.now()<speakingUntil?6+Math.abs(Math.sin(t/90))*8:2;
@@ -185,7 +185,7 @@ ctx.strokeStyle='#1d3a6e';ctx.lineWidth=15;ctx.lineCap='round';
 ctx.beginPath();ctx.moveTo(-42,26);ctx.lineTo(-72,86+Math.sin(t/400)*6);ctx.stroke();
 ctx.beginPath();ctx.moveTo(42,26);ctx.lineTo(72,86-Math.sin(t/400)*6);ctx.stroke();
 ctx.restore();}
-function frame(t){const c=$('holoCanvas'),ctx=c.getContext('2d');
+function frame(t){const c=$('holoCanvas');if(!c)return;const ctx=c.getContext('2d');
 ctx.fillStyle='#000';ctx.fillRect(0,0,900,900);
 drawTeacher(ctx,450,640,1.15,0,t);
 drawTeacher(ctx,450,260,1.15,Math.PI,t);
