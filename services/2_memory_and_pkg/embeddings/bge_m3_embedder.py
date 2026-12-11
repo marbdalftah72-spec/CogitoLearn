@@ -10,6 +10,8 @@ class BGEM3Embedder:
     """BGE-M3 dense embedding service."""
 
     MODEL_NAME = "BAAI/bge-m3"
+    # Settled contract: BGE-M3 = 1024 (common.contracts.EMBEDDING_DIMENSION,
+    # enforced by the add08 guard in embedding_contract.py).
     EXPECTED_DIMENSION = 1024
     MAX_LENGTH = 8192
 

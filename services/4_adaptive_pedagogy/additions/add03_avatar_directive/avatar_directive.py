@@ -38,197 +38,32 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-MAX_SPOKEN_CHARS = 600
 
 
 # --------------------------------------------------------------------------
-# Enumerations (adapter maps these to Anam / offline-video / WebGL assets)
+# Contract types — single source of truth is common/contracts.py (wired).
+# This module keeps only the builder functions; it re-exports the contract
+# names so existing imports (tests, hologram player) keep working.
 # --------------------------------------------------------------------------
 
+import sys as _sys
+from pathlib import Path as _Path
 
-class DirectiveIntent(str, Enum):
-    """What the avatar is trying to do in this turn."""
+_REPO_ROOT = _Path(__file__).resolve().parents[4]
+if str(_REPO_ROOT) not in _sys.path:
+    _sys.path.insert(0, str(_REPO_ROOT))
 
-    EXPLAIN = "EXPLAIN"
-    ENCOURAGE = "ENCOURAGE"
-    CORRECT_MISCONCEPTION = "CORRECT_MISCONCEPTION"
-    ASK_QUESTION = "ASK_QUESTION"
-    HINT = "HINT"
-    REVIEW_REMINDER = "REVIEW_REMINDER"
-    CELEBRATE_MASTERY = "CELEBRATE_MASTERY"
-    ABSTAIN = "ABSTAIN"
-
-
-class AvatarEmotion(str, Enum):
-    """Facial / vocal emotion the avatar should show."""
-
-    NEUTRAL = "neutral"
-    WARM = "warm"
-    ENCOURAGING = "encouraging"
-    CURIOUS = "curious"
-    CONCERNED = "concerned"
-    CELEBRATORY = "celebratory"
-    CALM = "calm"
-
-
-class AvatarGesture(str, Enum):
-    """Gesture the avatar should perform while speaking."""
-
-    IDLE = "idle"
-    NOD = "nod"
-    POINT_TO_EVIDENCE = "point_to_evidence"
-    OPEN_PALM = "open_palm"
-    THINK = "think"
-    CELEBRATE = "celebrate"
-
-
-class VisualCueKind(str, Enum):
-    """On-screen visual aid to show alongside the speech."""
-
-    NONE = "none"
-    HIGHLIGHT_SPAN = "highlight_span"
-    SHOW_DIAGRAM = "show_diagram"
-    SHOW_QUESTION = "show_question"
-    SHOW_PROGRESS = "show_progress"
-
-
-class NextAction(str, Enum):
-    """What the student is expected to do next."""
-
-    LISTEN = "listen"
-    ANSWER_MCQ = "answer_mcq"
-    RETRY = "retry"
-    REVIEW = "review"
-    CONTINUE = "continue"
-    NONE = "none"
-
-
-# --------------------------------------------------------------------------
-# Visual cue
-# --------------------------------------------------------------------------
-
-
-class NormalisedBBox(BaseModel):
-    """Bounding box in 0..1 page coordinates (same field names as the
-    original ``BoundingBox``, but range-checked for safe overlaying)."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    x0: float = Field(..., ge=0.0, le=1.0)
-    y0: float = Field(..., ge=0.0, le=1.0)
-    x1: float = Field(..., ge=0.0, le=1.0)
-    y1: float = Field(..., ge=0.0, le=1.0)
-
-    @model_validator(mode="after")
-    def _ordered(self) -> NormalisedBBox:
-        if self.x1 <= self.x0 or self.y1 <= self.y0:
-            raise ValueError("bbox must satisfy x1 > x0 and y1 > y0")
-        return self
-
-
-class VisualCue(BaseModel):
-    """Visual aid descriptor: kind plus optional span / lecture / page."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    kind: VisualCueKind = VisualCueKind.NONE
-    span_id: str | None = None
-    lecture_id: str | None = None
-    page_no: int | None = Field(default=None, ge=1)
-    bbox: NormalisedBBox | None = None
-    start_ms: int | None = Field(default=None, ge=0)
-    end_ms: int | None = Field(default=None, ge=0)
-    label_ar: str | None = Field(default=None, max_length=120)
-
-    @model_validator(mode="after")
-    def _consistent(self) -> VisualCue:
-        if self.kind is VisualCueKind.HIGHLIGHT_SPAN and not self.span_id:
-            raise ValueError("highlight_span cue requires span_id")
-        if self.kind is VisualCueKind.NONE and (self.span_id or self.bbox):
-            raise ValueError("kind=none cue must not carry span_id/bbox")
-        if (self.start_ms is None) != (self.end_ms is None):
-            raise ValueError("start_ms and end_ms must be given together")
-        if self.start_ms is not None and self.end_ms <= self.start_ms:  # type: ignore[operator]
-            raise ValueError("end_ms must be greater than start_ms")
-        return self
-
-
-# --------------------------------------------------------------------------
-# The contract
-# --------------------------------------------------------------------------
-
-
-class AvatarDirective(BaseModel):
-    """One utterance of the embodied tutor. Immutable once built."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    schema_version: Literal["1.0"] = "1.0"
-    directive_id: str = Field(default_factory=lambda: uuid.uuid4().hex)
-    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
-
-    student_id: str | None = None
-    concept_id: str | None = None
-    intent: DirectiveIntent
-
-    spoken_text: str = Field(..., min_length=1, max_length=MAX_SPOKEN_CHARS)
-    language: Literal["ar-EG", "ar", "en"] = "ar-EG"
-    emotion: AvatarEmotion = AvatarEmotion.WARM
-    emotion_intensity: float = Field(default=0.5, ge=0.0, le=1.0)
-    gesture: AvatarGesture = AvatarGesture.IDLE
-    speaking_rate: float = Field(default=1.0, ge=0.75, le=1.25)
-    pause_after_ms: int = Field(default=400, ge=0, le=5000)
-
-    visual_cue: VisualCue = Field(default_factory=VisualCue)
-    grounding_span_ids: list[str] = Field(default_factory=list)
-    misconception_id: str | None = None
-    mastery_before: float | None = Field(default=None, ge=0.0, le=1.0)
-    mastery_after: float | None = Field(default=None, ge=0.0, le=1.0)
-    next_action: NextAction = NextAction.LISTEN
-
-    @field_validator("spoken_text")
-    @classmethod
-    def _spoken_is_tts_ready(cls, v: str) -> str:
-        v = v.strip()
-        if not v:
-            raise ValueError("spoken_text must not be blank")
-        if "```" in v or "http://" in v or "https://" in v:
-            raise ValueError("spoken_text must not contain code fences or URLs")
-        return v
-
-    @field_validator("grounding_span_ids")
-    @classmethod
-    def _dedup_grounding(cls, v: list[str]) -> list[str]:
-        seen: list[str] = []
-        for span_id in v:
-            if span_id and span_id not in seen:
-                seen.append(span_id)
-        return seen
-
-    @model_validator(mode="after")
-    def _grounding_policy(self) -> AvatarDirective:
-        if (
-            self.intent
-            in (DirectiveIntent.EXPLAIN, DirectiveIntent.CORRECT_MISCONCEPTION)
-            and not self.grounding_span_ids
-        ):
-            raise ValueError(f"{self.intent.value} requires >=1 grounding_span_id")
-        if (
-            self.intent is DirectiveIntent.CORRECT_MISCONCEPTION
-            and not self.misconception_id
-        ):
-            raise ValueError("CORRECT_MISCONCEPTION requires misconception_id")
-        if self.intent is DirectiveIntent.ABSTAIN:
-            if self.grounding_span_ids:
-                raise ValueError("ABSTAIN must not cite grounding spans")
-            if self.visual_cue.kind is not VisualCueKind.NONE:
-                raise ValueError("ABSTAIN must not carry a visual cue")
-        if (
-            self.gesture is AvatarGesture.POINT_TO_EVIDENCE
-            and self.visual_cue.kind is VisualCueKind.NONE
-        ):
-            raise ValueError("point_to_evidence gesture requires a visual cue")
-        return self
+from common.contracts import (  # noqa: E402,F401
+    MAX_SPOKEN_CHARS,
+    AvatarDirective,
+    AvatarEmotion,
+    AvatarGesture,
+    DirectiveIntent,
+    NextAction,
+    NormalisedBBox,
+    VisualCue,
+    VisualCueKind,
+)
 
 
 # --------------------------------------------------------------------------
@@ -412,7 +247,7 @@ def from_due_reviews(
 # --------------------------------------------------------------------------
 
 
-def to_hologram_payload(directive: AvatarDirective) -> dict:
+def to_hologram_payload(directive: AvatarDirective, character_asset: str | None = None) -> dict:
     """JSON-ready payload for the hologram page / offline avatar player.
 
     The page renders the same avatar four times rotated 0/90/180/270 on a
@@ -447,6 +282,14 @@ def to_hologram_payload(directive: AvatarDirective) -> dict:
         },
         "grounding_span_ids": list(directive.grounding_span_ids),
         "next_action": directive.next_action.value,
+        # Ready-made VRM character is preferred over designing from
+        # scratch (hologram plan); asset path/URL is supplied by the
+        # display layer, None until a character is chosen.
+        "character": {
+            "format": "VRM",
+            "source": "ready_made",
+            "asset": character_asset,
+        },
         "pyramid": {
             "background": "#000000",
             "views": 4,

@@ -7,6 +7,8 @@ from .llm_adapters.gemini_orchestrator import GeminiOrchestrator
 from .routers.adaptive_router import AdaptiveRouter
 from .routers.query_decomposer import QueryDecomposer
 from .verifiers.nli_verifier import NLIVerifier
+from .router_additions import rerank_by_mastery, check_citations
+from common.additions_loader import load_addition
 
 logger = logging.getLogger(__name__)
 
@@ -74,16 +76,22 @@ class RAGEngine:
         self.verifier = NLIVerifier(self.llm)
         self.min_score = min_score
 
-    def retrieve(self, query: str, top_k: int = 3) -> List[Any]:
+    def retrieve(self, query: str, top_k: int = 3,
+                 mastery_by_concept: Optional[Dict[str, float]] = None) -> List[Any]:
         if not self.memory_service:
             return []
         q_emb = self.memory_service.embedder.encode_query(query)
-        return self.memory_service.qdrant.search(
+        # add08: query vector must be exactly 1024 before it reaches Qdrant
+        load_addition("2_memory_and_pkg", "add08_embedding_guard",
+                      "embedding_guard.py").validate_query_vector(q_emb)
+        points = self.memory_service.qdrant.search(
             collection_name=self.memory_service.collection_name,
             query_vector=q_emb,
             limit=top_k,
             score_threshold=self.min_score
         )
+        # add05: mastery-aware reranking (weak concepts first)
+        return rerank_by_mastery(points, mastery_by_concept)
 
     def get_all_chunks(self) -> List[Any]:
         if not self.memory_service:
@@ -112,8 +120,9 @@ class RAGEngine:
         partials = [self.llm.call_llm(PART_PROMPT.format(content=b), max_tokens=350) for b in batches]
         return self.llm.call_llm(FINAL_PROMPT.format(question=question, partials="\n\n".join(partials)), max_tokens=900)
 
-    def answer_question(self, question: str, strict: bool = False) -> Tuple[Optional[str], List[Any]]:
-        points = self.retrieve(question, top_k=3)
+    def answer_question(self, question: str, strict: bool = False,
+                        mastery_by_concept: Optional[Dict[str, float]] = None) -> Tuple[Optional[str], List[Any]]:
+        points = self.retrieve(question, top_k=3, mastery_by_concept=mastery_by_concept)
         if not points:
             return None, []
         context = self.build_context(points)
@@ -132,7 +141,8 @@ class RAGEngine:
         answer = self.llm.call_llm(SUMMARY_PROMPT.format(question=question, context=context), max_tokens=900)
         return answer, points
 
-    def ask(self, question: str, verbose: bool = True) -> Dict[str, Any]:
+    def ask(self, question: str, verbose: bool = True,
+            mastery_by_concept: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
         route_info = self.router.route_query(question)
         route = route_info["route"]
 
@@ -145,7 +155,7 @@ class RAGEngine:
 
         for attempt in range(2):
             if route == "qa":
-                answer, points = self.answer_question(question, strict=(attempt == 1))
+                answer, points = self.answer_question(question, strict=(attempt == 1), mastery_by_concept=mastery_by_concept)
             else:
                 answer, points = self.summarize(question, route, route_info.get("topic", ""))
 
@@ -156,12 +166,42 @@ class RAGEngine:
             check = self.verifier.verify(question, answer, context)
             if check["grounded"]:
                 sources = [p.payload.get("chunk_id") for p in points]
+                # add13: citation gate — the answer's claim must cite
+                # retrieved spans only (invented citations are rejected;
+                # entailment itself remains the NLI verifier's job, hence
+                # min_support=0 for this structural gate).
+                spans = [{
+                    "span_id": str(p.payload.get("chunk_id")),
+                    "content_text": p.payload.get("text", ""),
+                } for p in points]
+                report = check_citations(
+                    [{"statement": answer,
+                      "cited_span_ids": [str(x) for x in sources]}],
+                    spans, min_support=0.0,
+                )
+                if not report.accepted:
+                    continue
+                # add03 bridge: grounded explanation or explicit abstention
+                avatar = load_addition(
+                    "4_adaptive_pedagogy", "add03_avatar_directive",
+                    "avatar_directive.py")
+                directive = avatar.from_verified_response({
+                    "status": "VERIFIED",
+                    "verified_answer": answer,
+                    "claims": [{"is_entailed": True,
+                                "cited_span_ids": [str(x) for x in sources]}],
+                })
                 return {
                     "route": route,
                     "answer": answer,
                     "verified": True,
                     "score": check.get("score"),
-                    "sources": sources
+                    "sources": sources,
+                    "citation_check": {
+                        "accepted": report.accepted,
+                        "faithfulness_score": report.faithfulness_score,
+                    },
+                    "avatar_directive": directive.model_dump(mode="json"),
                 }
 
         return {"route": route, "answer": NOT_AVAILABLE, "verified": False, "sources": []}

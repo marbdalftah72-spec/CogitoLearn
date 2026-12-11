@@ -510,6 +510,13 @@ rag_engine = rag_mod.RAGEngine(memory_service=memory_service, llm=llm_adapter)
 pedagogy_coordinator = pedagogy_mod.PedagogyCoordinator(
     gemini_api_key=gemini_key,
     state_persistence_path=os.path.join(ROOT_DIR, "data", "student_states.json"),
+    # add02 gate: COGITOLEARN_ENFORCE_MCQ_GATE=1 verifies every generated
+    # MCQ with Service 3's verifier before serving (fail-closed).
+    mcq_verifier=(
+        rag_engine.verifier
+        if os.getenv("COGITOLEARN_ENFORCE_MCQ_GATE") == "1"
+        else None
+    ),
 )
 lecture_store: Dict[str, Any] = {}
 

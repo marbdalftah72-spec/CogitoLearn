@@ -9,6 +9,11 @@ from .embeddings.bge_m3_embedder import BGEM3Embedder
 from .vector_stores.qdrant_manager import QdrantManager
 from .knowledge_graph.concept_extractor import ConceptExtractor
 from .knowledge_graph.prerequisite_miner import PrerequisiteMiner
+from .embedding_contract import (
+    EMBEDDING_DIMENSION,
+    validate_collection_vector_size,
+    validate_embeddings,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -40,11 +45,13 @@ class MemoryService:
         self.concept_extractor = ConceptExtractor()
         self.prereq_miner = PrerequisiteMiner()
 
-        # Ensure collection exists, sized to the vectors the embedder
-        # actually produces (derived from the model, not a hardcoded 1024)
+        # Settled dimension contract (add08): BGE-M3 = 1024. The guard
+        # rejects any other size here, before Qdrant, instead of sizing
+        # the collection to whatever a wrong model happens to produce.
+        validate_collection_vector_size(self.embedder.get_embedding_dimension())
         self.qdrant.ensure_collection(
             self.collection_name,
-            vector_size=self.embedder.get_embedding_dimension(),
+            vector_size=EMBEDDING_DIMENSION,
         )
 
     @staticmethod
@@ -102,6 +109,8 @@ class MemoryService:
             return 0, [], []
 
         embeddings = self.embedder.encode(chunks, normalize_embeddings=True)
+        # Atomic batch guard: no point is upserted if any vector is not 1024.
+        validate_embeddings([emb.tolist() for emb in embeddings])
 
         points = []
         for i, (chunk, emb) in enumerate(zip(chunks, embeddings)):
