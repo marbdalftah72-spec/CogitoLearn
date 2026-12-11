@@ -12,6 +12,7 @@ for path in (BASE_DIR, ROOT_DIR):
 from api_routes.ingestion_router import router as ingestion_router
 from api_routes.rag_router import router as rag_router
 from api_routes.pedagogy_router import router as pedagogy_router
+from api_routes.avatar_router import router as avatar_router
 
 app = FastAPI(
     title="CogitoLearn API Gateway",
@@ -29,6 +30,7 @@ app.add_middleware(
 app.include_router(ingestion_router)
 app.include_router(rag_router)
 app.include_router(pedagogy_router)
+app.include_router(avatar_router)
 
 
 @app.get("/health", tags=["System"])

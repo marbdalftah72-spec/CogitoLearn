@@ -1,4 +1,4 @@
-﻿fastapi>=0.110.0
+fastapi>=0.110.0
 uvicorn[standard]>=0.29.0
 pydantic>=2.5.0
 pydantic-settings>=2.1.0
@@ -7,3 +7,6 @@ qdrant-client>=1.9.0
 google-generativeai>=0.8.0
 google-genai>=1.0.0
 torch
+# Ingestion text extraction (Service 1 pipeline + upload adapter)
+pypdfium2>=4.0.0
+faster-whisper>=1.0.0
