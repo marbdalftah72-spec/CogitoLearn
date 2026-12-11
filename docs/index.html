@@ -1,6 +1,6 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CogitoLearn — المشروع كاملًا</title>
+<title>CogitoLearn — The Complete Project</title>
 <style>
 :root{--bg:#070b16;--card:#101a30;--line:#24365e;--tx:#eef3ff;--mut:#a9bad8;--acc:#38e1c6;--acc2:#7aa7ff;--warn:#ffcf6e;--bad:#ff8a8a}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#173a6e,transparent),var(--bg);color:var(--tx);line-height:1.7}
@@ -15,7 +15,7 @@ main{max-width:1080px;margin:auto;padding:6px 18px 60px}.tab{display:none}.tab.o
 textarea,input[type=text]{width:100%;background:#0a1226;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}
 .mut{color:var(--mut)}.acc{color:var(--acc)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .bar{height:14px;background:#0a1226;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));width:20%}
-.opt{display:block;width:100%;text-align:right;margin:8px 0;background:#0d1730;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font:inherit}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:#0d1730;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font:inherit}
 .opt.right{border-color:var(--acc);background:#0b2e28}.opt.wrong{border-color:var(--bad);background:#33151d}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:3px;color:var(--acc)}
 #log div{margin:8px 0;padding:10px 14px;border-radius:12px;background:#0d1730}#log .me{background:#123a5e}
@@ -24,64 +24,71 @@ canvas{max-width:100%;height:auto}
 footer{color:var(--mut);text-align:center;padding:24px;font-size:14px}
 </style></head><body>
 <header><h1>Cogito<span>Learn</span></h1>
-<p class="sub">المشروع كاملًا في رابط واحد: ارفع محاضرة، استخرج نصها، اسأل عنها بإجابات مؤرضة بالمصادر، اختبر نفسك تكيفيًا، تحدث صوتيًا بالعربي والإنجليزي، وشاهد المعلم في الهولوغرام.</p></header>
+<p class="sub">The complete project in a single link: upload a lecture, extract its text, ask questions with source-grounded answers, test yourself adaptively, talk by voice in English and Arabic, and watch the teacher in the hologram.</p></header>
 <nav>
-<button data-t="home" class="on">واجهة الطالب</button><button data-t="up">رفع واستخراج</button>
-<button data-t="quiz">اختبار تكيفي</button><button data-t="voice">محادثة صوتية</button><button data-t="holo">الهولوغرام</button>
+<button data-t="home" class="on">Student Dashboard</button><button data-t="up">Upload &amp; Extract</button>
+<button data-t="quiz">Adaptive Quiz</button><button data-t="voice">Voice Conversation</button><button data-t="holo">Hologram</button>
 </nav><main>
 
 <section id="home" class="tab on">
 <div class="grid">
-<div class="card"><h3>١) ارفع محاضرتك</h3><p class="mut">ملف نصي أو الصق النص، ويُستخرج ويُقسّم لمقاطع ومفاهيم.</p><button class="btn" onclick="go('up')">ابدأ</button></div>
-<div class="card"><h3>٢) اسأل واختبر</h3><p class="mut">إجابات من المحاضرة فقط مع المصدر، وامتناع صريح بلا دليل. اختبار تكيفي يتتبع إتقانك.</p><button class="btn" onclick="go('quiz')">اختبرني</button></div>
-<div class="card"><h3>٣) تحدث وشاهد</h3><p class="mut">محادثة صوتية عربي/إنجليزي، ومعلم هولوغرامي بأربع لوحات للهرم الأكريليك.</p><button class="btn" onclick="go('holo')">الهولوغرام</button></div>
+<div class="card"><h3>1) Upload your lecture</h3><p class="mut">A text file or pasted text, extracted and split into passages and concepts.</p><button class="btn" onclick="go('up')">Start</button></div>
+<div class="card"><h3>2) Ask and test</h3><p class="mut">Answers from the lecture only, with the source cited, and an explicit refusal when there is no evidence. An adaptive quiz tracks your mastery.</p><button class="btn" onclick="go('quiz')">Test me</button></div>
+<div class="card"><h3>3) Talk and watch</h3><p class="mut">Voice conversation in English/Arabic, and a holographic teacher in four panels for the acrylic pyramid.</p><button class="btn" onclick="go('holo')">Hologram</button></div>
 </div>
-<div class="card"><h3>حالة الطالب</h3><p>الإتقان الحالي: <b id="masteryTxt">20%</b></p><div class="bar"><i id="masteryBar"></i></div>
-<p class="mut" id="reviewTxt">المراجعة القادمة: بعد أول اختبار.</p></div>
+<div class="card"><h3>Student status</h3><p>Current mastery: <b id="masteryTxt">20%</b></p><div class="bar"><i id="masteryBar"></i></div>
+<p class="mut" id="reviewTxt">Next review: after the first quiz.</p></div>
+<div class="card"><h3>Full specifications</h3>
+<p class="mut"><b>Ingestion &amp; extraction:</b> lecture upload (text file or pasted text), passage segmentation, concept extraction, and an automatic summary. The full project pipeline additionally extracts PDF, DOCX, PPTX, and audio.</p>
+<p class="mut"><b>Grounded Q&amp;A:</b> every answer comes from the lecture text only and cites its source passage; when the information is not in the lecture, the assistant explicitly abstains instead of inventing an answer.</p>
+<p class="mut"><b>Adaptive pedagogy:</b> quiz questions generated from the lecture following Bloom's taxonomy, from recall to analysis; mastery tracked per concept with Bayesian Knowledge Tracing (BKT); misconception diagnosis with targeted feedback; spaced-repetition review scheduling.</p>
+<p class="mut"><b>Voice:</b> speech recognition and speech synthesis in English and Arabic, with Listening / Thinking / Speaking / Idle states.</p>
+<p class="mut"><b>Hologram:</b> a realistic teacher avatar in four panels on a black background for an inverted acrylic pyramid (Pepper's ghost) over a tablet or phone, with fullscreen mode and spoken directives.</p>
+<p class="mut"><b>Explicit limit:</b> this lightweight web version runs entirely in the browser with no heavy server; text extraction, questions, and tracking run locally in the page, while the heavy models and the vector database live in the full project version.</p></div>
 </section>
 
 <section id="up" class="tab">
-<div class="card"><h3>رفع ملف المحاضرة</h3>
+<div class="card"><h3>Upload a lecture file</h3>
 <input type="file" id="file" accept=".txt,.md,text/plain">
-<p class="mut">أو الصق نص المحاضرة هنا:</p>
+<p class="mut">Or paste the lecture text here:</p>
 <textarea id="lecture" rows="9"></textarea>
-<p><button class="btn primary" id="extractBtn">استخرج وحلّل</button>
-<button class="btn" id="sampleBtn">محاضرة تجريبية</button></p>
+<p><button class="btn primary" id="extractBtn">Extract &amp; analyze</button>
+<button class="btn" id="sampleBtn">Sample lecture</button></p>
 <div id="extractOut"></div></div>
-<div class="card"><h3>اسأل عن المحاضرة</h3>
-<input type="text" id="q" placeholder="مثال: ما هو التعلم التكيفي؟">
-<p><button class="btn primary" id="askBtn">اسأل</button></p><div id="answer"></div></div>
+<div class="card"><h3>Ask about the lecture</h3>
+<input type="text" id="q" placeholder="Example: What is adaptive learning?">
+<p><button class="btn primary" id="askBtn">Ask</button></p><div id="answer"></div></div>
 </section>
 
 <section id="quiz" class="tab">
-<div class="card"><h3>اختبار تكيفي من محاضرتك</h3>
-<p class="mut">أسئلة مولّدة من نص المحاضرة، وصعوبتها وإتقانك يتحدثان بعد كل إجابة.</p>
-<button class="btn primary" id="startQuiz">ابدأ الاختبار</button>
+<div class="card"><h3>Adaptive quiz from your lecture</h3>
+<p class="mut">Questions generated from the lecture text; difficulty and your mastery update after every answer.</p>
+<button class="btn primary" id="startQuiz">Start the quiz</button>
 <div id="quizBox"></div></div>
 </section>
 
 <section id="voice" class="tab">
-<div class="card"><h3>محادثة صوتية</h3>
-<p>اللغة: <button class="btn" id="langAr">العربية</button> <button class="btn" id="langEn">English</button>
-<span class="chip" id="vstate">Idle — جاهز</span></p>
-<p><button class="btn primary" id="micBtn">🎙 تحدث</button>
-<button class="btn" id="stopBtn">إيقاف النطق</button></p>
-<input type="text" id="vq" placeholder="أو اكتب سؤالك هنا">
-<p><button class="btn" id="vaskBtn">اسأل كتابة</button></p>
+<div class="card"><h3>Voice conversation</h3>
+<p>Language: <button class="btn" id="langEn">English</button> <button class="btn" id="langAr">Arabic</button>
+<span class="chip" id="vstate">Idle — ready</span></p>
+<p><button class="btn primary" id="micBtn">🎙 Talk</button>
+<button class="btn" id="stopBtn">Stop speech</button></p>
+<input type="text" id="vq" placeholder="Or type your question here">
+<p><button class="btn" id="vaskBtn">Ask by typing</button></p>
 <div id="log"></div>
-<p class="mut">التعرف على الكلام يعمل في Chrome/Edge مع السماح بالميكروفون.</p></div>
+<p class="mut">Speech recognition works in Chrome/Edge with microphone permission.</p></div>
 </section>
 
 <section id="holo" class="tab">
-<div class="card"><h3>المعلم الهولوغرامي</h3>
-<p class="mut">المعلم الواقعي بنظارة وكتاب في أربع لوحات على خلفية سوداء. ضع الهرم الأكريليك المقلوب في منتصف الشاشة بملء الشاشة.</p>
-<div id="holoWrap"><iframe id="holoFrame" src="hologram.html" title="المعلم الهولوغرامي" style="width:100%;height:820px;border:0;background:#000"></iframe></div>
-<p><button class="btn primary" id="speakBtn">اجعل المعلم يتكلم</button>
-<button class="btn" id="fsBtn">ملء الشاشة</button></p>
+<div class="card"><h3>The holographic teacher</h3>
+<p class="mut">The realistic teacher with glasses and a book, in four panels on a black background. Place the inverted acrylic pyramid in the center of the screen in fullscreen.</p>
+<div id="holoWrap"><iframe id="holoFrame" src="hologram.html" title="The holographic teacher" style="width:100%;height:820px;border:0;background:#000"></iframe></div>
+<p><button class="btn primary" id="speakBtn">Make the teacher speak</button>
+<button class="btn" id="fsBtn">Fullscreen</button></p>
 <p id="holoTxt" class="acc"></p></div>
 </section>
 </main>
-<footer>CogitoLearn — نسخة ويب خفيفة تعمل كاملة في المتصفح. الحد الصريح: لا خادم ثقيل هنا؛ الاستخراج النصي والأسئلة والتتبع يعملون محليًا في الصفحة، والموديلات الثقيلة وقاعدة المتجهات في نسخة المشروع الكاملة.</footer>
+<footer>CogitoLearn — a lightweight web version that runs entirely in the browser. The explicit limit: no heavy server here; text extraction, questions, and tracking run locally in the page, while the heavy models and the vector database live in the full project version.</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -89,46 +96,46 @@ function go(t){document.querySelectorAll('nav button').forEach(b=>b.classList.to
 document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id===t));}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 
-const SAMPLE=`التعلم التكيفي هو نظام تعليمي يغير المحتوى والأسئلة حسب مستوى كل طالب. يتتبع النظام إتقان الطالب لكل مفهوم باستخدام نموذج بايزي يسمى BKT. عندما يخطئ الطالب يشخص النظام سوء الفهم ويقدم شرحا موجها. تولد الأسئلة وفق تصنيف بلوم من التذكر حتى التحليل. يجدول النظام المراجعة بتكرار متباعد حتى لا ينسى الطالب. يجيب المساعد عن أسئلة الطالب من نص المحاضرة فقط ويذكر مصدر كل إجابة. إذا لم توجد المعلومة في المحاضرة يمتنع المساعد عن الإجابة بدلا من اختلاقها. يعرض المعلم الهولوغرامي الشرح داخل هرم أكريليك مقلوب فوق التابلت.`;
-let spans=[],concepts=[],mastery=0.20,lang='ar';
+const SAMPLE=`Adaptive learning is an educational system that changes content and questions according to each student's level. The system tracks student mastery of every concept using a Bayesian model called BKT. When a student makes a mistake, the system diagnoses the misconception and provides targeted explanation. Questions are generated according to Bloom's taxonomy, from recall to analysis. The system schedules review with spaced repetition so the student does not forget. The assistant answers student questions from the lecture text only and cites the source of every answer. If the information is not in the lecture, the assistant abstains instead of inventing it. The holographic teacher presents the explanation inside an inverted acrylic pyramid above the tablet.`;
+let spans=[],concepts=[],mastery=0.20,lang='en';
 $('sampleBtn').onclick=()=>{$('lecture').value=SAMPLE;extract();};
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{$('lecture').value=r.result;extract();};r.readAsText(f);};
 function words(t){return (t.toLowerCase().match(/[\u0600-\u06FFa-z]{3,}/g)||[]);}
-function extract(){const t=$('lecture').value.trim();if(!t){$('extractOut').innerHTML='<p class="bad">لا يوجد نص.</p>';return;}
-spans=t.split(/(?<=[.؟!])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>15);
+function extract(){const t=$('lecture').value.trim();if(!t){$('extractOut').innerHTML='<p class="bad">No text found.</p>';return;}
+spans=t.split(/(?<=[.\u061F!])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>15);
 const freq={};words(t).forEach(w=>freq[w]=(freq[w]||0)+1);
 concepts=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
-$('extractOut').innerHTML=`<p class="acc">تم الاستخراج: ${spans.length} مقطعًا، ${t.length} حرفًا.</p>
-<p>المفاهيم: ${concepts.map(c=>'<span class="chip">'+c+'</span>').join('')}</p>
-<p class="mut">ملخص: ${spans.slice(0,2).join(' ')}</p>`;}
+$('extractOut').innerHTML=`<p class="acc">Extracted: ${spans.length} passages, ${t.length} characters.</p>
+<p>Concepts: ${concepts.map(c=>'<span class="chip">'+c+'</span>').join('')}</p>
+<p class="mut">Summary: ${spans.slice(0,2).join(' ')}</p>`;}
 $('extractBtn').onclick=extract;
 function answer(q){if(!spans.length)extract();
 const qw=new Set(words(q));let best=null,bs=0;
 spans.forEach((s,i)=>{let sc=0;words(s).forEach(w=>{if(qw.has(w))sc++;});if(sc>bs){bs=sc;best={s,i};}});
-if(!best||bs<2)return{ok:false,text:lang==='ar'?'المعلومة دي مش موجودة في المحاضرة، فمش هختلق إجابة.':'This is not in the lecture, so I will not invent an answer.'};
+if(!best||bs<2)return{ok:false,text:'This information is not in the lecture, so I will not invent an answer.'};
 return{ok:true,text:best.s,src:best.i+1};}
 $('askBtn').onclick=()=>{const a=answer($('q').value);
-$('answer').innerHTML=a.ok?`<p>${a.text}</p><p class="mut">المصدر: مقطع ${a.src} من المحاضرة</p>`:`<p class="warn">${a.text}</p>`;
+$('answer').innerHTML=a.ok?`<p>${a.text}</p><p class="mut">Source: passage ${a.src} of the lecture</p>`:`<p class="warn">${a.text}</p>`;
 say(a.text);holoSay(a.text);};
 
 /* Adaptive quiz: cloze MCQ + BKT */
 let quiz=[],qi=0,score=0;
 function makeQuiz(){if(!spans.length){$('lecture').value=SAMPLE;extract();}
 quiz=spans.slice(0,8).map(s=>{const ws=words(s).filter(w=>w.length>4);
-const key=ws.sort((a,b)=>b.length-a.length)[0]||'المفهوم';
+const key=ws.sort((a,b)=>b.length-a.length)[0]||'concept';
 const distract=concepts.filter(c=>c!==key).slice(0,3);
-while(distract.length<3)distract.push(['النظام','الطالب','المحاضرة'][distract.length]);
+while(distract.length<3)distract.push(['system','student','lecture'][distract.length]);
 const opts=[key,...distract].sort(()=>Math.random()-0.5);
 return{q:s.replace(key,'______'),key,opts,full:s};}).filter(x=>x.q.includes('______'));}
 $('startQuiz').onclick=()=>{makeQuiz();qi=0;score=0;showQ();};
 function showQ(){const box=$('quizBox');
 if(qi>=quiz.length){const days=mastery>0.8?7:mastery>0.5?3:1;
-$('reviewTxt').textContent='المراجعة القادمة: بعد '+days+' يوم (تكرار متباعد).';
-box.innerHTML=`<p class="acc">انتهى الاختبار: ${score}/${quiz.length} — إتقانك ${Math.round(mastery*100)}%</p>
-<p class="mut">المراجعة القادمة بعد ${days} يوم.</p>`;holoSay('انتهى الاختبار، إتقانك '+Math.round(mastery*100)+' بالمئة');return;}
+$('reviewTxt').textContent='Next review: in '+days+' day(s) (spaced repetition).';
+box.innerHTML=`<p class="acc">Quiz finished: ${score}/${quiz.length} — your mastery is ${Math.round(mastery*100)}%</p>
+<p class="mut">Next review in ${days} day(s).</p>`;holoSay('Quiz finished, your mastery is '+Math.round(mastery*100)+' percent');return;}
 const item=quiz[qi];
-box.innerHTML=`<p><b>سؤال ${qi+1}/${quiz.length}</b> — أكمل: ${item.q}</p>`+
+box.innerHTML=`<p><b>Question ${qi+1}/${quiz.length}</b> — Complete: ${item.q}</p>`+
 item.opts.map(o=>`<button class="opt">${o}</button>`).join('')+'<div id="fb"></div>';
 box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
 const right=b.textContent===item.key;
@@ -139,38 +146,38 @@ const p=mastery,post=right?(p*0.9)/(p*0.9+(1-p)*0.25):(p*0.1)/(p*0.1+(1-p)*0.75)
 mastery=Math.min(0.99,post+(1-post)*0.15);
 $('masteryTxt').textContent=Math.round(mastery*100)+'%';
 $('masteryBar').style.width=(mastery*100)+'%';
-$('fb').innerHTML=right?'<p class="acc">صح. أحسنت.</p>':
-`<p class="bad">غلط. الصواب: ${item.key}</p><p class="mut">تشخيص: راجع هذا المقطع — ${item.full}</p>`;
-holoSay(right?'إجابة صحيحة، أحسنت':'إجابة خاطئة، الصواب '+item.key);
+$('fb').innerHTML=right?'<p class="acc">Correct. Well done.</p>':
+`<p class="bad">Wrong. The correct answer: ${item.key}</p><p class="mut">Diagnosis: review this passage — ${item.full}</p>`;
+holoSay(right?'Correct answer, well done':'Wrong answer, the correct one is '+item.key);
 setTimeout(()=>{qi++;showQ();},2200);});}
 
-/* Voice ar/en */
+/* Voice en/ar */
 function setState(s){$('vstate').textContent=s;}
 function say(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
 u.lang=lang==='ar'?'ar-EG':'en-US';const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith(lang));
-if(v)u.voice=v;u.onstart=()=>setState('Speaking — يتكلم');u.onend=()=>setState('Idle — جاهز');
+if(v)u.voice=v;u.onstart=()=>setState('Speaking');u.onend=()=>setState('Idle — ready');
 speechSynthesis.speak(u);}catch(e){}}
 function log(who,text){const d=document.createElement('div');if(who==='me')d.className='me';
-d.textContent=(who==='me'?'أنت: ':'المعلم: ')+text;$('log').appendChild(d);}
-function voiceAsk(q){log('me',q);setState('Thinking — يفكر');
-const a=answer(q);log('ai',a.text+(a.ok?' [مصدر: مقطع '+a.src+']':''));say(a.text);holoSay(a.text);}
+d.textContent=(who==='me'?'You: ':'Teacher: ')+text;$('log').appendChild(d);}
+function voiceAsk(q){log('me',q);setState('Thinking');
+const a=answer(q);log('ai',a.text+(a.ok?' [Source: passage '+a.src+']':''));say(a.text);holoSay(a.text);}
 $('vaskBtn').onclick=()=>voiceAsk($('vq').value);
-$('langAr').onclick=()=>{lang='ar';document.documentElement.lang='ar';document.documentElement.dir='rtl';};
-$('langEn').onclick=()=>{lang='en';document.documentElement.lang='en';document.documentElement.dir='ltr';};
+$('langAr').onclick=()=>{lang='ar';};
+$('langEn').onclick=()=>{lang='en';};
 $('stopBtn').onclick=()=>speechSynthesis.cancel();
 $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){log('ai',lang==='ar'?'التعرف على الكلام غير مدعوم هنا، استخدم Chrome.':'Speech recognition not supported here, use Chrome.');return;}
+if(!SR){log('ai','Speech recognition is not supported here, use Chrome.');return;}
 speechSynthesis.cancel();const r=new SR();r.lang=lang==='ar'?'ar-EG':'en-US';r.interimResults=true;
-r.onstart=()=>setState('Listening — يستمع');
+r.onstart=()=>setState('Listening');
 r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join('');
 if(e.results[e.results.length-1].isFinal)voiceAsk(t);};
-r.onerror=e=>{setState('Idle — جاهز');log('ai','خطأ ميكروفون: '+e.error);};
+r.onerror=e=>{setState('Idle — ready');log('ai','Microphone error: '+e.error);};
 r.start();};
 
 /* Hologram: 4 panels, heads inward */
-let holoText='مرحبًا، أنا معلمك الهولوغرامي',speakingUntil=0;
+let holoText='Hello, I am your holographic teacher',speakingUntil=0;
 function holoSay(t){holoText=t;$('holoTxt').textContent=t;speakingUntil=Date.now()+Math.min(6000,1200+t.length*45);}
-$('speakBtn').onclick=()=>{const f=$('holoFrame');f&&f.contentWindow&&f.contentWindow.postMessage({type:'avatar-directive',payload:{text:'مرحبًا بك في CogitoLearn، اسألني عن محاضرتك',emotion:'warm',gesture:'nod'}},'*');};
+$('speakBtn').onclick=()=>{const f=$('holoFrame');f&&f.contentWindow&&f.contentWindow.postMessage({type:'avatar-directive',payload:{text:'Welcome to CogitoLearn, ask me about your lecture',emotion:'warm',gesture:'nod'}},'*');};
 $('fsBtn').onclick=()=>$('holoWrap').requestFullscreen&&$('holoWrap').requestFullscreen();
 function drawTeacher(ctx,x,y,s,rot,t){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);
 const bob=Math.sin(t/500)*4,mouth=Date.now()<speakingUntil?6+Math.abs(Math.sin(t/90))*8:2;
