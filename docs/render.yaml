@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: cogitolearn-lite
+    env: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 backend/app.py
